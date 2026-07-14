@@ -50,7 +50,7 @@ Definição:
                    TipoPessoa = TipoPessoa do TO de entrada (TOLimiteNegociado) 
                    
          4. Se não retornou OK ou se o campo "Contratado" diferente de "S" então:
-              Retornar falha com o código de mensagem 691 - Não tem proposta ativa
+              Retornar sucesso com o código de mensagem 691 - Não tem proposta ativa
          5. Se retornou OK e o campo "Contratado" igual a "S":
               5.1. Busca o limite negóciado ativo através do metodo "Listar" da classe "Blesplxn.ProdutoLimNegoc", passando nova instancia do TOProdutoLimNegoc:
                    DthrNegociacaoLg = DthrNegociacaoLg obtido do ObterPropostaAtiva
@@ -88,7 +88,7 @@ Definição:
                             CodOperadorEnc = Codigo do operador do encerramento do TO de entrada (TOLimiteNegociado)
                             DtEncerramento = CurrentDate
               5.3. Senão
-                   Retornar falha com o código de mensagem 938 - Cliente não possui limite de Cartão de Crédito Ativo
+                   Retornar sucesso com o código de mensagem 938 - Cliente não possui limite de Cartão de Crédito Ativo
          
          Pode seguir como exemplo para orientação:
               
