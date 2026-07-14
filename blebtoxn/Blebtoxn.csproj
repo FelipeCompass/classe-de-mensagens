@@ -1,0 +1,140 @@
+﻿<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Bergs.Ble.Blebtoxn</RootNamespace>
+    <AssemblyName>Blebtoxn</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileUpgradeFlags />
+    <UpgradeBackupLocation />
+    <OldToolsVersion>2.0</OldToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\Soft\Ble\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>..\..\..\Soft\Ble\bin\Blebtoxn.xml</DocumentationFile>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>0618</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Blebtoxn.xml</DocumentationFile>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>0618</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <BuildProjectReferences>false</BuildProjectReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Pwxoiexn, Version=1.0.0.0, Culture=neutral, PublicKeyToken=08606d990a0e8c66, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\soft\pwx\bin\pwxoiexn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Pwxodaxn, Version=1.0.0.0, Culture=neutral, PublicKeyToken=98d9a0d5fb2f388f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\soft\pwx\bin\pwxodaxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="pgm\Blebtoxn_TOAlcada.cs" />
+    <Compile Include="pgm\Blebtoxn_TOAppContaNacional.cs" />
+    <Compile Include="pgm\Blebtoxn_TOAppParametros.cs" />
+    <Compile Include="pgm\Blebtoxn_TOAppPedidoEncerra.cs" />
+    <Compile Include="pgm\Blebtoxn_TOAppPropConjCanc.cs" />
+    <Compile Include="pgm\Blebtoxn_TOAppStatusEncerra.cs" />
+    <Compile Include="pgm\Blebtoxn_TOAvalistaProduto.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBloqueioCanal.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBtrCadOcorrencia.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBtrGrupo.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBtrLogEvento.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBtrOcorrencia.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBuqProcExecucao.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBuqProcExecAtiv.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBuqRefExecucao.cs" />
+    <Compile Include="pgm\Blebtoxn_TOClienteRelacProp.cs" />
+    <Compile Include="pgm\Blebtoxn_TOContaLimNegoc.cs" />
+    <Compile Include="pgm\Blebtoxn_TOControleCliente.cs" />
+    <Compile Include="pgm\Blebtoxn_TODadosContexto.cs" />
+    <Compile Include="pgm\Blebtoxn_TODeferidorAlcada.cs" />
+    <Compile Include="pgm\Blebtoxn_TODespachoDeferidor.cs" />
+    <Compile Include="pgm\Blebtoxn_TODivisaoLimCalc.cs" />
+    <Compile Include="pgm\Blebtoxn_TODivisaoLimNegoc.cs" />
+    <Compile Include="pgm\Blebtoxn_TODivPreAprovado.cs" />
+    <Compile Include="pgm\Blebtoxn_TOEspecieExtra.cs" />
+    <Compile Include="pgm\Blebtoxn_TOEtapaDeferimento.cs" />
+    <Compile Include="pgm\Blebtoxn_TOFluxoDeferimento.cs" />
+    <Compile Include="pgm\Blebtoxn_TOGeoAssinatura.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistAltLimite.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistConcessao.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistPfConcessao.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistPfConta.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistPfProduto.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistPfTipoProd.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistPjConcessao.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistPjProduto.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistPjProdAval.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistTextoParecer.cs" />
+    <Compile Include="pgm\Blebtoxn_TOHistVoto.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLimiteAlcada.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLimiteCalculado.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLimiteCategRisco.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLimiteLider.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLimiteNegociado.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLimiteProduto.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLimiteProposta.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLimPreAprovado.cs" />
+    <Compile Include="pgm\Blebtoxn_TOLogAssinatura.cs" />
+    <Compile Include="pgm\Blebtoxn_TOMensagem.cs" />
+    <Compile Include="pgm\Blebtoxn_TOParametrosExt.cs" />
+    <Compile Include="pgm\Blebtoxn_TOParecerAltLimite.cs" />
+    <Compile Include="pgm\Blebtoxn_TOParecerOperador.cs" />
+    <Compile Include="pgm\Blebtoxn_TOParecerProposta.cs" />
+    <Compile Include="pgm\Blebtoxn_TOProcessoCalculo.cs" />
+    <Compile Include="pgm\Blebtoxn_TOProdutoCredito.cs" />
+    <Compile Include="pgm\Blebtoxn_TOProdutoLimCalc.cs" />
+    <Compile Include="pgm\Blebtoxn_TOProdutoLimNegoc.cs" />
+    <Compile Include="pgm\Blebtoxn_TOProdCredito.cs" />
+    <Compile Include="pgm\Blebtoxn_TOProdPreAprovado.cs" />
+    <Compile Include="pgm\Blebtoxn_TOSitDeferimento.cs" />
+    <Compile Include="pgm\Blebtoxn_TOSitNegociacao.cs" />
+    <Compile Include="pgm\Blebtoxn_TOSitProposta.cs" />
+    <Compile Include="pgm\Blebtoxn_TOStatus.cs" />
+    <Compile Include="pgm\Blebtoxn_TOStatusCliente.cs" />
+    <Compile Include="pgm\Blebtoxn_TOTipoComite.cs" />
+    <Compile Include="pgm\Blebtoxn_TOTipoEncerramento.cs" />
+    <Compile Include="pgm\Blebtoxn_TOTipoProdCredito.cs" />
+    <Compile Include="pgm\Blebtoxn_TOTpProdCredito.cs" />
+    <Compile Include="pgm\Blebtoxn_TOVotoDeferidor.cs" />
+    <Compile Include="pgm\Blebtoxn_TOVotoProposta.cs" />
+    <Compile Include="pgm\Blebtoxn_TOVProdCredito.cs" />
+    <Compile Include="pgm\Blebtoxn_AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Target Name="BeforeBuild" />
+  <Target Name="AfterBuild" />
+  <PropertyGroup>
+    <PreBuildEvent>c:\soft\pwx\bin\pwxoaoxn.exe  /event:pre /project:"$(ProjectPath)" /configType:$(ConfigurationName) </PreBuildEvent>
+    <PostBuildEvent>
+c:\soft\pwx\bin\pwxoaoxn.exe /event:pos /project:"$(ProjectPath)" /configType:$(ConfigurationName)</PostBuildEvent>
+  </PropertyGroup>
+</Project>
