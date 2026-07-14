@@ -1,0 +1,95 @@
+BLE - Critérios de Aceite
+1. Criar serviço de mensagens para cadastrar as mensagens do sistema: 
+     1.1. Solicitar criação de nova tabela BLE.MENSAGEM
+         COD_MENSAGEM       SMALLINT NOT NULL
+         DESCR_MENSAGEM      VARCHAR(300) NOT NULL
+         ULT_ATUALIZACAO         CURRENT_TIMESTAMP NOT NULL
+         COD_OPERADOR       CHAR(6) NOT NULL
+         DESCR_ARGUMENTO     VARCHAR(300)
+     
+2. Criar serviço de encerramento do limite de cartão.
+     2.1. Verificar se tem limite de cartão ativo para o Cliente conforme a conta bib
+     2.2. Se não encontrar limite de cartão ativo, devolver Mensagem com identificador especifico (691 - Não foi encontrada proposta ATIVA para o cliente {0}: Substituir pelo CPF do cliente formatado)
+     2.3. Se encontrar deverá encerrar o limite de cartão com o código 108 e sem chamar para o BSS
+     3.4. Verificar se ainda existe limites ativos, se não:
+         1.4.1. Encerrar a concessão de limites.
+
+Definição:
+     
+     Mensagens:
+         1. Criar serviços Q e S para obtenção das mensagens 
+         2. Usar gerador e inclusão de codigo BTR 
+         3. Da pra usar (MS) para Q: Bleqmsxn (classe "Mensagens", no plural)
+         4. Para S ja existe um MS: Blesmxxn
+              4.1. Criar uma classe nova "Mensagens" herda de aplicação regra de negocio com os metodos padrão do gerador
+              4.2. Criar metodo "ObterMensagem" passando o código de mensagem e que retorne um Retorno<String>
+                   4.2.1. Chamar o metodo "Obter" da camada Q e retornar a descrição da mensagem (campo DESCR_MENSAGEM)
+                   
+              4.3. Ja existe uma classe "Mensagem" que não é public, nem herda de outra e tampouco tem medodo, então pode ser usada:
+                   4.3.1. Nesse classe fazer ela herdar da: :Pwx.Pwxoiexn.Mensagens.Mensagem
+                   4.3.2. Criar propriedade override apenas Get: Identificador, ParaOperador e ParaUsuario
+                   4.3.3. Criar um metodo private void "RetornarMensagem" (Infra infra, Int16 codMensagem, params String[] msgParametro):
+                        4.3.3.1. Chamar o metodo ObterMensagem da classe "Mensagens"
+                        4.3.3.2. Se não encontrou mensagem, setar no ParaUsuario e ParaOperador: "Mensagem não definida"
+                        4.3.3.3. Se encontrou mensagem, substituir os parametros da menagem e setar o Identificador com o códido da mensagem e ParaUsuario e ParaOperador com a mensagem
+                   
+                   4.3.4. Criar um construtor: Mensagem(Infra infra, Int16 codMensagem, params String[] msgParametro) que chame o metodo "RetornarMensagem" 
+              
+                   Obs.: Pode usar a classe "bjusrnxn_Mensagens" como exemplo, me avisa que forneço o código de exemplo
+                   
+     Serviço de Encerramento Limite Cartão:
+         1. No componente "Blessexn" criar uma classe nova "Blessexn_EncerramentoDeLimitesCartaoMixPF" criar um novo metodo chamado "EncerrarProdutoCartaoDeUmLimiteSemAtualizacaoNoCanal" passando os TO's:
+              TOLimiteNegociado
+              List<TOProdutoLimNegoc>
+         2. Obrigar que os dados do CPF seja informado (NumCliente e NcCliente), codigo do operador do encerramento
+              * Não precisa de conta Bib como no metodo de exemplo descrito abaixo
+              * Tipo pessoa nem precisa, podemos setar "Fisica" no TO de entrada (TOLimiteNegociado)  pois é serviço especifico
+         3. Verificar se o cliente tem proposta ativa, chamando o metodo "ObterPropostaAtiva" da classe "Bleslnxn.LimiteNegociadoGerenciar", passando nova instancia do TOLimiteNegociado:
+                   NumCliente = NumCliente do TO de entrada (TOLimiteNegociado)
+                   Num2Cliente = 0
+                   TipoPessoa = TipoPessoa do TO de entrada (TOLimiteNegociado) 
+                   
+         4. Se não retornou OK ou se o campo "Contratado" diferente de "S" então:
+              Retornar falha com o código de mensagem 691 - Não tem proposta ativa
+         5. Se retornou OK e o campo "Contratado" igual a "S":
+              5.1. Busca o limite negóciado ativo através do metodo "Listar" da classe "Blesplxn.ProdutoLimNegoc", passando nova instancia do TOProdutoLimNegoc:
+                   DthrNegociacaoLg = DthrNegociacaoLg obtido do ObterPropostaAtiva
+                   NumCliente = NumCliente do TO de entrada (TOLimiteNegociado)
+                   Num2Cliente = 0
+                   TipoPessoa = TipoPessoa do TO de entrada (TOLimiteNegociado) 
+                   CodProdCred = 3 - CARTAO CREDITO
+                   SitProduto = 'C'
+                   
+              5.2. Ser retornar OK e quantidade de registro > 0 (produto esta ativo):
+                   5.2.1. Chamar o metodo "Alterar" da "Blesplxn.ProdutoLimNegoc" passando nova instancia do TOProdutoLimNegoc com os campos:
+                        DthrNegociacaoLg = DthrNegociacaoLg obtido do ObterPropostaAtiva
+                        NumCliente = NumCliente do TO de entrada (TOLimiteNegociado)
+                        NcCliente = NcCliente do TO de entrada (TOLimiteNegociado)
+                        TipoPessoa = TipoPessoa do TO de entrada (TOLimiteNegociado) 
+                        CodProdCred = 3 - CARTAO CREDITO
+                        TipoProdcred = 'R' - ROTATIVO
+                        CodEncerramento = 108
+                        UltAtualizacao = CurrentDate
+                        CodOperadorEnc = Codigo do operador do encerramento do TO de entrada (TOLimiteNegociado)
+                        
+                   5.2.2. Chamar novamento o metodo Listar "Listar" da classe "Blesplxn.ProdutoLimNegoc", passando nova instancia do TOProdutoLimNegoc:
+                        DthrNegociacaoLg = DthrNegociacaoLg obtido do ObterPropostaAtiva
+                        NumCliente = NumCliente do TO de entrada (TOLimiteNegociado)
+                        Num2Cliente = 0
+                        TipoPessoa = TipoPessoa do TO de entrada (TOLimiteNegociado)
+                        SitProduto = 'C'
+                        
+                   5.2.3. Se retornar quantidade == 0 então encerrar concessão:
+                        5.2.4.1. Chamar o metodo "Alterar" da classe "Bleslnxn.LimiteNegociadoGerenciar", passando nova instancia do TOLimiteNegociado:
+                            DthrNegociacaoLg = DthrNegociacaoLg obtido do ObterPropostaAtiva
+                            NumCliente = NumCliente do TO de entrada (TOLimiteNegociado)
+                            Num2Cliente = 0
+                            TipoPessoa = TipoPessoa do TO de entrada (TOLimiteNegociado) 
+                            CodOperadorEnc = Codigo do operador do encerramento do TO de entrada (TOLimiteNegociado)
+                            DtEncerramento = CurrentDate
+              5.3. Senão
+                   Retornar falha com o código de mensagem 938 - Cliente não possui limite de Cartão de Crédito Ativo
+         
+         Pode seguir como exemplo para orientação:
+              
+         "Blessexn_EncerramentoDeLimitesMixPF" metodo "EncerrarProdutosBpvDeUmLimite"
