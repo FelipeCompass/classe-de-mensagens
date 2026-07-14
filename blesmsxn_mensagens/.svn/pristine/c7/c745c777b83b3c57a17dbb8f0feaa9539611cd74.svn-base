@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='ISO-8859-1'?>
+<xml>
+  <projeto nome="Blesmsxn.csproj" caminho="C:\Desenvhome\BLE\blesmsxn_mensagens\Blesmsxn.csproj">
+    <arquivo nome="Blesmsxn.csproj" caminho="C:\Desenvhome\BLE\blesmsxn_mensagens\Blesmsxn.csproj" />
+    <arquivo nome="Blesmsxn_AssemblyInfo.cs" caminho="C:\Desenvhome\BLE\blesmsxn_mensagens\pgm\Blesmsxn_AssemblyInfo.cs" />
+    <arquivo nome="Blesmsxn_MensagensBLE.cs" caminho="C:\Desenvhome\BLE\blesmsxn_mensagens\pgm\Blesmsxn_MensagensBLE.cs" />
+  </projeto>
+</xml>

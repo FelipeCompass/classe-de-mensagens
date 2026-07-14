@@ -1,0 +1,546 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Blesmsxn</name>
+    </assembly>
+    <members>
+        <member name="T:Bergs.Ble.Blesmsxn.MensagensBLE">
+            <summary>
+            Classe de mensagens de erros BLE - Limites Crédito
+            </summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.paraUsuario">
+            <summary>para usuario</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.paraOperador">
+            <summary>para operador</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.identificador">
+            <summary>identificador</summary>
+        </member>
+        <member name="P:Bergs.Ble.Blesmsxn.MensagensBLE.ParaOperador">
+            <summary>Retorna a mensagem para o Operador</summary>
+        </member>
+        <member name="P:Bergs.Ble.Blesmsxn.MensagensBLE.ParaUsuario">
+            <summary>Retorna a mensagem para o Usuário</summary>
+        </member>
+        <member name="P:Bergs.Ble.Blesmsxn.MensagensBLE.Identificador">
+            <summary>Retorna o Identificador</summary>
+        </member>
+        <member name="M:Bergs.Ble.Blesmsxn.MensagensBLE.#ctor(Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN,System.String[])">
+            <summary>
+            Construtor da classe de mensagens de erros BLE - Limites Crédito
+            </summary>
+            <param name="regraNegocio">Indica qual a mensagem no ENUM será utilizada</param>
+            <param name="argumentos">Lista de argumentos com conteúdo a ser utilizado em determinadas mensagens
+            ** Mensagens de Validação de Campo enviar:
+               Posição 0 -> Mensagem Usuário (Descrição do Campo na página, se a transação não possuir página atribuir o Nome do campo na tabela) 
+               Posição 1 -> Mensagem Operador (Nome do campo na tabela)</param>
+            ** Mensagens que utilizam variáveis adicionar o conteúdo das mesmas na mesma ordem que devem ser mostradas na mensagem 
+        </member>
+        <member name="M:Bergs.Ble.Blesmsxn.MensagensBLE.StringEnum(Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN)">
+            <summary>Retorna a mensagem</summary>
+            <param name="regraNegocio">codigo da regra de mensagens</param>
+            <returns>identificador da regra de mensagens</returns>
+        </member>
+        <member name="T:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN">
+            <summary>Códigos possíveis de mensagens</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RestrinjaFiltroBYA">
+            <summary>Sua consulta selecionou um número excessivo de registros. Favor alterar o filtro e tentar novamente</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RegNaoEncontrado">
+            <summary>Validação de Registro não Encontrado</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FiltroNaoEncontrado">
+            <summary>Validação de Registro não Encontrado para o Filtro fornecido</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FiltroVariosRegistros">
+            <summary>Validação de Registro com vários registros retornados</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.UltAtualizacao">
+            <summary>Validação de Registro utilizado por outro Usuário</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RegJaCadastrado">
+            <summary>Validação de Registro já Cadastrado</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RegJaCadastradoProdCredito">
+            <summary>já está cadastrado para a Política</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RestrinjaFiltro">
+            <summary>Restrinja o filtro informado devido ao grande número de registros na tabela [xxxxxxxxx].</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RnGer103Att">
+            <summary>Validação de Campos Alfanuméricos</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RnGer101Att">
+            <summary>Validação de Campos Obrigatórios</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RnGer102Att">
+            <summary>Validação de Campos Numéricos</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RnGer104Att">
+            <summary>Validação de Campos que devem ter conteúdo S ou N</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RnGer105Att">
+            <summary>Validação de Datas</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ExclusaoParecerProposta">
+            <summary>Erro excluindo dados de PARECER_PROPOSTA</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.InclusaoParecerProposta">
+            <summary>Erro incluindo dados de PARECER_PROPOSTA</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ExclusaoVoto">
+            <summary>Erro excluindo VOTO</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RnGer106Att">
+            <summary>Validação de Campos Alfabéticos</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RnGer107Att">
+            <summary>Validação de Datas - Verifica se a Final é maior ou igual a Inicial</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FimFluxoDeferimento">
+            <summary>Final do Fluxo de Deferimento</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FluxoDeferimentoInexistente">
+            <summary>Fluxo de Deferimento Inexistente para Tipo Pessoa / Código de Alçada Real informados</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ConcessaoCanceladaTaxaEspecial">
+            <summary>O cliente possui uma Solicitação de TAXA ESPECIAL em andamento no sistema BLU.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ChaveEstrangeiraReferenciada">
+            <summary>Fluxo de Deferimento Inexistente para Tipo Pessoa / Código de Alçada Real informados</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaAcessoBleslck">
+            <summary>"Falha ao acesso da Rotina de Limites Contratados (BLESLCK). Problema de Comunicação com o programa. Código de Retorno PXU.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaComunicacaoBleslck">
+            <summary>Falha da Rotina de Limites Contratados (BLESLCK). Problema de Comunicação com o programa. Código de Retorno Usr.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RetornosBleslck">
+            <summary>Falha da Rotina de Limites Contratados (BLESLCK). Retornos da Rotina: RETCODE=XX, SQLCODE=XXXX, MSG=XXXXXXXXXXX, SQLERRM=XXXXXXXX</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.GravacaoProposta">
+            <summary>Não foram recebidas informações obrigatórias para gravação da proposta. Tabela: XXXXXXXXXXX</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaBrmsclxn">
+            <summary>Falha na execução da consulta ao BRMSCLXN.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaComponenteExterno">
+            <summary>Falha ao acessar Componente Externo.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaComponenteMm3">
+            <summary>Falha ao acessar Componente MM3.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PendenciasCadastroCpfcnpj">
+            <summary>CPF/CNPJ informado possui Pendências de Cadastro.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ErroAcessoBanrigiro">
+            <summary>Erro ao acessar os dados de Negociação para Banrisul Giro.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ErroContratacaoBanrigiro">
+            <summary>Erro ao executar a Contratação de Banrisul Giro.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaPacoteTarifa">
+            <summary>Falha ao Carregar os Pacotes de Tarifas da TEB.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaPlanoAtual">
+            <summary>Falha ao Obter o Plano Atual do Cliente.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaParticaoAgencia">
+            <summary>Falha ao Obter a Partição da Agência do BTF.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.AlterarPacoteTarifa">
+            <summary>Falha ao Alterar o Pacote de Tarifas da TEB. Método BTFS15VW_ALTERAR_PLANOS_EXT.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaByasrek">
+            <summary>Falha ao Acionar a Rotina de Regras (BYASREK).</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaCategoriaAgencia">
+            <summary>Problemas ao obter a categoria da agência do componente BLESM3XN_OBTER_AGENCIA.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaConcessaoCanceladaAlcadaDeferimento">
+            <summary>Erro ao tentar obter o a ALÇADA do DEFERIMENTO. Rotina Chamada: BYASREK via PXUSMRXX.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.EmissaoTermo">
+            <summary>Mensagem para impressão/re-impressão do contrato.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaConsultaClienteEspecial">
+            <summary>Mensagem de consulta a cliente especial da rotina BMIS06VW.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ClienteNaoEspecial">
+            <summary>Mensagem de cliente não classificado como especial.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaCarregarTaxasBtp">
+            <summary>Erro ao tentar carregar taxas BTP.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ExtracontabilNaoPermitido">
+            <summary>Mensagem de extracontabil escolhido não permitido.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaConsultarBya">
+            <summary>Erro ao tentar consultar BYA. Erro retornado do BYA MM3.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaObterLimContratado">
+            <summary>Falha ao Obter o Limite Contratado no Cheque.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.TrocaAlcadaComiteDecisorio">
+            <summary>Troca de alçada não permitida pois a proposta não encontra-se na etapa de votação do comitê decisório. Tente novamente quando a proposta estiver na situação 'Em Votação na Alçada do Deferimento'.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaPxuosdxw">
+            <summary>Falha na chamada da PXUOSDXW para calcular data de vencimento na gravação da garantia. </summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaObterTaxasBtp">
+            <summary>Falha ao Obter Taxas BTP para os seguintes filtros informados:</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaGerenciaProcesso">
+            <summary>Falha ao acessar Componente MM3.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaConsultarBbh">
+            <summary>Erro ao Consultar BBH. Motivo={0}</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaRegistrarBcg">
+            <summary>"Processo interrompido devido aos dados de contrato estarem divergentes. CSS_BLE='{0}', CSS_BCG='{1}'";</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PoliticaLimitesNaoConfere">
+            <summary>"Conforme política de crédito, o valor de R$ {0} a deferir do {1} está {2} do que o valor {3} do produto: R$ {4}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ValorInteiroMultipoDez">
+            <summary>"Verificar o valor informado do produto {0}. O mesmo deve ser múltiplo de DEZ e os centavos igual a ZERO.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ValidaSaldoProdutos">
+            <summary>"{0} - REGISTRO NÃO PERMITIDO, {1} Excedidos para BEL</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ValidaAssinaturaApp">
+            <summary>"PROPOSTA PENDENTE DE ASSINATURA VIA BANRISUL DIGITAL Código Assinatura {0} para o Cliente {1}.|Contate o cliente e peça que assine no Banrisul Digital.|Ou,|Desejando cancelar a confirmação da CONCESSAO PF COM ASSINATURA DIGITAL e emitir o documento para o cliente assinar fisicamente, acesse Consultas PF > Limites Contratados PF e clique em Imprimir Proposta/Contrato.|{2}</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ComunicacaoBatchVersaoInexistente">
+            <summary>Não foi encontrado o pedido {0} para realizar a Comunicação Batch.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ComunicacaoBatchPedidoInexistente">
+            <summary>Não foi encontrado o pedido {0} para realizar a Comunicação Batch.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ComunicacaoBatchXmlInexistente">
+            <summary>Falha ao carregar XML de entrada: Msg={0}, CodRet={1}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ComunicacaoBatchException">
+            <summary>Erro na comunicação com Batch: Msg={0}, CodRet={1}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ConcessaoBleCancelar">
+            <summary>"Concessão Cancelada. Motivo={0}, CodREt={1}, Ponto={2}, Ponto={3}, Origem={4}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ConcessaoBleFalha">
+            <summary>"Falha ao iniciar concessão. Motivo={0}, CodREt={1}, Ponto={2}, Ponto={3}, Origem={4}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ClientePossuiContratado">
+            <summary>Cliente Possui Contratado fora da atual política. </summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.AlterarChequeEspecial">
+            <summary>Erro ao Alterar o Cheque Especial. Erro retornado do BYA MM3. </summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.AlterarLimiteChequeEspecial">
+            <summary>Erro ao alterar o Limite do Cheque Especial. Erro retornado do BYA MM3.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.AlterarDtvencChequeEspecial">
+            <summary>Erro ao a Data de Vencimento do Cheque Especial. Erro retornado do BYA MM3.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.AlterarExtracontabilChequeEsp">
+            <summary>Erro ao alterar o Extra-Contábil do Cheque Especial. Erro retornado do BYA MM3.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ValorAcimaSolicitado">
+            <summary>Valor informado acima do solicitaddo.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PercCdiAbaixo">
+            <summary>Percentual CDI abaixo do padrão.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PercCdiAcima">
+            <summary>Percentual CDI acima do máximo.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.VctoBanrigiro">
+            <summary>Erro no dia de vencimento do Banrigiro.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ErroTamanho">
+            <summary>Tamanho do campo informado maior que o definido na base.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaConsultarBdy">
+            <summary>Erro ao tentar consultar BDY. Erro retornado do BDY MM3.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaCalculoNcLider">
+            <summary>Erro ao tentar calcular o NC do Líder através da PXU.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaObterSituacaoProposta">
+            <summary>Erro ao obter a descrição da situação da Proposta.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaListarProdPropostaAnterior">
+            <summary>Erro ao tentar carregar dados da proposta anterior.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaListarProdPropostaAtual">
+            <summary>Erro ao tentar carregar dados da proposta atual.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaObterNomeLider">
+            <summary>Erro ao tentar obter nome do Líder.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PendenciasCadastroCpfcnpjConjuge">
+            <summary>CPF/CNPJ do Cônjuge possui Pendências de Cadastro.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PrzCheque">
+            <summary>Erro ao tentar incluir cheque com prazo igual ou inferio a zero.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.GravaDeferimento">
+            <summary>Erro ao tentar gravar deferimento sem todas informações obrigratórias.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RetornoGerenciaDeferimento">
+            <summary>Erro ao tentar gravar deferimento sem todas informações obrigratórias.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.CampoObrigatorio">
+            <summary>Mensagem de campo obrigatório utilizada nos métodos PreparaExecucao e ExecutaProcesso do BLESEYXN.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ErroComunicacaoByaspekByasepk">
+            <summary>Mensagem de erro de comunicação utilizada nos métodos PreparaExecucao e ExecutaProcesso do BLESEYXN.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ErroRetUsuarioByaspekByasepk">
+            <summary>Mensagem de retorno usuário diferente de 00 utilizada nos métodos PreparaExecucao e ExecutaProcesso do BLESEYXN.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ErroRetCodeByaspekByasepk">
+            <summary>Mensagem de retcode diferente de 00 utilizada nos métodos PreparaExecucao e ExecutaProcesso do BLESEYXN.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaObterDescrAlcada">
+            <summary>Erro ao tentar obter a descrição da Alçada.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaTrocaEtapa">
+            <summary>Falha na troca de etapa deferimento para novo tipo de comitê.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaExclusaoParecer">
+            <summary>Falha na exclusão do parecer / voto da proposta.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaObtencaoLista">
+            <summary>Falha na obtenção da lista de votantes da alçada.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaAtualizacaoAlcada">
+            <summary>Falha na atualização da alçada real.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaObtencaoRegistro">
+            <summary>Falha obtenção último registro da BLE.ETAPA_DEFERIMENTO.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaExclusaoRegistro">
+            <summary>Falha na exclusão do último registro da BLE.ETAPA_DEFERIMENTO.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaDefinicaoRegistro">
+            <summary>Falha na definição do último registro da BLE.ETAPA_DEFERIMENTO.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RetornoBrmSistOrigCalc">
+            <summary>Mensagem quando retorno do BRM (SistOrigCalc) for branco.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaAcessoRotina">
+            <summary>Erro ao tentar obter acessar rotina MM3.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.EnviaRegParaParecer">
+            <summary>Proposta enviada para registro de Parecer.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ParecerJaRegistrado">
+            <summary>Parecer já registrado.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.VotoMinerva">
+            <summary>Não pode haver mais de um deferidor por Alçada com poder de voto minerva.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.QtdDeferidoresPorAlcada">
+            <summary>Comitê deve ter, no mínimo, {0} deferidores presentes por alçada.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.DeferPossuiPropPendenteAlt">
+            <summary>Atenção: A alteração será efetuada, porém o deferidor possui ......</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.DeferPossuiPropPendenteExc">
+            <summary>O Deferidor {0} da Alçada {1} não pode ser excluído porque....</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.CodigoDeferidorInvalido">
+            <summary>Código do Deferidor Inválido.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.DeferNaoAssociadoAlcada">
+            <summary>Deferidor não associado à Alçada Informada.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ReimpressaoTermoProdutoEncerrado">
+            <summary>Deferidor não associado à Alçada Informada.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PoliticaDeCreditoParaProduto">
+            <summary>Política de Crédito não cadastrada no BLE para o produto={0}, perfil={1} e risco = {2}. Entrar em contato com a Unidade de Crédito. </summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.SemContaBCC">
+            <summary>Conta não encontrada no BCC.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ProcessoNaoPermitido">
+            <summary>Processo não permitido. Motivo: {0}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ProcessoInconsistente">
+            <summary>Processo com problema de ambiente. Motivo: {0}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.BwaFinalizarDeferimentoPFInconsistente">
+            <summary>Não é possível reenviar proposta via Sistema de Deferimento.\nMotivo: Limites autorizados pendentes de envio p/registro.\nEntre na transação Acompanhamento de Processos de Crédito PF e reative a proposta por lá.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaEnvioEmail">
+            <summary>Não é possível reenviar proposta via Sistema de Deferimento.\nMotivo: Limites autorizados pendentes de envio p/registro.\nEntre na transação Acompanhamento de Processos de Crédito PF e reative a proposta por lá.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.BwaFinalizarDeferimentoPFAssinaturaApp">
+            <summary>Não é possível reenviar proposta via Sistema de Deferimento.\nMotivo: Limites autorizados pendentes de assinatura pelo cliente no Banrisul Digital.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.BjpProtocoloAssinatura">
+            <summary>Proposta assinada digitalmente sem PROTOCOLO IP DE ASSINATURA.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.BjpReducaoMassificada">
+            <summary>Proposta de REDUÇÃO de limite com comunicação ao cliente por meio de MODAL ou SMS.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.RetornarFalhaMensagem">
+            <summary>Retorna mensagem de falha.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaChamadaRotina">
+            <summary>Falha na chamada da rotina {0}. CODRET={1}. MSG={2}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaSaldoBQI">
+            <summary>Não foi possível obter o Saldo da Conta. Motivo={2}.\n\nROTINA={0}. RET={1}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.IdPropostaBleNenhumRegistro">
+            <summary>Não existe proposta para a chave ID_PROPOSTA_BLE na foi informada.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.IdPropostaBleTamanho">
+            <summary>Chave ID_PROPOSTA_BLE não possui 22 caracteres.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PoliticaTpprodcredInexistente">
+            <summary>"Não Existe Política de Tipos de Produto de Crédito - CodRet=600</summary>  
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PoliticaTpprodcredIndisponivel">
+            <summary>Política de Tipos de Produto de Crédito Não está Disponibilizada para Uso - CodRet=610</summary>  
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PoliticaProdcredInexistente">
+            <summary>Não Existe Política de Produto de Crédito. Entre em contato com DEOCRE - CodRet=620.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.PoliticaProdcredIndisponivel">
+            <summary>Política de Produtos de Crédito Não está Disponibilizada para Uso - CodRet=630</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ProdutosNaoPriorizados">
+            <summary>Tipos de Produto de Crédito não foram Priorizados - CodRet=640</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ProdutoCreditoNaoEncontrado">
+            <summary>Produto não Encontrado na Tabela de Produtos de Crédito - BIB. Código de Produto = {0} - CodRet=650</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.CpfCnpjInvalido">
+            <summary>CPF ou CNPJ inválido</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.CampoExigeParecer">
+            <summary>Para selecionar o campo Exige Parecer é necessário que exista algum Deferidor cadastrado para a alçada!</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.NumContratoNaoGerado">
+            <summary>Número de contrato não foi gerado para a proposta</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.MaisDeUmaPropAtiva">
+            <summary>Possui mais de uma proposta ativa</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.NenhumaPropostaAtiva">
+            <summary>Nenhuma proposta ativa</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.VariasPropostaAtiva">
+            <summary>Existem mais de uma proposta ATIVA para o cliente {0}</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.ValidaTamanhoCampo">
+            <summary>Valida tamanho do campo de entrada</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.CalculadoraLimites">
+            <summary>Mostra todos erros ocorridos na Calculadora com uma Mensagem antes.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaConsultarPmt">
+            <summary>Não foi possível efetuar a simulação do valor PMT - BPV. CodRet={0}. Motivo={1}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaBrmPolitica">
+            <summary>Cliente CPF {0}, Perfil {1}, Risco {2} sem política de crédito. Contate a chave Credito Gestao Limites por e-mail.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaBrmRestricoes">
+            <summary>Cliente possui ocorrência(s) restritiva(s) para concessão do Mix de Produtos:{0}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaBrmCadastro">
+            <summary>Ficha cadastral não atualizada e/ou liberada. Providencie regularização antes da concessão.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaBrmImpedimento">
+            <summary>Cliente possui Impedimento(s)/Restrição(ões). Vide o Portal Banrisul > Crédito > Consulta Cálculo de Risco.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaBrmAmbiente">
+            <summary>Tente novamente. Caso o problema persista, contate a chave Credito Gestao Limites por e-mail.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaCargaProdutos">
+            <summary>Falha ao carregar Produtos de Crédito - BIB </summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaBluConta">
+            <summary>Falha ao obter a Conta Bib {0} na tabela BLU.CONTA.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.AssinaturaDigitalInvalida">
+            <summary>Assinatura digital inválida.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaAcessoBje">
+            <summary>Erro ao acessar BJE para validação da assinatura. Rotina externa: {0}. Falha: {1}.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.AssinaturaDigitalFalha">
+            <summary>{0} [Mensagem genérica. CodRet=904].</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.AssinaturaDigitalFalhaBvk">
+            <summary>Erro ao comunicar cliente via BVK.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaCnpjNomeCliente">
+            <summary>Erro ao tentar obter nome de cliente, devido a CNPJ errado. Erro retornado da BLESM3XN_NOME_CLIENTE.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaPoliticaCreditoInvalida">
+            <summary>Este cliente está enquadrado em um perfil/risco cuja política de crédito não está válida..</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensBLE.IdsRN.FalhaProcessoEmAndamento">
+            Já existe processo em andamento
+        </member>
+        <member name="T:Bergs.Ble.Blesmsxn.MensagensCA">
+            <summary>
+            Classe de mensagens de erros BLE - Limites Crédito
+            </summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensCA.paraUsuario">
+            <summary>para usuario</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensCA.paraOperador">
+            <summary>para operador</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensCA.identificador">
+            <summary>identificador</summary>
+        </member>
+        <member name="P:Bergs.Ble.Blesmsxn.MensagensCA.ParaOperador">
+            <summary>Retorna a mensagem para o Operador</summary>
+        </member>
+        <member name="P:Bergs.Ble.Blesmsxn.MensagensCA.ParaUsuario">
+            <summary>Retorna a mensagem para o Usuário</summary>
+        </member>
+        <member name="P:Bergs.Ble.Blesmsxn.MensagensCA.Identificador">
+            <summary>Retorna o Identificador</summary>
+        </member>
+        <member name="M:Bergs.Ble.Blesmsxn.MensagensCA.#ctor(Bergs.Ble.Blesmsxn.MensagensCA.IdsRN,System.String[])">
+            <summary>
+            Construtor da classe de mensagens de erros BLE - Limites Crédito
+            </summary>
+            <param name="regraNegocio">Indica qual a mensagem no ENUM será utilizada</param>
+            <param name="argumentos">Lista de argumentos com conteúdo a ser utilizado em determinadas mensagens
+            ** Mensagens de Validação de Campo enviar:
+               Posição 0 -> Mensagem Usuário (Descrição do Campo na página, se a transação não possuir página atribuir o Nome do campo na tabela) 
+               Posição 1 -> Mensagem Operador (Nome do campo na tabela)</param>
+            ** Mensagens que utilizam variáveis adicionar o conteúdo das mesmas na mesma ordem que devem ser mostradas na mensagem 
+        </member>
+        <member name="T:Bergs.Ble.Blesmsxn.MensagensCA.IdsRN">
+            <summary>Códigos possíveis de mensagens</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensCA.IdsRN.FormatoInvalidoCodCliente">
+            <summary>Formato do COD_CLIENTE deve ter 14 dígitos.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensCA.IdsRN.SequenciaProcesso">
+            <summary>argumentos[0]= identificador da mensagem[sequencia_proc]. Msg=Falha durante a chamada da rotina + argumentos[1]. CodRet=argumentos[2]. Msg=argumentos[3]</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensCA.IdsRN.PerfilOrigemDiferentePerfilBrm">
+            <summary>argumentos[0]= identificador da mensagem[sequencia_proc]. Msg=Não é possível continuar a Concessão de Limites PF. Motivo: Perfil da Origem + argumentos[1] + diferente do Perfil Calculado + argumentos[2]</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensCA.IdsRN.SolicitadoInferiorUtilizado">
+            <summary>argumentos[0]= identificador da mensagem[sequencia_proc]. Não é possível continuar a Concessão de Limites PF. Motivo: Valor Solicitado + argumentos[1] + inferior ao Valor Utilizado + argumentos[2] + para o + argumentos[3]</summary>
+        </member>
+        <member name="F:Bergs.Ble.Blesmsxn.MensagensCA.IdsRN.ProcessoPendente">
+            <summary>argumentos[0]= identificador da mensagem[sequencia_proc]. Não é possível continuar a Concessão de Limites PF. Motivo: Processo pendente para o cliente informado</summary>
+        </member>
+    </members>
+</doc>

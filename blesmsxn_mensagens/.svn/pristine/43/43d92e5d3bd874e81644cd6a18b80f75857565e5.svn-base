@@ -1,0 +1,15 @@
+﻿/************ ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
+* Arquivo Origem - $URL$
+* Revisao        - $Revision$
+*/
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace Bergs.Ble.Blesmsxn.pgm
+{
+    class Mensagem
+    {
+    }
+}
