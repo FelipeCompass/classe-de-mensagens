@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Blessexn</name>
+    </assembly>
+    <members>
+        <member name="T:Bergs.Ble.Blessexn.ServicosExternos">
+            <summary>Componente para obter serviços externos BLE</summary>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.CalculoPerfilRisco(Bergs.Ble.Blebtoxn.TOCalculoPerfilRisco)">
+            <summary>Rotina para calcular Perfil/Risco</summary>
+            <param name="toCalculoPerfilRisco">Transfer Objetc com os dados da chamada</param>
+            <returns>Retorna dados calculados do BRM</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.HistoricoConcessoes(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Rotina para retornar lista de Histórico de Concessões do cliente</summary>
+            <param name="toLimiteNegociado">Transfer Objetc com os dados da chamada</param>
+            <returns>Retorna dados calculados do BRM</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.RegistroReducaoAutomatica(Bergs.Ble.Blebtoxn.TORegistroAutomatico)">
+            <summary>Rotina para registrar redução de limites comunicados via BVK</summary>
+            <param name="toRegistroAutomatico">Transfer Objetc com os dados da chamada</param>
+            <returns>Retorna dados calculados do BRM</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.ObterIndicadoresBle(Bergs.Ble.Blebtoxn.TOIndicadoresBle)">
+            <summary>Obtém os indicadore BLE.</summary>
+            <param name="toProcessoBuq">Transfer Object com os dados da chamada.</param>
+            <returns>Retorna os indicadores do BLE</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.FinalizarProcesso(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Usado para finalizar o processo para PF.</summary>
+            <param name="toLimiteNegociado">Transfer Object com os dados da chamada.</param>
+            <returns>Retorna os indicadores do BLE</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.CancelarProcessoPF(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Cancela 1 processo de PF.</summary>
+            <param name="toLimiteNegociado">Transfer Object com os dados da chamada.</param>
+            <returns>Retorna os indicadores do BLE</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.ListarDocumentosParaOnboarding(Bergs.Ble.Blebtoxn.TOBcgDocumento)">
+            <summary>Obtém os indicadore BLE.</summary>
+            <param name="toBcgDocumento">Transfer Object com os dados da chamada.</param>
+            <returns>Retorna os indicadores do BLE</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.ObterDadosContextoAtividadeAtual(System.Int32)">
+            <summary>ObterInstancia</summary>
+            <param name="idProcesso"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.BvkRelatorioReducao(System.Int32,System.Int32,System.String,System.String)">
+            <summary>Rotina para gravar LOG dos clientes</summary>
+            <param name="totConcluidos">Total de Clientes Registrados</param>
+            <param name="totPendentes">Total de Clientes Pendentes</param>
+            <param name="lstRegistro">Lista de retorno do registro de clientes</param>
+            <param name="lstSemProc">Lista de clientes com processo NAO ENCONTRADO</param>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.BvkConverterData(System.String)">
+            <summary>Rotina para converter data hora BVK para char</summary>
+            <param name="sDataBvk">Data BVK</param>
+            <returns>Retorna data com 26 caracteres</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.BovAtualizaCodPoliticaCliProc(System.String,System.String,System.Decimal)">
+            <summary></summary>
+            <param name="sGravaLogHTT"></param>
+            <param name="sCodCliente"></param>
+            <param name="codPoliticaBov"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.BovRetornoMensagem(System.String,System.String[],System.Int32,Bergs.Ble.Blebtoxn.TOBovProposta)">
+            <summary></summary>
+            <param name="sGravaLogHTT"></param>
+            <param name="dadosCliente"></param>
+            <param name="codRet"></param>
+            <param name="toBovProposta"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.PopularTOClienteProcBya(System.String)">
+            <summary></summary>
+            <param name="codCliente"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.PopularTOChamadaBov(System.String,System.String)">
+            <summary></summary>
+            <param name="sCodCliente"></param>
+            <param name="sGravaLogHTT"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.PopularTOChamadaBrm(System.String,System.String)">
+            <summary>PopularTOChamadaBrm</summary>
+            <param name="sCodCliente">codigo cliente</param>
+            <param name="sGravaLogHTT">gravar LOG</param>
+            <returns>Retorna TO</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.PopularTORetornoBov(Bergs.Ble.Blebtoxn.TOBovProposta)">
+            <summary>PopularTORetornoBov</summary>
+            <param name="toBov">Transfer Object dos dados</param>
+            <returns>Retorna objeto populado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.PopularTORetornoBrm(Bergs.Ble.Blebtoxn.TOBrmCalcRiscoCliente)">
+            <summary></summary>
+            <param name="toBrm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternos.PopularInfoCliente(Bergs.Ble.Blebtoxn.TOClienteProcBya)">
+            <summary>PopularInfoCliente</summary>
+            <param name="toProcesso">Dados do Processo</param>
+            <returns>Retorna TO</returns>
+        </member>
+        <member name="T:Bergs.Ble.Blessexn.ServicosExternosWebService">
+            <summary>Classe que expõe para outros sistemas e para o legado os métodos de acesso aos metodos das ROTINAS GENERICAS.</summary>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.Obter(System.String)">
+            <summary>Obter limites contratados referentes aos campos BIG.LIM_PROD_CLI_MES_BLE.</summary>
+            <param name="xmlParametrosExt">XML de entrada para obter limites.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.BccAlterarDados(System.String)">
+            <summary>Rotina MM4 que substituirá a rotina BCCSB2VW.EXECUTA_PXUOMRXW (BYAS99VW.ALTERA_BCC).</summary>
+            <param name="xmlBccAlterarDados">XML de entrada para calcular perfil/risco do cliente.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.CalculoPerfilRisco(System.String)">
+            <summary>Obter Perfil/Risco do cliente BIG.LIM_PROD_CLI_MES_BLE.</summary>
+            <param name="xmlCalculoPerfilRisco">XML de entrada para calcular perfil/risco do cliente.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.ClienteContratado(System.String)">
+            <summary>Obter limites contratados referentes aos campos BIG.LIM_PROD_CLI_MES_BLE.</summary>
+            <param name="xmlClienteContratado">XML de entrada para obter limites.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.DadosOperador(System.String)">
+            <summary>Obter dados do operador logado.</summary>
+            <param name="xmlDadosOperador">XML de entrada para obter limites.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.AtualizaProcessoReducao(System.String)">
+            <summary>Serviço para chamada do BVK comunicar que cliente visualizou proposta</summary>
+            <param name="xmlDados">XML de entrada para registrar proposta.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.HistoricoConcessoes(System.String)">
+            <summary>Listar historico de concessoes para chamada do BRM.</summary>
+            <param name="xmlHistoricoConcessoes">XML de entrada para obter concessoes.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.ObterIndicadoresBle(System.String)">
+            <summary>Obtém os indicadores BLE.</summary>
+            <param name="xmlParametros">XML de entrada para obter concessoes.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.FinalizarProcesso(System.String)">
+            <summary>Reativa o processo para PF..</summary>
+            <param name="xmlTOLimiteNegociado">XML de entrada para obter concessoes.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.CancelarProcessoPF(System.String)">
+            <summary>Cancela 1 processo de PF.</summary>
+            <param name="xmlTOLimiteNegociado">XML de entrada para cancelar uma concessao.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.ListarDocumentosParaOnboarding(System.String)">
+            <summary>Lista documentos para onboarding.</summary>
+            <param name="xmlTOBcgDocumento">XML de entrada para cancelar uma concessao.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.ConsultarExtraContabilDepositoDestino(System.String)">
+            <summary>Obter limites contratados referentes aos campos BIG.ESPECIE_EXTRA.</summary>
+            <param name="xmlToEspecieExtra">XML de entrada para obter limites.</param>
+            <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blessexn.ServicosExternosWebService.ObterGravaLogHTT(System.String,System.Int16,System.String,System.String)">
+            <summary>Rotia para obter dados da tabela BLE.PARAMETROS_EXT</summary>
+            <param name="sistema">SISTEMA EXTERNO</param>
+            <param name="sequencia">CÓDIGO SEQUENCIA SISTEMA</param>
+            <param name="programa">NOME WEBSERVICE</param>
+            <param name="metodo">METODO WEBSERVICE</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

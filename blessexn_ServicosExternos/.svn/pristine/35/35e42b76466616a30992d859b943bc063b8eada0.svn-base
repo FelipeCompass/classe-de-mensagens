@@ -1,0 +1,5 @@
+﻿<!--*********** ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
+- Arquivo Origem - $URL$
+- Revisao        - $Revision$
+-->
+<%@ WebService Language="C#" Class="Bergs.Ble.Blessexn.ServicosExternosWebService" %>
