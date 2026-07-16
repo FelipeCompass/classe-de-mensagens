@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Bergs.Ble.Bleslnxn</RootNamespace>
+    <AssemblyName>Bleslnxn</AssemblyName>
+    <ProjectGuid>{5E7DBC76-C5DD-4D16-B346-3701E3FBBD5D}</ProjectGuid>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>2.0</OldToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>c:\soft\Ble\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>c:\soft\Ble\bin\Bleslnxn.xml</DocumentationFile>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>0618</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Bleslnxn.xml</DocumentationFile>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Blebt0xn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blebt0xn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blebtoxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blebtoxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Bleqlnxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Soft\Ble\bin\Bleqlnxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesb9xn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blesb9xn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesccxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesdlxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Soft\Ble\bin\Blesdlxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesexxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Soft\Ble\bin\Blesexxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Bleshcxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Soft\Ble\bin\Bleshcxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Bleshfxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Bleshfxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesl1xn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blesl1xn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesm3xn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Soft\Ble\bin\Blesm3xn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesmpxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\Ble\bin\Blesmpxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesmsxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Soft\BLE\bin\Blesmsxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesplxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Soft\Ble\bin\Blesplxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blespoxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesrgxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Soft\BLE\bin\Blesrgxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesyaxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blesyaxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Pwxoiexn, Version=1.0.0.0, Culture=neutral, PublicKeyToken=08606d990a0e8c66, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\soft\pwx\bin\pwxoiexn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Pwxoinxn, Version=4.0.0.0, Culture=neutral, PublicKeyToken=59daf1f8ae89c75c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\soft\pwx\bin\Pwxoinxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System" />
+    <Reference Include="System.Web.Services" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="pgm\Bleslnxn_AssemblyInfo.cs" />
+    <Compile Include="pgm\Bleslnxn_LimiteNegociado.cs" />
+    <Compile Include="pgm\Bleslnxn_LimiteNegociadoHistoricos.cs" />
+    <Compile Include="pgm\Bleslnxn_LimiteNegociadoGerenciar.cs" />
+    <Compile Include="pgm\Bleslnxn_LimiteNegociadoRotinas.cs" />
+    <Compile Include="pgm\Bleslnxn_LimiteNegociadoWebService.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Content Include="link\Bleslnxn_LimiteNegociadoWebService.asmx" />
+  </ItemGroup>
+    <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Target Name="BeforeBuild" />
+  <Target Name="AfterBuild" />
+  <PropertyGroup>
+    <PostBuildEvent>c:\soft\pwx\bin\pwxoaoxn.exe /event:pos /project:"$(ProjectPath)" /configType:$(ConfigurationName)</PostBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PreBuildEvent>c:\soft\pwx\bin\pwxoaoxn.exe /event:pre /project:"$(ProjectPath)" /configType:$(ConfigurationName)</PreBuildEvent>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Blesplxn</name>
+    </assembly>
+    <members>
+        <member name="T:Bergs.Ble.Blesplxn.ProdutoLimNegoc">
+            <summary>Classe que possui as regras de negócio para o acesso da tabela PRODUTO_LIM_NEGOC da base de dados BLE.</summary>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.Alterar(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc)">
+            <summary>Altera registro da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.Contar(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc)">
+            <summary>Conta quantidade de registros da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.Excluir(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc)">
+            <summary>Exclui registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.Incluir(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc)">
+            <summary>Inclui registro na tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.Listar(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc,Bergs.Pwx.Pwxoiexn.TOPaginacao)">
+            <summary>Lista registros da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <param name="toPaginacao">Classe da infra-estrutura contendo as informações de paginação.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.ListarProdutos(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc,Bergs.Pwx.Pwxoiexn.TOPaginacao)">
+            <summary>Lista registros da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <param name="toPaginacao">Classe da infra-estrutura contendo as informações de paginação.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.ListarProdutosPrioridades(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc,Bergs.Pwx.Pwxoiexn.TOPaginacao)">
+            <summary>Método listar referente à tabela PRODUTO_LIM_NEGOC por ORDER BY PRO.COD_LG, TIP.ORDEM_PRIORIDADE, PRO.ORDEM_PRIORIDADE</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <param name="toPaginacao">Classe da infra-estrutura contendo as informações de paginação.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.Obter(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc)">
+            <summary>Obtém registro da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.ObterProduto(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc)">
+            <summary>Obtém registro da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.ContarContratosEncerrados(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc)">
+            <summary>Conta quantidade de registros da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.ListarContratosEncerrados(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc,Bergs.Pwx.Pwxoiexn.TOPaginacao)">
+            <summary>Lista registros da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <param name="toPaginacao">Classe da infra-estrutura contendo as informações de paginação.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegoc.CancelarProdutos(Bergs.Ble.Blebtoxn.TOProdutoLimNegoc)">
+            <summary>Altera situação do produto para cancelado.</summary>
+            <param name="toProdutoLimNegoc">Transfer Object de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="T:Bergs.Ble.Blesplxn.ProdutoLimNegocWebService">
+            <summary>Classe que expõe para outros sistemas e para o legado os métodos de acesso à tabela PRODUTO_LIM_NEGOC da base de dados BLE.</summary>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegocWebService.CancelarProdutos(System.String)">
+            <summary>Altera situação do produto para cancelado.</summary>
+            <param name="xmlCancelarProdutos">XML de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegocWebService.ListarProdutos(System.String,System.String)">
+            <summary>Lista registros da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="xmlProdutoLimNegoc">XML de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <param name="xmlPaginacao">Classe da infra-estrutura contendo as informações de paginação.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegocWebService.ContarComprometimentoCartao(System.String)">
+            <summary>Altera situação do produto para cancelado.</summary>
+            <param name="xmlContarComprometimentoCartao">XML de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegocWebService.AlterarProduto(System.String)">
+            <summary>Lista registros da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="xmlProdutoLimNegoc">XML de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Blesplxn.ProdutoLimNegocWebService.ObterProduto(System.String)">
+            <summary>Lista registros da tabela PRODUTO_LIM_NEGOC.</summary>
+            <param name="xmlProdutoLimNegoc">XML de entrada referente à tabela PRODUTO_LIM_NEGOC.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+    </members>
+</doc>

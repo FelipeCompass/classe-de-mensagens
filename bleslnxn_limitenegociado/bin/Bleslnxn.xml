@@ -1,0 +1,485 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Bleslnxn</name>
+    </assembly>
+    <members>
+        <member name="T:Bergs.Ble.Bleslnxn.LimiteNegociado">
+            <summary>Classe que possui as regras de negócio para o acesso da tabela LIMITE_NEGOCIADO da base de dados BLE.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Bleslnxn.LimiteNegociado.ABRIDOR_ARQUIVOS_INFRA">
+            <summary>(Pwxwcoxn_FileView.aspx) Ferramenta de abrir arquivos da infra.</summary>
+        </member>
+        <member name="F:Bergs.Ble.Bleslnxn.LimiteNegociado.OPERADOR_APP">
+            <summary>Propostas assinadas pelo cliente via app.</summary>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.Alterar(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Altera registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.Contar(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Conta quantidade de registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.Excluir(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Exclui registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.CancelarProposta(Bergs.Ble.Blebtoxn.TOLimiteNegociado,Bergs.Ble.Blebtoxn.TOClienteProcBya)">
+            <summary>Cancela proposta junto ao sistema BWA.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <param name="toClienteProcBya">Transfer Object de entrada referente à tabela CLIENTE_PROC_BYA do sistema BYA.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.ExportarCSV(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Imprime a tela de lista em um arquivo CSV.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente àtabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.Imprimir(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Gera relatório da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta e o nome do relatório gerado, ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.Incluir(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Inclui registro na tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.Listar(Bergs.Ble.Blebtoxn.TOLimiteNegociado,Bergs.Pwx.Pwxoiexn.TOPaginacao)">
+            <summary>Lista registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <param name="toPaginacao">Classe da infra-estrutura contendo as informações de paginação.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.Obter(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.ObterUltimaNegociacao(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.ObterNegociacaoAnterior(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém proposta anterior da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.DesmarcarContratacaoMobile(Bergs.Ble.Blebtoxn.TOControleCliente)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toControleCliente">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.BjpParametrosMixPF(Bergs.Ble.Blebtoxn.TOBjpContrato)">
+            <summary>Metodo para Retornar parâmetros de envio para contrato BJP</summary>
+            <param name="toBjpContrato">Transfer Object para chamada da rotina de impressí£o de contratos BJP.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.BjpEmitirProtocolo(Bergs.Ble.Blebtoxn.TOBjpContrato)">
+            <summary>Metodo para emitir o protocolo do contrato BJP.</summary>
+            <param name="toBjpContrato">Transfer Object para chamada da rotina de impressao de contratos BJP.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.BwaObterPropostaBle(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.ContarComprometimentoCartao(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Pesquisa dados referentes ao item detalhado.</summary>
+            <param name="toLimiteNegociado">TO contendo as informações para busca</param>
+            <returns>Informações obtidas na base de dados.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.ByaClienteCampoObterEct(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Pesquisa dados referentes ao item detalhado.</summary>
+            <param name="toLimiteNegociado">TO contendo as informações para busca</param>
+            <returns>Informações obtidas na base de dados.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.ByaClienteProcessoObter(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Pesquisa dados referentes ao item detalhado.</summary>
+            <param name="toLimiteNegociado">TO contendo as informações para busca</param>
+            <returns>Informações obtidas na base de dados.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociado.ParametrosProtocolo(Bergs.Ble.Blebtoxn.TOBjpContrato)">
+            <summary>Rotina para gerar dados de impressão do BJP</summary>
+            <param name="toBjpContrato">Dados do Protocolo da Assinatura</param>
+            <returns>Retorna string de parâmetros para imprimir protocolo</returns>
+        </member>
+        <member name="T:Bergs.Ble.Bleslnxn.LimiteNegociadoHistoricos">
+            <summary>Classe que possui as regras de negócio para o acesso da tabela LIMITE_NEGOCIADO da base de dados BLE.</summary>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoHistoricos.ByaHistoricos(Bergs.Ble.Blebtoxn.TOClienteProcBya)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toClienteProcesso">Transfer Object de entrada referente tabela BYA.CLIENTE_PROCESSO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoHistoricos.ByaHistoricoCampo(System.DateTime,Bergs.Ble.Blebtoxn.TOClienteCampoBya)">
+            <summary>Incluir registros na tabela BYA.HISTORICO_CAMPO.</summary>
+            <param name="dthrInicioProc">DTHR_INICIO_PROC da tabela BYA.CLIENTE_PROCESSO</param>
+            <param name="toClienteCampo">Transfer Object de entrada referente tabela BYA.CLIENTE_CAMPO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoHistoricos.ByaHistoricoProduto(System.DateTime,System.Int16,Bergs.Ble.Blebtoxn.TOClienteProdBya)">
+            <summary>Incluir registros na tabela BYA.HISTORICO_PRODUTO.</summary>
+            <param name="dthrInicioProc">DTHR_INICIO_PROC da tabela BYA.CLIENTE_PROCESSO</param>
+            <param name="seqProcesso">SEQ_PROCESSO da tabela BYA.CLIENTE_PROCESSO</param>
+            <param name="toClienteProduto">Transfer Object de entrada referente tabela BYA.CLIENTE_PRODUTO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="T:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar">
+            <summary>Classe que possui as regras de negócio para o acesso da tabela LIMITE_NEGOCIADO da base de dados BLE.</summary>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.ObterPropostaAtiva(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém proposta ativa (SIT_NEGOCIACAO 2 ou 6) e DT_ENCERRAMENTO nula.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente tabela BLE.LIMITE_NEGOCIADO</param>
+            <returns>Deve-se testar por toLimiteNegociado.Contratado: S, existe proposta ATIVA - N, não existe.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.ByaAlterar(Bergs.Ble.Blebtoxn.TOByaAssinaturaDigital,Bergs.Ble.Blebtoxn.TOClienteProcBya)">
+            <summary>Alterar dados da tabela BYA.CLIENTE_PROCESSO e gravar OPERADOR quem cancelou pedido de assinatura app.</summary>
+            <param name="toByaAssinaturaDigital">Transfer Object de entrada referente tabela BYA.ASSINATURA_DIGITAL</param>
+            <param name="toClienteProcBya">Transfer Object de entrada referente tabela BYA.CLIENTE_PROCESSO</param>
+            <returns>Deve-se testar por toLimiteNegociado.Contratado: S, existe proposta ATIVA - N, não existe.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.ImprimirPropostaAtiva(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém proposta ativa (SIT_NEGOCIACAO 2 ou 6) e DT_ENCERRAMENTO nula.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente tabela BLE.LIMITE_NEGOCIADO</param>
+            <returns>Deve-se testar por toLimiteNegociado.Contratado: S, existe proposta ATIVA - N, não existe.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.ObterIdPropostaBle(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém proposta ativa (SIT_NEGOCIACAO 2 ou 6) e DT_ENCERRAMENTO nula.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente tabela BLE.LIMITE_NEGOCIADO</param>
+            <returns>Deve-se testar por toLimiteNegociado.Contratado: S, existe proposta ATIVA - N, não existe.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.ExcluirNegociados(Bergs.Ble.Blebtoxn.TOMixProdutosPF)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toMixProdutosPF">Transfer Object de entrada referente aos dados de solicitação de LIMITES.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.IncluirNegociados(Bergs.Ble.Blebtoxn.TOMixProdutosPF)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toMixProdutosPF">Transfer Object de entrada referente aos dados de solicitação de LIMITES.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.ListarContratados(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém proposta ativa (SIT_NEGOCIACAO 2 ou 6) e DT_ENCERRAMENTO nula.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente tabela BLE.LIMITE_NEGOCIADO</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.GerarImpressaoPropAtiva(Bergs.Ble.Blebtoxn.TOLimiteNegociado,System.String)">
+            <summary>Rotina para gerar dados do relatório</summary>
+             <param name="toLimiteNegociado">Transfer Object de entrada com os dados da proposta do relatório</param>
+             <param name="codCliente">CPF do cliente com máscara</param>
+             <returns>Retorna caminho do relatório gerado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.AcaoDivisaoLimNegoc(Bergs.Ble.Blebtoxn.TOMixProdutosPF,System.String)">
+            <summary>Método privado para incluir registros na tabela BLE.PRODUTO_LIM_NEGOC</summary>
+            <param name="toMixProdutosPF">Transfer Object dos dados da Assinatura</param>
+            <param name="sAcao">Parametros para INCLUIR ou EXCLUIR</param>
+            <returns>Retorna 1 com inclusão sucesso</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.AcaoLimiteNegociado(Bergs.Ble.Blebtoxn.TOMixProdutosPF,System.String)">
+            <summary>Método privado para incluir registros na tabela BLE.PRODUTO_LIM_NEGOC</summary>
+            <param name="toMixProdutosPF">Transfer Object dos dados da Assinatura</param>
+            <param name="sAcao">Parametros para INCLUIR ou EXCLUIR</param>
+            <returns>Retorna 1 com inclusão sucesso</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.AcaoProdutoLimNegoc(Bergs.Ble.Blebtoxn.TOMixProdutosPF,System.String)">
+            <summary>Método privado para incluir registros na tabela BLE.PRODUTO_LIM_NEGOC</summary>
+            <param name="toMixProdutosPF">Transfer Object dos dados da Assinatura</param>
+            <param name="sAcao">Parametros para INCLUIR ou EXCLUIR</param>
+            <returns>Retorna 1 com inclusão sucesso</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.ExcluirParecer(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Método privado para incluir registros na tabela BLE.LIMITE_NEGOCIADO</summary>
+            <param name="toLimiteNegociado">Transfer Object dos dados da Proposta</param>
+            <returns>Retorna 1 com inclusão sucesso</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.CamposObrigatorios(System.String,Bergs.Ble.Blebtoxn.TOMixProdutosPF)">
+            <summary>Método privado para validar campos obrigatorios</summary>
+            <param name="sRotina">Rotina que será validado os campos obrigatórios</param>
+            <param name="toMixProdutosPF">Transfer Object dos dados da Assinatura</param>
+            <returns>S - validação OK / N - falhou na validação, campo obrigatorio</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.PopularTOLimiteCalculado(Bergs.Ble.Blebtoxn.TOMixProdutosPF)">
+            <summary>Retorno sucesso do serviço</summary>
+            <param name="toMixProdutosPF">Transfer Object da Assinatura Digital</param>
+            <returns>TO Limite Negociado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.PopularTOLimiteNegociado(Bergs.Ble.Blebtoxn.TOMixProdutosPF)">
+            <summary>Retorno sucesso do serviço</summary>
+            <param name="toMixProdutosPF">Transfer Object da Assinatura Digital</param>
+            <returns>TO Limite Negociado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.PopularTODivisaoLimNegoc(Bergs.Ble.Blebtoxn.TOMixProdutosPF)">
+            <summary>Retorno sucesso do serviço</summary>
+            <param name="toMixProdutosPF">Transfer Object da Assinatura Digital</param>
+            <returns>TO Limite Negociado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoGerenciar.PopularTOProdutoLimNegoc(Bergs.Ble.Blebtoxn.TOMixProdutosPF)">
+            <summary>Retorno sucesso do serviço</summary>
+            <param name="toMixProdutosPF">Transfer Object da Assinatura Digital</param>
+            <returns>TO Limite Negociado</returns>
+        </member>
+        <member name="T:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas">
+            <summary>Classe que possui as regras de negócio para o acesso da tabela LIMITE_NEGOCIADO da base de dados BLE.</summary>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppRetornoAssinatura(Bergs.Ble.Blebtoxn.TOByaAssinaturaDigital)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toByaAssinaturaDigital">Transfer Object de entrada referente tabela BYA.ASSINATURA_DIGITAL.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppAlterarProposta(Bergs.Ble.Blebtoxn.TOLimiteNegociado,System.String)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente tabela LIMITE_NEGOCIADO.</param>
+            <param name="idContratoBjpNew">Conteudo para alterar.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppAtualizarTermoBjpPF(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Metodo para Retornar parâmetros de envio para contrato BJP</summary>
+            <param name="toLimiteNegociado">Transfer Object para chamada da rotina de impressí£o de contratos BJP.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppObterProposta(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="toLimiteNegociado">Transfer Object de entrada referente í  tabela LIMITE_NEGOCIADO.</param>
+            <returns>Classe de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.BjpFormataValor(System.String)">
+            <summary>Formatar valor em moeda</summary>
+            <param name="valor">valor a ser formatado</param>
+            <returns>valor retornado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.BjpVencimentoProduto(System.DateTime,System.String,System.String)">
+            <summary>Metodo que gera vencimento do produto de acordo com prazo da tabela BLE.PRODUTO_LIM_NEGOC</summary>
+            <param name="dataNegoc">Vencimento do contrato</param>
+            <param name="unidadeNegoc">Campo UNIDADE_PRAZO da tabela BLE.PRODUTO_LIM_NEGOC</param>
+            <param name="prazoNegoc">Campo PRAZO_NEGOC da tabela BLE.PRODUTO_LIM_NEGOC</param>
+            <returns>Retorna o vencimento do produto</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppAlterarDados(System.String,Bergs.Ble.Blebtoxn.TOLimiteNegociado,System.String,System.Int16)">
+            <summary>Método para registrar automaticamente propostas suspensas no acompanhamento de processo</summary>
+            <param name="sGravaLogHTT">Parametro para gravar LOG sem restricao HTT.</param>
+            <param name="toLimNegoc">Transfer Object das tabelas BLE.LIMITE_NEGOCIADO.</param>
+            <param name="indOrigemChamada">Flag para atualizar campos do retorno da assinatura: N - não altera dados | B - dados enviados pelo BEL | E - saldo Excedido.</param>
+            <param name="sitNegociacao">Nova situção negociação da proposta.</param>
+            <returns>Gravação de log no caminho especificado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppControleCliente(Bergs.Ble.Blebtoxn.TOLimiteNegociado,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>Método para registrar automaticamente propostas suspensas no acompanhamento de processo</summary>
+            <param name="toLimiteNegociado">Transfer Object das tabelas BLE.LIMITE_NEGOCIADO.</param>
+            <param name="oDicSaldo">Dicionario de dados para verificar se produto tem valor contatado no canal.</param>
+            <returns>Gravação de log no caminho especificado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppProcessoBya(System.String,Bergs.Ble.Blebtoxn.TOLimiteNegociado,Bergs.Ble.Blebtoxn.TOByaAssinaturaDigital,System.Boolean)">
+            <summary>Método para registrar automaticamente propostas suspensas no acompanhamento de processo</summary>
+            <param name="sGravaLog">Parametro para gravar LOG sem restricao HTT.</param>
+            <param name="toLimNegoc">Transfer Object das tabelas BLE.</param>
+            <param name="toByaAssinaturaDigital">Transfer Object das tabelas BYA.ASSINATURA_DIGITAL.</param>
+            <param name="bChamadaBel">Controle para verificar se servico da assinatura veio do aplicativo.</param>
+            <returns>Gravação de log no caminho especificado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppValidaSaldoCliente(System.String,Bergs.Ble.Blebtoxn.TOLimiteNegociado,Bergs.Ble.Blebtoxn.TOClienteProcBya,System.String)">
+            <summary>Método para registrar automaticamente propostas suspensas no acompanhamento de processo</summary>
+            <param name="sGravaLogHTT">Parametro para gravar LOG sem restricao HTT.</param>
+            <param name="toLimiteNegociado">Transfer Object das tabelas BLE.LIMITE_NEGOCIADO.</param>
+            <param name="toClienteProcesso">Transfer Object das tabelas BYA.CLIENTE_PROCESSO.</param>
+            <param name="sDataVcto">Data Vencimento da Assinatura Digital.</param>
+            <returns>Gravação de log no caminho especificado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppValidaSaldoProdutos(System.String,Bergs.Ble.Blebtoxn.TOLimiteNegociado,System.Int16)">
+            <summary>Método para registrar automaticamente propostas suspensas no acompanhamento de processo</summary>
+            <param name="sGravaLogHTT">Parametro para gravar LOG sem restricao HTT.</param>
+            <param name="toLimiteNegociado">Transfer Object das tabelas BLE.LIMITE_NEGOCIADO.</param>
+            <param name="codProcesso">COD_PROCESSO da tabela BYA.CLIENTE_PROCESSO.</param>
+            <returns>Gravação de log no caminho especificado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppValidaIndAssinatura(System.String,Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Método para verificar se proposta já foi assinada pelo cliente no aplicativo</summary>
+            <param name="sGravaLogHTT">Parametro para gravar LOG sem restricao HTT.</param>
+            <param name="toLimiteNegociado">Transfer Object das tabelas BLE.LIMITE_NEGOCIADO.</param>
+            <returns>Retorna identificador 90, para sucesso do serviço ou 98 para dar falha no serviço</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.RnValidarCliente(System.String,Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Método para validar qual cliente deverá ser atualizado</summary>
+            <param name="sGravaLogHTT">Parametro para gravar LOG sem restricao HTT.</param>
+            <param name="toLimiteNegociado">Transfer Object das tabelas BLE.LIMITE_NEGOCIADO.</param>
+            <returns>Codigo do cliente para atualizar na base</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.AppCamposObrigatorios(Bergs.Ble.Blebtoxn.TOByaAssinaturaDigital)">
+            <summary>Método privado para validar campos obrigatorios da Assinatura</summary>
+            <param name="toByaAssinaturaDigital">Transfer Object dos dados da Assinatura</param>
+            <returns>S - validação OK / N - falhou na validação, campo obrigatorio</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.PopularTOLimiteNegociado(Bergs.Ble.Blebtoxn.TOByaAssinaturaDigital)">
+            <summary>Retorno sucesso do serviço</summary>
+            <param name="toByaAssinaturaDigital">Transfer Object da Assinatura Digital</param>
+            <returns>TO Limite Negociado</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.PopularTOClienteProcBya(Bergs.Ble.Blebtoxn.TOLimiteNegociado)">
+            <summary>Retorno sucesso do serviço</summary>
+            <param name="toLimiteNegociado">Transfer Object Limite Negociado</param>
+            <returns>TO Cliente Proc Bya</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoRotinas.PopularTOByaAssinaturaDigital(System.String[],System.Boolean,System.Int16)">
+            <summary>Retorno sucesso do serviço</summary>
+            <param name="oParametros">Parametros tipo string: Identificador, MensagemOrigem, IndTelaBss</param>
+            <param name="bRetornoOrigem">Parametro tipo boolean: RetornoOrigem</param>
+            <param name="iCodRetorno">Parametro tipo Int16: CodRetorno</param>
+            <returns>TO Bya Assinatura Digital</returns>
+        </member>
+        <member name="T:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService">
+            <summary>Classe que expõe para outros sistemas e para o legado os métodos de acesso à tabela LIMITE_NEGOCIADO da base de dados BLE.</summary>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.Alterar(System.String)">
+            <summary>Altera um ou mais registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlLimiteNegociado">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.Contar(System.String)">
+            <summary>Conta quantidade de registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlLimiteNegociado">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.Excluir(System.String)">
+            <summary>Exclui um ou mais registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlLimiteNegociado">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.Incluir(System.String)">
+            <summary>Inclui um ou mais registros na tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlLimiteNegociado">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.Listar(System.String,System.String)">
+            <summary>Lista registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlLimiteNegociado">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <param name="xmlPaginacao">Classe da infra-estrutura contendo as informações de paginação.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.Obter(System.String)">
+            <summary>Obtém registro da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlLimiteNegociado">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.DadosExtratoConsolidado(System.String)">
+            <summary>Altera um ou mais registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlExtratoConsolidado">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.ParecerOperador(System.String)">
+            <summary>Obtem registro da tabela PARECER_OPERADOR.</summary>
+            <param name="xmlParecerOperador">XML de entrada referente à tabela PARECER_OPERADOR.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.ParecerOperadorListar(System.String)">
+            <summary>Obtem registro da tabela PARECER_OPERADOR.</summary>
+            <param name="xmlParecerOperador">XML de entrada referente à tabela PARECER_OPERADOR.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.ControleClienteContar(System.String)">
+            <summary>Acessa registros da tabela BLE.CONTROLE_CLIENTE.</summary>
+            <param name="xmlControleCliente">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.ControleClienteObter(System.String)">
+            <summary>Acessa registros da tabela BLE.CONTROLE_CLIENTE.</summary>
+            <param name="xmlControleCliente">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.DesmarcarContratacaoMobile(System.String)">
+            <summary>Acessa registros da tabela BLE.CONTROLE_CLIENTE.</summary>
+            <param name="xmlDesmarcarContratacaoMobile">XML de entrada referente à tabela CONTROLE_CLIENTE.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.ControleClienteValidar(System.String)">
+            <summary>Acessa registros da tabela BLE.CONTROLE_CLIENTE.</summary>
+            <param name="xmlControleClienteValidar">XML de entrada referente à tabela CONTROLE_CLIENTE.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.AppRetornoAssinatura(System.String)">
+            <summary>Acessa registros da tabela BLE.CONTROLE_CLIENTE.</summary>
+            <param name="xmlDados">XML de entrada referente à tabela CONTROLE_CLIENTE.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BjpImprimirContrato(System.String)">
+            <summary>Imprimir contrato do Termo de Adesão dos Produtos PF</summary>
+            <param name="xmlBjpImprimirTermo">XML de entrada com nomes das TAGs do BJP.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BjpImprimirEncerramento(System.String)">
+            <summary>Imprimir contrato do Termo de Adesão dos Produtos PF</summary>
+            <param name="xmlBjpImprimirTermo">XML de entrada com nomes das TAGs do BJP.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BpvAlteraLimitesPF(System.String)">
+            <summary>Altera ou Inclui registros da tabela do BVP através das rotinas BVPS01I ou BVPS03I.</summary>
+            <param name="xmlBpvAlteraLimites">XML de entrada referente à comunicação com o SISTEMA BVP.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BpvContrataProdutosPF(System.String)">
+            <summary>Altera ou Inclui registros da tabela do BVP através das rotinas BVPS01I ou BVPS03I.</summary>
+            <param name="xmlBpvContrataProdutos">XML de entrada referente à comunicação com o SISTEMA BVP.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.HistConcessaoContar(System.String)">
+            <summary>Conta registros da tabela BLE.HIST_CONCESSAO.</summary>
+            <param name="xmlHistConcessao">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.HistConcessaoObterBwa(System.String)">
+            <summary>Conta registros da tabela BLE.HIST_CONCESSAO.</summary>
+            <param name="xmlHistConcessao">XML de entrada referente à tabela LIMITE_NEGOCIADO.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BwaAlcadaCalcular(System.String)">
+            <summary>Altera um ou mais registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlBwaCalcularAlcada">XML de entrada referente à comunicação com o SISTEMA BWA.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BwaIncluirPropostaProduto(System.String)">
+            <summary>Altera um ou mais registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlBwaIncluirPropostaProduto">XML de entrada referente à comunicação com o SISTEMA BWA.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BwaObterPropostaBle(System.String)">
+            <summary>Altera um ou mais registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlBwaObterPropostaBle">XML de entrada referente à comunicação com o SISTEMA BWA.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BwaRegistrarProposta(System.String)">
+            <summary>Altera um ou mais registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlBwaRegistrarProposta">XML de entrada referente à comunicação com o SISTEMA BWA.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.FinalizarDeferimento(System.String)">
+            <summary>Comunicação de Retorno do BWA para a Origem.</summary>
+            <param name="xmlDados">XML de entrada referente à comunicação com o SISTEMA BWA.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.BwaCancelarProposta(System.String)">
+            <summary>Altera um ou mais registros da tabela LIMITE_NEGOCIADO.</summary>
+            <param name="xmlBwaCancelarProposta">XML de entrada referente à comunicação com o SISTEMA BWA.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.AtualizarTermoBjpApp(System.String)">
+            <summary>Imprimir contrato do Termo de Adesão dos Produtos PF</summary>
+            <param name="xmlAtualizarTermoBjpApp">XML de entrada com nomes das TAGs do BJP.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.ByaCancelarAssinatura(System.String)">
+            <summary>Reativar Processo através de uma lista de processos suspensos.</summary>
+            <param name="xmlByaCancelarAssinatura">XML de entrada com os processos suspensos.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+        <member name="M:Bergs.Ble.Bleslnxn.LimiteNegociadoWebService.ByaReativarProcessoPF(System.String)">
+            <summary>Reativar Processo através de uma lista de processos suspensos.</summary>
+            <param name="xmlByaReativarProcessoPF">XML de entrada com os processos suspensos.</param>
+            <returns>XML de retorno contendo as informações de resposta ou as informações de erro.</returns>
+        </member>
+    </members>
+</doc>
