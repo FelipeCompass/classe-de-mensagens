@@ -133,6 +133,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="pgm\Blessexn_AssemblyInfo.cs" />
+    <Compile Include="pgm\Blessexn_EncerramentoDeLimitesCartaoMixPF.cs" />
     <Compile Include="pgm\Blessexn_ServicosExternos.cs" />
     <Compile Include="pgm\Blessexn_ServicosExternosWebService.cs">
       <SubType>Component</SubType>
