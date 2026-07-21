@@ -45,7 +45,7 @@ namespace Bergs.Ble.Blessexn
                 {
                     return this.Infra.RetornarSucesso<Int32>(
                         1,
-                        new MensagensBLE(MensagensBLE.IdsRN.NenhumaPropostaAtiva, this.FormatarCpf(toLimiteNegociado)));
+                        new Bergs.Ble.Blesmsxn.pgm.Mensagem(this.Infra, 691, this.FormatarCpf(toLimiteNegociado)));
                 }
 
                 TOLimiteNegociado toPropostaAtiva = retPropostaAtiva.Dados;
@@ -60,8 +60,9 @@ namespace Bergs.Ble.Blessexn
 
                 if (retListarProdutos.Dados == null || retListarProdutos.Dados.Count == 0)
                 {
-                    return this.Infra.RetornarFalha<Int32>(
-                        new MensagemIdentificada(938, "Cliente nao possui limite de Cartao de Credito Ativo."));
+                    return this.Infra.RetornarSucesso<Int32>(
+                        1,
+                        this.CriarMensagemRetorno(938, "Cliente nao possui limite de Cartao de Credito Ativo."));
                 }
 
                 this.AtualizarListaProdutos(listaProdutos, retListarProdutos.Dados);
@@ -239,6 +240,24 @@ namespace Bergs.Ble.Blessexn
 
             UInt64 cpfNumero = Convert.ToUInt64(cpf);
             return cpfNumero.ToString(@"000\.000\.000\-00");
+        }
+
+        /// <summary>
+        /// Cria mensagem dinamica ou local de fallback.
+        /// </summary>
+        /// <param name="identificador">Codigo da mensagem.</param>
+        /// <param name="textoPadrao">Texto padrao quando nao houver cadastro.</param>
+        /// <returns>Mensagem pronta para retorno.</returns>
+        private Mensagem CriarMensagemRetorno(Int16 identificador, String textoPadrao)
+        {
+            Bergs.Ble.Blesmsxn.pgm.Mensagem mensagem = new Bergs.Ble.Blesmsxn.pgm.Mensagem(this.Infra, identificador);
+
+            if (!"Mensagem nao definida.".Equals(mensagem.ParaOperador, StringComparison.Ordinal))
+            {
+                return mensagem;
+            }
+
+            return new MensagemIdentificada(identificador, textoPadrao);
         }
 
         /// <summary>

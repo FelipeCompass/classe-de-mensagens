@@ -17,7 +17,7 @@ BLE - Critérios de Aceite
 Definição:
      
      Mensagens:
-         1. Criar serviços Q e S para obtenção das mensagens 
+         1. Criar serviços Q e S para obtenção das mensagens
          2. Usar gerador e inclusão de codigo BTR 
          3. Da pra usar (MS) para Q: Bleqmsxn (classe "Mensagens", no plural)
          4. Para S ja existe um MS: Blesmxxn
