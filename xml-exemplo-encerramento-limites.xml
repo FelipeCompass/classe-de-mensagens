@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+  <status codigoretorno="00" codigomensagem="" mensagem="" />
+  <dados>
+    <registrousuario
+      num_cliente="033827989"
+      num2_cliente="0"
+      nc_cliente="05"
+      cod_operador_enc="B43802"
+      tipo_pessoa="F"
+      grava_log_htt="NAO" />
+  </dados>
+</xml>

@@ -62,6 +62,11 @@
       <HintPath>..\..\..\..\soft\BLE\bin\Blesexxn.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Blebtgxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blebtgxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Blesguxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\soft\BLE\bin\Blesguxn.dll</HintPath>
@@ -72,9 +77,28 @@
       <HintPath>..\..\..\..\soft\Ble\bin\Bleshcxn.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Blesl1xn">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blesl1xn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesdlxn">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blesdlxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blespcxn">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blespcxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Bleslnxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\..\soft\BLE\bin\Bleslnxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Blesm3xn">
+      <HintPath>..\..\..\..\..\soft\BLE\bin\Blesm3xn.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Blesmpxn, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
@@ -127,17 +151,27 @@
       <HintPath>C:\soft\pwx\bin\Pwxoinxn.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Blesplxn">
+      <HintPath>..\..\..\..\soft\BLE\bin\Blesplxn.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core" />
     <Reference Include="System.Xml" />
     <Reference Include="System" />
     <Reference Include="System.Web.Services" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="pgm\Blessexn_AssemblyInfo.cs" />
+    <Compile Include="pgm\Blessexn_ConsultaLimiteContratadoConsolidado.cs" />
+    <Compile Include="pgm\Blessexn_AlteracaoDeLimitesCartaoMixPF.cs" />
+    <Compile Include="pgm\Ativacao\Blessexn_AlteracaoDeLimitesCartaoMixPF.cs" />
     <Compile Include="pgm\Blessexn_EncerramentoDeLimitesCartaoMixPF.cs" />
     <Compile Include="pgm\Blessexn_ServicosExternos.cs" />
     <Compile Include="pgm\Blessexn_ServicosExternosWebService.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="pgm\Blessexn_TradutorBya.cs" />
+    <Compile Include="pgm\Blessexn_TermoUnico.cs" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />

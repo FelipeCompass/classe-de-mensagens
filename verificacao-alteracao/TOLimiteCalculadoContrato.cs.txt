@@ -1,0 +1,453 @@
+/************ ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
+* Arquivo Origem - $URL: https://svnp/svn/ble/geral/branches/CRE2686P/blebtoxn/pgm/Blebtoxn_TOLimiteCalculado.cs $
+* Revisao        - $Revision: 8402 $
+*/
+using Bergs.Pwx.Pwxodaxn;
+using Bergs.Pwx.Pwxoiexn;
+using System;
+using System.Xml.Serialization;
+
+namespace Bergs.Ble.Blebtoxn
+{       
+    /// <summary>Representa um registro da tabela LIMITE_CALCULADO da base de dados BLE.</summary>
+    public class TOLimiteCalculado : TOTabela
+    {
+        #region Atributos
+        #region Chaves Primárias
+        private CampoObrigatorio<DateTime> dthrCalculoLg;
+        private CampoObrigatorio<Int16> num2Cliente;
+        private CampoObrigatorio<Int32> numCliente;
+        private CampoObrigatorio<String> tipoPessoa;
+        #endregion
+
+        #region Campos Obrigatórios
+        private CampoObrigatorio<Int16> agenciaOperador;
+        private CampoObrigatorio<Int16> classificRisco;
+        private CampoObrigatorio<Int16> classifRiscoMix;
+        private CampoObrigatorio<String> codContaMae;
+        private CampoObrigatorio<String> codOperador;
+        private CampoObrigatorio<Int16> codProcesso;
+        private CampoObrigatorio<Decimal> codTpPerfil;
+        private CampoObrigatorio<Decimal> codTpPerfilMix;
+        private CampoObrigatorio<Decimal> limiteGlobalCalc;
+        private CampoObrigatorio<Decimal> limiteMaxCalc;
+        private CampoObrigatorio<Decimal> limiteMinCalc;
+        private CampoObrigatorio<Decimal> ncCliente;
+        private CampoObrigatorio<DateTime> ultAtualizacao;
+        private CampoObrigatorio<Decimal> lgCtCalc;
+        private CampoObrigatorio<Decimal> lgCtMaxCalc;
+        private CampoObrigatorio<Decimal> lgCtMinCalc;
+        #endregion
+
+        #region Campos Opcionais
+        private CampoOpcional<String> indCommit;
+        #endregion
+        #endregion
+
+        #region Propriedades
+        #region Chaves Primárias
+        /// <summary>Campo DTHR_CALCULO_LG da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("dthr_calculo_lg")]
+        [CampoTabela("DTHR_CALCULO_LG")]
+        public CampoObrigatorio<DateTime> DthrCalculoLg
+        {
+            get
+            {
+                return this.dthrCalculoLg;
+            }
+            set
+            {
+                this.dthrCalculoLg = value;
+            }
+        }
+
+        /// <summary>Campo NUM2_CLIENTE da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("num2_cliente")]
+        [CampoTabela("NUM2_CLIENTE")]
+        public CampoObrigatorio<Int16> Num2Cliente
+        {
+            get
+            {
+                return this.num2Cliente;
+            }
+            set
+            {
+                this.num2Cliente = value;
+            }
+        }
+
+        /// <summary>Campo NUM_CLIENTE da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("num_cliente")]
+        [CampoTabela("NUM_CLIENTE")]
+        public CampoObrigatorio<Int32> NumCliente
+        {
+            get
+            {
+                return this.numCliente;
+            }
+            set
+            {
+                this.numCliente = value;
+            }
+        }
+
+        /// <summary>Campo TIPO_PESSOA da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("tipo_pessoa")]
+        [CampoTabela("TIPO_PESSOA")]
+        public CampoObrigatorio<String> TipoPessoa
+        {
+            get
+            {
+                return this.tipoPessoa;
+            }
+            set
+            {
+                this.tipoPessoa = value;
+            }
+        }
+
+        #endregion
+
+        #region Campos Obrigatórios
+        /// <summary>Campo AGENCIA_OPERADOR da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("agencia_operador")]
+        [CampoTabela("AGENCIA_OPERADOR")]
+        public CampoObrigatorio<Int16> AgenciaOperador
+        { 
+            get
+            {
+                return this.agenciaOperador;
+            }
+            set
+            {
+                this.agenciaOperador = value;
+            }
+        }
+
+        /// <summary>Campo CLASSIFIC_RISCO da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("classific_risco")]
+        [CampoTabela("CLASSIFIC_RISCO")]
+        public CampoObrigatorio<Int16> ClassificRisco
+        { 
+            get
+            {
+                return this.classificRisco;
+            }
+            set
+            {
+                this.classificRisco = value;
+            }
+        }
+
+        /// <summary>Campo CLASSIF_RISCO_MIX da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("classif_risco_mix")]
+        [CampoTabela("CLASSIF_RISCO_MIX")]
+        public CampoObrigatorio<Int16> ClassifRiscoMix
+        { 
+            get
+            {
+                return this.classifRiscoMix;
+            }
+            set
+            {
+                this.classifRiscoMix = value;
+            }
+        }
+
+        /// <summary>Campo COD_CONTA_MAE da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("cod_conta_mae")]
+        [CampoTabela("COD_CONTA_MAE")]
+        public CampoObrigatorio<String> CodContaMae
+        { 
+            get
+            {
+                return this.codContaMae;
+            }
+            set
+            {
+                this.codContaMae = value;
+            }
+        }
+
+        /// <summary>Campo COD_OPERADOR da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("cod_operador")]
+        [CampoTabela("COD_OPERADOR")]
+        public CampoObrigatorio<String> CodOperador
+        { 
+            get
+            {
+                return this.codOperador;
+            }
+            set
+            {
+                this.codOperador = value;
+            }
+        }
+
+        /// <summary>Campo COD_PROCESSO da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("cod_processo")]
+        [CampoTabela("COD_PROCESSO")]
+        public CampoObrigatorio<Int16> CodProcesso
+        { 
+            get
+            {
+                return this.codProcesso;
+            }
+            set
+            {
+                this.codProcesso = value;
+            }
+        }
+
+        /// <summary>Campo COD_TP_PERFIL da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("cod_tp_perfil")]
+        [CampoTabela("COD_TP_PERFIL")]
+        public CampoObrigatorio<Decimal> CodTpPerfil
+        { 
+            get
+            {
+                return this.codTpPerfil;
+            }
+            set
+            {
+                this.codTpPerfil = value;
+            }
+        }
+
+        /// <summary>Campo COD_TP_PERFIL_MIX da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("cod_tp_perfil_mix")]
+        [CampoTabela("COD_TP_PERFIL_MIX")]
+        public CampoObrigatorio<Decimal> CodTpPerfilMix
+        { 
+            get
+            {
+                return this.codTpPerfilMix;
+            }
+            set
+            {
+                this.codTpPerfilMix = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_GLOBAL_CALC da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("limite_global_calc")]
+        [CampoTabela("LIMITE_GLOBAL_CALC")]
+        public CampoObrigatorio<Decimal> LimiteGlobalCalc
+        { 
+            get
+            {
+                return this.limiteGlobalCalc;
+            }
+            set
+            {
+                this.limiteGlobalCalc = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_MAX_CALC da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("limite_max_calc")]
+        [CampoTabela("LIMITE_MAX_CALC")]
+        public CampoObrigatorio<Decimal> LimiteMaxCalc
+        { 
+            get
+            {
+                return this.limiteMaxCalc;
+            }
+            set
+            {
+                this.limiteMaxCalc = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_MIN_CALC da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("limite_min_calc")]
+        [CampoTabela("LIMITE_MIN_CALC")]
+        public CampoObrigatorio<Decimal> LimiteMinCalc
+        { 
+            get
+            {
+                return this.limiteMinCalc;
+            }
+            set
+            {
+                this.limiteMinCalc = value;
+            }
+        }
+
+        /// <summary>Campo NC_CLIENTE da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("nc_cliente")]
+        [CampoTabela("NC_CLIENTE")]
+        public CampoObrigatorio<Decimal> NcCliente
+        { 
+            get
+            {
+                return this.ncCliente;
+            }
+            set
+            {
+                this.ncCliente = value;
+            }
+        }
+
+        /// <summary>Campo ULT_ATUALIZACAO da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("ult_atualizacao")]
+        [CampoTabela("ULT_ATUALIZACAO")]
+        public CampoObrigatorio<DateTime> UltAtualizacao
+        { 
+            get
+            {
+                return this.ultAtualizacao;
+            }
+            set
+            {
+                this.ultAtualizacao = value;
+            }
+        }
+
+        /// <summary>Campo LG_CT_CALC da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("lg_ct_calc")]
+        [CampoTabela("LG_CT_CALC")]
+        public CampoObrigatorio<Decimal> LgCtCalc
+        {
+            get
+            {
+                return this.lgCtCalc;
+            }
+            set
+            {
+                this.lgCtCalc = value;
+            }
+        }
+
+        /// <summary>Campo LG_CT_MAX_CALC da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("lg_ct_max_calc")]
+        [CampoTabela("LG_CT_MAX_CALC")]
+        public CampoObrigatorio<Decimal> LgCtMaxCalc
+        {
+            get
+            {
+                return this.lgCtMaxCalc;
+            }
+            set
+            {
+                this.lgCtMaxCalc = value;
+            }
+        }
+
+        /// <summary>Campo LG_CT_MIN_CALC da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("lg_ct_min_calc")]
+        [CampoTabela("LG_CT_MIN_CALC")]
+        public CampoObrigatorio<Decimal> LgCtMinCalc
+        {
+            get
+            {
+                return this.lgCtMinCalc;
+            }
+            set
+            {
+                this.lgCtMinCalc = value;
+            }
+        }
+        #endregion
+
+        #region Campos Opcionais
+        /// <summary>Campo AGENCIA_OPERADOR da tabela LIMITE_CALCULADO.</summary>
+        [XmlAttribute("ind_commit")]
+        public CampoOpcional<String> IndCommit
+        {
+            get
+            {
+                return this.indCommit;
+            }
+            set
+            {
+                this.indCommit = value;
+            }
+        }
+        #endregion
+        #endregion
+
+        #region Métodos
+        /// <summary>Popula os atributos da classe a partir de uma linha de dados.</summary>
+        /// <param name="linha">Linha de dados retornada pelo acesso à base de dados.</param>
+        public override void PopularRetorno(Linha linha)
+        {
+            //Percorre os campos que foram retornados pela consulta e converte seus valores para tipos do .NET
+            foreach (Campo campo in linha.Campos)
+            {
+                switch (campo.Nome)
+                {   
+                    #region Chaves Primárias
+                    case "DTHR_CALCULO_LG":
+                        this.dthrCalculoLg = Convert.ToDateTime(campo.Conteudo);
+                        break;
+                    case "NUM2_CLIENTE":
+                        this.num2Cliente = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "NUM_CLIENTE":
+                        this.numCliente = Convert.ToInt32(campo.Conteudo);
+                        break;
+                    case "TIPO_PESSOA":
+                        this.tipoPessoa = Convert.ToString(campo.Conteudo).Trim();
+                        break;                        
+                    #endregion
+
+                    #region Campos Obrigatórios
+                    case "AGENCIA_OPERADOR":
+                        this.agenciaOperador = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "CLASSIFIC_RISCO":
+                        this.classificRisco = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "CLASSIF_RISCO_MIX":
+                        this.classifRiscoMix = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "COD_CONTA_MAE":
+                        this.codContaMae = Convert.ToString(campo.Conteudo).Trim();
+                        break;
+                    case "COD_OPERADOR":
+                        this.codOperador = Convert.ToString(campo.Conteudo).Trim();
+                        break;
+                    case "COD_PROCESSO":
+                        this.codProcesso = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "COD_TP_PERFIL":
+                        this.codTpPerfil = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "COD_TP_PERFIL_MIX":
+                        this.codTpPerfilMix = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "LIMITE_GLOBAL_CALC":
+                        this.limiteGlobalCalc = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "LIMITE_MAX_CALC":
+                        this.limiteMaxCalc = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "LIMITE_MIN_CALC":
+                        this.limiteMinCalc = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "NC_CLIENTE":
+                        this.ncCliente = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "ULT_ATUALIZACAO":
+                        this.ultAtualizacao = Convert.ToDateTime(campo.Conteudo);
+                        break;
+                    case "LG_CT_CALC":
+                        this.lgCtCalc = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "LG_CT_MAX_CALC":
+                        this.lgCtMaxCalc = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "LG_CT_MIN_CALC":
+                        this.lgCtMinCalc = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    #endregion
+
+                    #region Campos Opcionais
+                    #endregion
+                }
+            }
+        }
+        #endregion
+    }
+}

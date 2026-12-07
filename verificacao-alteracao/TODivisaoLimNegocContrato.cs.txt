@@ -1,0 +1,342 @@
+/************ ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
+* Arquivo Origem - $URL: https://svnp/svn/ble/geral/branches/CRE2686P/blebtoxn/pgm/Blebtoxn_TODivisaoLimNegoc.cs $
+* Revisao        - $Revision: 15342 $
+*/
+using Bergs.Pwx.Pwxodaxn;
+using Bergs.Pwx.Pwxoiexn;
+using System;
+using System.Globalization;
+using System.Xml.Serialization;
+
+namespace Bergs.Ble.Blebtoxn
+{
+    /// <summary>Representa um registro da tabela DIVISAO_LIM_NEGOC da base de dados BLE.</summary>
+    public class TODivisaoLimNegoc : TOTabela
+    {
+        #region Atributos
+
+        #region Chaves Primárias
+        private CampoObrigatorio<DateTime> dthrNegociacaoLg;
+        private CampoObrigatorio<Int16> num2Cliente;
+        private CampoObrigatorio<Int32> numCliente;
+        private CampoObrigatorio<String> tipoPessoa;
+        private CampoObrigatorio<String> tipoProdCred;
+        #endregion
+
+        #region Campos Obrigatórios
+        private CampoObrigatorio<Int16> classificRisco;
+        private CampoObrigatorio<String> codContaMae;
+        private CampoObrigatorio<Decimal> limiteContratado;
+        private CampoObrigatorio<Decimal> limiteDeferido;
+        private CampoObrigatorio<Decimal> limiteDivisaoLg;
+        private CampoObrigatorio<Decimal> percUtilizDiv;
+        private CampoObrigatorio<DateTime> ultAtualizacao;
+        private CampoObrigatorio<Int16> codLg;
+        #endregion
+
+        #region Campos Opcionais
+        private CampoOpcional<Decimal> vlrPmtContrato;
+        #endregion
+
+        #endregion
+
+        #region Propriedades
+        #region Chaves Primárias
+        /// <summary>Campo DTHR_NEGOCIACAO_LG da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("dthr_negociacao_lg")]
+        [CampoTabela("DTHR_NEGOCIACAO_LG")]
+        public CampoObrigatorio<DateTime> DthrNegociacaoLg
+        {
+            get
+            {
+                return this.dthrNegociacaoLg;
+            }
+            set
+            {
+                this.dthrNegociacaoLg = value;
+            }
+        }
+
+        /// <summary>Campo NUM2_CLIENTE da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("num2_cliente")]
+        [CampoTabela("NUM2_CLIENTE")]
+        public CampoObrigatorio<Int16> Num2Cliente
+        {
+            get
+            {
+                return this.num2Cliente;
+            }
+            set
+            {
+                this.num2Cliente = value;
+            }
+        }
+
+        /// <summary>Campo NUM_CLIENTE da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("num_cliente")]
+        [CampoTabela("NUM_CLIENTE")]
+        public CampoObrigatorio<Int32> NumCliente
+        {
+            get
+            {
+                return this.numCliente;
+            }
+            set
+            {
+                this.numCliente = value;
+            }
+        }
+
+        /// <summary>Campo TIPO_PESSOA da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("tipo_pessoa")]
+        [CampoTabela("TIPO_PESSOA")]
+        public CampoObrigatorio<String> TipoPessoa
+        {
+            get
+            {
+                return this.tipoPessoa;
+            }
+            set
+            {
+                this.tipoPessoa = value;
+            }
+        }
+
+        /// <summary>Campo TIPO_PROD_CRED da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("tipo_prod_cred")]
+        [CampoTabela("TIPO_PROD_CRED")]
+        public CampoObrigatorio<String> TipoProdCred
+        {
+            get
+            {
+                return this.tipoProdCred;
+            }
+            set
+            {
+                this.tipoProdCred = value;
+            }
+        }
+
+        #endregion
+
+        #region Campos Obrigatórios
+        /// <summary>Campo CLASSIFIC_RISCO da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("classific_risco")]
+        [CampoTabela("CLASSIFIC_RISCO")]
+        public CampoObrigatorio<Int16> ClassificRisco
+        {
+            get
+            {
+                return this.classificRisco;
+            }
+            set
+            {
+                this.classificRisco = value;
+            }
+        }
+
+        /// <summary>Campo COD_CONTA_MAE da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("cod_conta_mae")]
+        [CampoTabela("COD_CONTA_MAE")]
+        public CampoObrigatorio<String> CodContaMae
+        {
+            get
+            {
+                return this.codContaMae;
+            }
+            set
+            {
+                this.codContaMae = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_CONTRATADO da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("limite_contratado")]
+        [CampoTabela("LIMITE_CONTRATADO")]
+        public CampoObrigatorio<Decimal> LimiteContratado
+        {
+            get
+            {
+                return this.limiteContratado;
+            }
+            set
+            {
+                this.limiteContratado = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_DEFERIDO da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("limite_deferido")]
+        [CampoTabela("LIMITE_DEFERIDO")]
+        public CampoObrigatorio<Decimal> LimiteDeferido
+        {
+            get
+            {
+                return this.limiteDeferido;
+            }
+            set
+            {
+                this.limiteDeferido = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_DIVISAO_LG da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("limite_divisao_lg")]
+        [CampoTabela("LIMITE_DIVISAO_LG")]
+        public CampoObrigatorio<Decimal> LimiteDivisaoLg
+        {
+            get
+            {
+                return this.limiteDivisaoLg;
+            }
+            set
+            {
+                this.limiteDivisaoLg = value;
+            }
+        }
+
+        /// <summary>Campo PERC_UTILIZ_DIV da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("perc_utiliz_div")]
+        [CampoTabela("PERC_UTILIZ_DIV")]
+        public CampoObrigatorio<Decimal> PercUtilizDiv
+        {
+            get
+            {
+                return this.percUtilizDiv;
+            }
+            set
+            {
+                this.percUtilizDiv = value;
+            }
+        }
+
+        /// <summary>Campo ULT_ATUALIZACAO da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("ult_atualizacao")]
+        [CampoTabela("ULT_ATUALIZACAO")]
+        public CampoObrigatorio<DateTime> UltAtualizacao
+        {
+            get
+            {
+                return this.ultAtualizacao;
+            }
+            set
+            {
+                this.ultAtualizacao = value;
+            }
+        }
+        /// <summary>Campo COD_LG da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("cod_lg")]
+        [CampoTabela("COD_LG")]
+        public CampoObrigatorio<Int16> CodLg
+        {
+            get { return this.codLg; }
+            set { this.codLg = value; }
+        }
+
+        #endregion
+
+        #region Campos Opcionais
+        /// <summary>Campo VLR_PMT_CONTRATO da tabela DIVISAO_LIM_NEGOC.</summary>
+        [XmlAttribute("vlr_pmt_contrato")]
+        [CampoTabela("VLR_PMT_CONTRATO")]
+        public CampoOpcional<Decimal> VlrPmtContrato
+        {
+            get
+            {
+                return this.vlrPmtContrato;
+            }
+            set
+            {
+                this.vlrPmtContrato = value;
+            }
+        }
+
+        #endregion
+
+        #endregion
+
+        #region Métodos
+        /// <summary>Popula os atributos da classe a partir de uma linha de dados.</summary>
+        /// <param name="linha">Linha de dados retornada pelo acesso à base de dados.</param>
+        public override void PopularRetorno(Linha linha)
+        {
+            //Percorre os campos que foram retornados pela consulta e converte seus valores para tipos do .NET
+            foreach (Campo campo in linha.Campos)
+            {
+                switch (campo.Nome)
+                {
+                    #region Chaves Primárias
+                    case "DTHR_NEGOCIACAO_LG":
+                        this.dthrNegociacaoLg = Convert.ToDateTime(campo.Conteudo);
+                        break;
+                    case "DTHR_NEGOCIACAO_LG_CHAR":
+                        this.dthrNegociacaoLg = this.StringToDate(Convert.ToString(campo.Conteudo));
+                        break;
+                    case "NUM2_CLIENTE":
+                        this.num2Cliente = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "NUM_CLIENTE":
+                        this.numCliente = Convert.ToInt32(campo.Conteudo);
+                        break;
+                    case "TIPO_PESSOA":
+                        this.tipoPessoa = Convert.ToString(campo.Conteudo);
+                        break;
+                    case "TIPO_PROD_CRED":
+                        this.tipoProdCred = Convert.ToString(campo.Conteudo);
+                        break;
+                    #endregion
+
+                    #region Campos Obrigatórios
+                    case "CLASSIFIC_RISCO":
+                        this.classificRisco = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "COD_CONTA_MAE":
+                        this.codContaMae = Convert.ToString(campo.Conteudo);
+                        break;
+                    case "LIMITE_CONTRATADO":
+                        this.limiteContratado = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "LIMITE_DEFERIDO":
+                        this.limiteDeferido = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "LIMITE_DIVISAO_LG":
+                        this.limiteDivisaoLg = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "PERC_UTILIZ_DIV":
+                        this.percUtilizDiv = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "ULT_ATUALIZACAO":
+                        this.ultAtualizacao = Convert.ToDateTime(campo.Conteudo);
+                        break;
+                    case "ULT_ATUALIZACAO_CHAR":
+                        this.ultAtualizacao = this.StringToDate(Convert.ToString(campo.Conteudo));
+                        break;
+                    case "COD_LG":
+                        this.codLg = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    #endregion
+
+                    #region Campos Opcionais
+                    case "VLR_PMT_CONTRATO":
+                        this.vlrPmtContrato = this.LerCampoOpcional<Decimal>(campo);
+                        break;
+                    #endregion
+                }
+            }
+        }
+        private DateTime StringToDate(String data)
+        {
+            String auxAno = data.Substring(0, 4);
+            String auxMes = data.Substring(5, 2);
+            String auxDia = data.Substring(8, 2);
+            String auxHoraMinSeg = data.Substring(11, 8).Replace('.', ':');
+            String auxMiliSeg = data.Substring(19, 7);
+
+            String auxDataHora = String.Concat(auxDia, "/", auxMes, "/", auxAno, " ", auxHoraMinSeg, auxMiliSeg);
+
+            DateTime valor = Convert.ToDateTime(auxDataHora);
+            return valor;
+        }
+        #endregion
+    }
+}

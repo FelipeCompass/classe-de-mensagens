@@ -1,0 +1,596 @@
+/************ ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
+* Arquivo Origem - $URL: https://svnp/svn/ble/geral/branches/CRE2686P/blebtoxn/pgm/Blebtoxn_TOProdutoLimNegoc.cs $
+* Revisao        - $Revision: 16063 $
+*/
+using Bergs.Pwx.Pwxodaxn;
+using Bergs.Pwx.Pwxoiexn;
+using Bergs.Pwx.Pwxoiexn.Btr;
+using System;
+using System.Data;
+using System.Xml.Serialization;
+using System.Collections.Generic;
+
+namespace Bergs.Ble.Blebtoxn
+{
+    /// <summary>Representa um registro da tabela PRODUTO_LIM_NEGOC da base de dados BLE.</summary>
+    public class TOProdutoLimNegoc : TOTabela
+    {
+        #region Atributos
+
+        #region Chaves Primárias
+        private CampoObrigatorio<Int32> numCliente;
+        private CampoObrigatorio<Int16> num2Cliente;
+        private CampoObrigatorio<String> tipoPessoa;
+        private CampoObrigatorio<DateTime> dthrNegociacaoLg;
+        private CampoObrigatorio<String> tipoProdCred;
+        private CampoObrigatorio<Int16> codProdCred;
+        private CampoObrigatorio<String> auxDthrNegociacaoLg;
+        #endregion
+
+        #region Campos Obrigatórios
+        private CampoObrigatorio<Decimal> limiteProdCred;
+        private CampoObrigatorio<Decimal> percUtilizDistr;
+        private CampoObrigatorio<String> sitProduto;
+        private CampoObrigatorio<String> indStatusBya;
+        private CampoObrigatorio<DateTime> ultAtualizacao;
+        private CampoObrigatorio<String> auxUltAtualizacao;
+        private CampoObrigatorio<Decimal> limiteDeferido;
+        private CampoObrigatorio<Decimal> limiteContratado;
+        private CampoObrigatorio<Decimal> vlrNegociado;
+        private CampoObrigatorio<Decimal> vlrDeferido;
+        private CampoObrigatorio<Decimal> vlrContratado;
+        private CampoObrigatorio<Decimal> vlrUtilizado;
+        private CampoObrigatorio<Int16> codLg;
+        private CampoObrigatorio<Decimal> vlrRegistrado;
+        #endregion
+
+        #region Campos Opcionais
+        private CampoOpcional<Decimal> taxaNegoc;
+        private CampoOpcional<Decimal> percAmortNegoc;
+        private CampoOpcional<Int16> prazoNegoc;
+        private CampoOpcional<String> unidadeNegoc;
+        private CampoOpcional<DateTime> dtEncerramento;
+        private CampoOpcional<String> codOperadorEnc;
+        private CampoOpcional<Int16> codEncerramento;
+        private CampoOpcional<Int16> ectProduto;
+        private CampoOpcional<Int16> diaVcto;
+        private CampoOpcional<Int32> codPlanoTarifa;
+        private CampoOpcional<DateTime> idOperacaoBju;
+        private CampoOpcional<String> indLimiteCanal;
+        private CampoOpcional<String> indValorBpv;
+        //Cartão de crédito
+        private CampoOpcional<List<TOBssLimiteCartao>> cartoesCredito;
+        private CampoOpcional<String> indAutorizaBxf;
+        private CampoOpcional<SimNao> indValidaSaldo;
+        #endregion
+
+        #endregion
+
+        #region Propriedades
+
+        #region Chaves Primárias
+        /// <summary>Campo NUM_CLIENTE da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("num_cliente")]
+        [CampoTabela("NUM_CLIENTE", Chave = true, Obrigatorio = true, TipoParametro = DbType.Int32, Tamanho = 4, Precisao = 4)]
+        public CampoObrigatorio<Int32> NumCliente
+        {
+            get { return this.numCliente; }
+            set { this.numCliente = value; }
+        }
+
+        /// <summary>Campo NUM2_CLIENTE da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("num2_cliente")]
+        [CampoTabela("NUM2_CLIENTE", Chave = true, Obrigatorio = true, TipoParametro = DbType.Int16, Tamanho = 2, Precisao = 2)]
+        public CampoObrigatorio<Int16> Num2Cliente
+        {
+            get { return this.num2Cliente; }
+            set { this.num2Cliente = value; }
+        }
+
+        /// <summary>Campo TIPO_PESSOA da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("tipo_pessoa")]
+        [CampoTabela("TIPO_PESSOA", Chave = true, Obrigatorio = true, TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
+        public CampoObrigatorio<String> TipoPessoa
+        {
+            get { return this.tipoPessoa; }
+            set { this.tipoPessoa = value; }
+        }
+
+        /// <summary>Campo DTHR_NEGOCIACAO_LG da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("dthr_negociacao_lg")]
+        [CampoTabela("DTHR_NEGOCIACAO_LG", Chave = true, Obrigatorio = true, TipoParametro = DbType.DateTime, Tamanho = 10, Precisao = 10, Escala = 6)]
+        public CampoObrigatorio<DateTime> DthrNegociacaoLg
+        {
+            get { return this.dthrNegociacaoLg; }
+            set { this.dthrNegociacaoLg = value; }
+        }
+
+        /// <summary>Campo DTHR_NEGOCIACAO_LG da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("aux_dthr_negociacao_lg")]
+        public CampoObrigatorio<String> AuxDthrNegociacaoLg
+        {
+            get { return this.auxDthrNegociacaoLg; }
+            set { this.auxDthrNegociacaoLg = value; }
+        }
+        /// <summary>Campo TIPO_PROD_CRED da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("tipo_prod_cred")]
+        [CampoTabela("TIPO_PROD_CRED", Chave = true, Obrigatorio = true, TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
+        public CampoObrigatorio<String> TipoProdCred
+        {
+            get { return this.tipoProdCred; }
+            set { this.tipoProdCred = value; }
+        }
+
+        /// <summary>Campo COD_PROD_CRED da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("cod_prod_cred")]
+        [CampoTabela("COD_PROD_CRED", Chave = true, Obrigatorio = true, TipoParametro = DbType.Int16, Tamanho = 2, Precisao = 2)]
+        public CampoObrigatorio<Int16> CodProdCred
+        {
+            get { return this.codProdCred; }
+            set { this.codProdCred = value; }
+        }
+
+        #endregion
+
+        #region Campos Obrigatórios
+        /// <summary>Campo LIMITE_PROD_CRED da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("limite_prod_cred")]
+        [CampoTabela("LIMITE_PROD_CRED", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 15, Precisao = 15, Escala = 2)]
+        public CampoObrigatorio<Decimal> LimiteProdCred
+        {
+            get { return this.limiteProdCred; }
+            set { this.limiteProdCred = value; }
+        }
+
+        /// <summary>Campo PERC_UTILIZ_DISTR da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("perc_utiliz_distr")]
+        [CampoTabela("PERC_UTILIZ_DISTR", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 7, Precisao = 7, Escala = 2)]
+        public CampoObrigatorio<Decimal> PercUtilizDistr
+        {
+            get { return this.percUtilizDistr; }
+            set { this.percUtilizDistr = value; }
+        }
+
+        /// <summary>Campo SIT_PRODUTO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("sit_produto")]
+        [CampoTabela("SIT_PRODUTO", Obrigatorio = true, TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
+        public CampoObrigatorio<String> SitProduto
+        {
+            get { return this.sitProduto; }
+            set { this.sitProduto = value; }
+        }
+
+        /// <summary>Campo IND_STATUS_BYA da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("ind_status_bya")]
+        [CampoTabela("IND_STATUS_BYA", Obrigatorio = true, TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
+        public CampoObrigatorio<String> IndStatusBya
+        {
+            get { return this.indStatusBya; }
+            set { this.indStatusBya = value; }
+        }
+
+        /// <summary>Campo ULT_ATUALIZACAO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("ult_atualizacao")]
+        [CampoTabela("ULT_ATUALIZACAO", Obrigatorio = true, UltAtualizacao = true, TipoParametro = DbType.DateTime, Tamanho = 10, Precisao = 10, Escala = 6)]
+        public CampoObrigatorio<DateTime> UltAtualizacao
+        {
+            get { return this.ultAtualizacao; }
+            set { this.ultAtualizacao = value; }
+        }
+
+        /// <summary>Campo ULT_ATUALIZACAO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("aux_ult_atualizacao")]
+        public CampoObrigatorio<String> AuxUltAtualizacao
+        {
+            get { return this.auxUltAtualizacao; }
+            set { this.auxUltAtualizacao = value; }
+        }
+
+        /// <summary>Campo LIMITE_DEFERIDO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("limite_deferido")]
+        [CampoTabela("LIMITE_DEFERIDO", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 15, Precisao = 15, Escala = 2)]
+        public CampoObrigatorio<Decimal> LimiteDeferido
+        {
+            get { return this.limiteDeferido; }
+            set { this.limiteDeferido = value; }
+        }
+
+        /// <summary>Campo LIMITE_CONTRATADO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("limite_contratado")]
+        [CampoTabela("LIMITE_CONTRATADO", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 15, Precisao = 15, Escala = 2)]
+        public CampoObrigatorio<Decimal> LimiteContratado
+        {
+            get { return this.limiteContratado; }
+            set { this.limiteContratado = value; }
+        }
+
+        /// <summary>Campo VLR_NEGOCIADO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("vlr_negociado")]
+        [CampoTabela("VLR_NEGOCIADO", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 15, Precisao = 15, Escala = 2)]
+        public CampoObrigatorio<Decimal> VlrNegociado
+        {
+            get { return this.vlrNegociado; }
+            set { this.vlrNegociado = value; }
+        }
+
+        /// <summary>Campo VLR_DEFERIDO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("vlr_deferido")]
+        [CampoTabela("VLR_DEFERIDO", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 15, Precisao = 15, Escala = 2)]
+        public CampoObrigatorio<Decimal> VlrDeferido
+        {
+            get { return this.vlrDeferido; }
+            set { this.vlrDeferido = value; }
+        }
+
+        /// <summary>Campo VLR_CONTRATADO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("vlr_contratado")]
+        [CampoTabela("VLR_CONTRATADO", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 15, Precisao = 15, Escala = 2)]
+        public CampoObrigatorio<Decimal> VlrContratado
+        {
+            get { return this.vlrContratado; }
+            set { this.vlrContratado = value; }
+        }
+        /// <summary>Campo VLR_UTILIZADO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("vlr_utilizado")]
+        [CampoTabela("VLR_UTILIZADO", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 15, Precisao = 15, Escala = 2)]
+        public CampoObrigatorio<Decimal> VlrUtilizado
+        {
+            get { return this.vlrUtilizado; }
+            set { this.vlrUtilizado = value; }
+        }
+        /// <summary>Campo COD_LG da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("cod_lg")]
+        [CampoTabela("COD_LG", Chave = true, Obrigatorio = true, TipoParametro = DbType.Int16, Tamanho = 2, Precisao = 2)]
+        public CampoObrigatorio<Int16> CodLg
+        {
+            get { return this.codLg; }
+            set { this.codLg = value; }
+        }
+        /// <summary>Campo VLR_REGISTRADO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("vlr_registrado")]
+        [CampoTabela("VLR_REGISTRADO", Obrigatorio = true, TipoParametro = DbType.Decimal, Tamanho = 15, Precisao = 15, Escala = 2)]
+        public CampoObrigatorio<Decimal> VlrRegistrado
+        {
+            get { return this.vlrRegistrado; }
+            set { this.vlrRegistrado = value; }
+        }
+        #endregion
+
+        #region Campos Opcionais
+        /// <summary>Campo TAXA_NEGOC da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("taxa_negoc")]
+        [CampoTabela("TAXA_NEGOC", TipoParametro = DbType.Decimal, Tamanho = 7, Precisao = 7, Escala = 2)]
+        public CampoOpcional<Decimal> TaxaNegoc
+        {
+            get { return this.taxaNegoc; }
+            set { this.taxaNegoc = value; }
+        }
+
+        /// <summary>Campo PERC_AMORT_NEGOC da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("perc_amort_negoc")]
+        [CampoTabela("PERC_AMORT_NEGOC", TipoParametro = DbType.Decimal, Tamanho = 7, Precisao = 7, Escala = 2)]
+        public CampoOpcional<Decimal> PercAmortNegoc
+        {
+            get { return this.percAmortNegoc; }
+            set { this.percAmortNegoc = value; }
+        }
+
+        /// <summary>Campo PRAZO_NEGOC da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("prazo_negoc")]
+        [CampoTabela("PRAZO_NEGOC", TipoParametro = DbType.Int16, Tamanho = 2, Precisao = 2)]
+        public CampoOpcional<Int16> PrazoNegoc
+        {
+            get { return this.prazoNegoc; }
+            set { this.prazoNegoc = value; }
+        }
+
+        /// <summary>Campo UNIDADE_NEGOC da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("unidade_negoc")]
+        [CampoTabela("UNIDADE_NEGOC", TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
+        public CampoOpcional<String> UnidadeNegoc
+        {
+            get { return this.unidadeNegoc; }
+            set { this.unidadeNegoc = value; }
+        }
+
+        /// <summary>Campo DT_ENCERRAMENTO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("dt_encerramento")]
+        [CampoTabela("DT_ENCERRAMENTO", TipoParametro = DbType.Date, Tamanho = 4, Precisao = 4)]
+        public CampoOpcional<DateTime> DtEncerramento
+        {
+            get { return this.dtEncerramento; }
+            set { this.dtEncerramento = value; }
+        }
+
+        /// <summary>Campo COD_OPERADOR_ENC da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("cod_operador_enc")]
+        [CampoTabela("COD_OPERADOR_ENC", TipoParametro = DbType.String, Tamanho = 6, Precisao = 6)]
+        public CampoOpcional<String> CodOperadorEnc
+        {
+            get { return this.codOperadorEnc; }
+            set { this.codOperadorEnc = value; }
+        }
+
+        /// <summary>Campo COD_ENCERRAMENTO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("cod_encerramento")]
+        [CampoTabela("COD_ENCERRAMENTO", TipoParametro = DbType.Int16, Tamanho = 2, Precisao = 2)]
+        public CampoOpcional<Int16> CodEncerramento
+        {
+            get { return this.codEncerramento; }
+            set { this.codEncerramento = value; }
+        }
+
+        /// <summary>Campo ECT_PRODUTO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("ect_produto")]
+        [CampoTabela("ECT_PRODUTO", TipoParametro = DbType.Int16, Tamanho = 2, Precisao = 2)]
+        public CampoOpcional<Int16> EctProduto
+        {
+            get { return this.ectProduto; }
+            set { this.ectProduto = value; }
+        }
+
+        /// <summary>Campo DIA_VCTO da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("dia_vcto")]
+        [CampoTabela("DIA_VCTO", TipoParametro = DbType.Int16, Tamanho = 2, Precisao = 2)]
+        public CampoOpcional<Int16> DiaVcto
+        {
+            get { return this.diaVcto; }
+            set { this.diaVcto = value; }
+        }
+
+        /// <summary>Campo COD_PLANO_TARIFA da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("cod_plano_tarifa")]
+        [CampoTabela("COD_PLANO_TARIFA", TipoParametro = DbType.Int32, Tamanho = 4, Precisao = 4)]
+        public CampoOpcional<Int32> CodPlanoTarifa
+        {
+            get { return this.codPlanoTarifa; }
+            set { this.codPlanoTarifa = value; }
+        }
+
+        /// <summary>Campo ID_OPERACAO_BJU da tabela LIMITE_PRODUTO.</summary>
+        [XmlAttribute("id_operacao_bju")]
+        [CampoTabela("ID_OPERACAO_BJU")]
+        public CampoOpcional<DateTime> IdOperacaoBju
+        {
+            get
+            {
+                return this.idOperacaoBju;
+            }
+            set
+            {
+                this.idOperacaoBju = value;
+            }
+        }
+        /// <summary>Campo IND_LIMITE_CANAL da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("ind_limite_canal")]
+        [CampoTabela("IND_LIMITE_CANAL", TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
+        public CampoOpcional<String> IndLimiteCanal
+        {
+            get { return this.indLimiteCanal; }
+            set { this.indLimiteCanal = value; }
+        }
+
+        /// <summary>Campo IND_VALOR_BPV da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("ind_valor_bpv")]
+        [CampoTabela("IND_VALOR_BPV", TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
+        public CampoOpcional<String> IndValorBpv
+        {
+            get { return this.indValorBpv; }
+            set { this.indValorBpv = value; }
+        }
+        /// <summary> Lista de cartões de crédito do cliente </summary>
+        [XmlAttribute("cartoes_credito")]
+        public CampoOpcional<List<TOBssLimiteCartao>> CartoesCredito
+        {
+            get { return this.cartoesCredito; }
+            set { this.cartoesCredito = value; }
+        }
+
+        /// <summary>Situação deferimento da tabela BLE.LIMITE_NEGOCIADO.SIT_DEFERIMENTO.</summary>
+        [XmlAttribute("sit_deferimento")]
+        public CampoOpcional<String> SitDeferimento { get; set; }
+
+        /// <summary>Descrição do encerramento da tabela BLE.TIPO_ENCERRAMENTO.DESCR_ENCERRAMENTO.</summary>
+        [XmlAttribute("descr_encerramento")]
+        public CampoOpcional<String> DescrEncerramento { get; set; }
+
+        /// <summary>Campo IND_VALIDA_SALDO.</summary>
+        [XmlAttribute("ind_valida_saldo")]
+        public CampoOpcional<SimNao> IndValidaSaldo
+        {
+            get { return indValidaSaldo; }
+            set { indValidaSaldo = value; }
+        }
+
+        #endregion
+
+        #region Campos auxiliares (para evitar cálculos no javascript)
+        /// <summary>LgCtSolicitado</summary>
+        [XmlAttribute("lg_ct_solicitado")]
+        public CampoOpcional<Decimal> LgCtSolicitado
+        {
+            get
+            {
+                if ((this.vlrNegociado.FoiSetado) && (this.taxaNegoc.FoiSetado) && (this.percAmortNegoc.FoiSetado))
+                {
+                    Decimal dValor = this.vlrNegociado * ((this.taxaNegoc / 100) + (this.percAmortNegoc / 100));
+                    return new CampoOpcional<Decimal>(Math.Round(dValor, 2));
+                }
+                else
+                {
+                    return new CampoOpcional<Decimal>();
+                }
+            }
+        }
+        /// <summary>LgCtUtilizado</summary>
+        [XmlAttribute("lg_ct_utilizado")]
+        public CampoOpcional<Decimal> LgCtUtilizado
+        {
+            get
+            {
+                if ((this.vlrUtilizado.FoiSetado) && (this.taxaNegoc.FoiSetado) && (this.percAmortNegoc.FoiSetado))
+                {
+                    Decimal dValor = this.vlrUtilizado * ((this.taxaNegoc / 100) + (this.percAmortNegoc / 100));
+                    return new CampoOpcional<Decimal>(Math.Round(dValor, 2));
+                }
+                else
+                {
+                    return new CampoOpcional<Decimal>();
+                }
+            }
+        }
+
+        /// <summary>Campo IND_AUTORIZA_BXF da tabela PRODUTO_LIM_NEGOC.</summary>
+        [XmlAttribute("ind_autoriza_bxf")]
+        [CampoTabela("IND_AUTORIZA_BXF", TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
+        public CampoOpcional<String> IndAutorizaBxf
+        {
+            get { return this.indAutorizaBxf; }
+            set { this.indAutorizaBxf = value; }
+        }
+        #endregion
+
+        #endregion
+
+        #region Métodos
+        /// <summary>Popula os atributos da classe a partir de uma linha de dados.</summary>
+        /// <param name="linha">Linha de dados retornada pelo acesso à base de dados.</param>
+        public override void PopularRetorno(Linha linha)
+        {
+            //Percorre os campos que foram retornados pela consulta e converte seus valores para tipos do .NET
+            foreach (Campo campo in linha.Campos)
+            {
+                switch (campo.Nome)
+                {
+                    #region Chaves Primárias
+                    case "NUM_CLIENTE":
+                        this.numCliente = Convert.ToInt32(campo.Conteudo);
+                        break;
+                    case "NUM2_CLIENTE":
+                        this.num2Cliente = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "TIPO_PESSOA":
+                        this.tipoPessoa = Convert.ToString(campo.Conteudo).Trim();
+                        break;
+                    case "DTHR_NEGOCIACAO_LG":
+                        this.dthrNegociacaoLg = Convert.ToDateTime(campo.Conteudo);
+                        break;
+                    case "DTHR_NEGOCIACAO":
+                        this.auxDthrNegociacaoLg = Convert.ToString(campo.Conteudo);
+                        break;
+                    case "TIPO_PROD_CRED":
+                        this.tipoProdCred = Convert.ToString(campo.Conteudo).Trim();
+                        break;
+                    case "COD_PROD_CRED":
+                        this.codProdCred = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    #endregion
+
+                    #region Campos Obrigatórios
+                    case "LIMITE_PROD_CRED":
+                        this.limiteProdCred = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "PERC_UTILIZ_DISTR":
+                        this.percUtilizDistr = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "SIT_PRODUTO":
+                        this.sitProduto = Convert.ToString(campo.Conteudo).Trim();
+                        break;
+                    case "IND_STATUS_BYA":
+                        this.indStatusBya = Convert.ToString(campo.Conteudo).Trim();
+                        break;
+                    case "ULT_ATUALIZACAO":
+                        this.ultAtualizacao = Convert.ToDateTime(campo.Conteudo);
+                        break;
+                    case "DTHR_ULT_ATUALIZACAO":
+                        this.auxUltAtualizacao = Convert.ToString(campo.Conteudo);
+                        break;
+                    case "LIMITE_DEFERIDO":
+                        this.limiteDeferido = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "LIMITE_CONTRATADO":
+                        this.limiteContratado = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "VLR_NEGOCIADO":
+                        this.vlrNegociado = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "VLR_DEFERIDO":
+                        this.vlrDeferido = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "VLR_CONTRATADO":
+                        this.vlrContratado = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "VLR_UTILIZADO":
+                        this.vlrUtilizado = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    case "COD_LG":
+                        this.codLg = Convert.ToInt16(campo.Conteudo);
+                        break;
+                    case "VLR_REGISTRADO":
+                        this.vlrRegistrado = Convert.ToDecimal(campo.Conteudo);
+                        break;
+                    #endregion
+
+                    #region Campos Opcionais
+                    case "TAXA_NEGOC":
+                        this.taxaNegoc = this.LerCampoOpcional<Decimal>(campo);
+                        break;
+                    case "PERC_AMORT_NEGOC":
+                        this.percAmortNegoc = this.LerCampoOpcional<Decimal>(campo);
+                        break;
+                    case "PRAZO_NEGOC":
+                        this.prazoNegoc = this.LerCampoOpcional<Int16>(campo);
+                        break;
+                    case "UNIDADE_NEGOC":
+                        this.unidadeNegoc = this.LerCampoOpcional<String>(campo);
+                        if (this.unidadeNegoc.TemConteudo)
+                        {
+                            this.unidadeNegoc = this.unidadeNegoc.LerConteudoOuPadrao().Trim();
+                        }
+                        break;
+                    case "DT_ENCERRAMENTO":
+                        this.dtEncerramento = this.LerCampoOpcional<DateTime>(campo);
+                        break;
+                    case "COD_OPERADOR_ENC":
+                        this.codOperadorEnc = this.LerCampoOpcional<String>(campo);
+                        if (this.codOperadorEnc.TemConteudo)
+                        {
+                            this.codOperadorEnc = this.codOperadorEnc.LerConteudoOuPadrao().Trim();
+                        }
+                        break;
+                    case "COD_ENCERRAMENTO":
+                        this.codEncerramento = this.LerCampoOpcional<Int16>(campo);
+                        break;
+                    case "ECT_PRODUTO":
+                        this.ectProduto = this.LerCampoOpcional<Int16>(campo);
+                        break;
+                    case "DIA_VCTO":
+                        this.diaVcto = this.LerCampoOpcional<Int16>(campo);
+                        break;
+                    case "COD_PLANO_TARIFA":
+                        this.codPlanoTarifa = this.LerCampoOpcional<Int32>(campo);
+                        break;
+                    case "IND_LIMITE_CANAL":
+                        this.indLimiteCanal = this.LerCampoOpcional<String>(campo);
+                        break;
+                    case "IND_VALOR_BPV":
+                        this.indValorBpv = this.LerCampoOpcional<String>(campo);
+                        break;
+                    case "IND_AUTORIZA_BXF":
+                        this.indAutorizaBxf = this.LerCampoOpcional<String>(campo);
+                        break;
+                    case "_IND_VALIDA_SALDO":
+                        this.indValidaSaldo = this.LerCampoOpcional<SimNao>(campo);
+                        break;
+
+                    #endregion
+
+                    default:
+                        //TODO: Tratar situação em que a coluna da tabela não tiver sido mapeada para uma propriedade do TO
+                        break;
+                }
+            }
+        }
+        #endregion
+    }
+}

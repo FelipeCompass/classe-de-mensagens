@@ -72,6 +72,8 @@
     <Compile Include="pgm\Blebtoxn_TOBuqRefExecucao.cs" />
     <Compile Include="pgm\Blebtoxn_TOClienteRelacProp.cs" />
     <Compile Include="pgm\Blebtoxn_TOContaLimNegoc.cs" />
+    <Compile Include="pgm\Blebtoxn_TOConsultaLimiteContratadoConsolidado.cs" />
+    <Compile Include="pgm\Blebtoxn_TOBqiBanricompras.cs" />
     <Compile Include="pgm\Blebtoxn_TOControleCliente.cs" />
     <Compile Include="pgm\Blebtoxn_TODadosContexto.cs" />
     <Compile Include="pgm\Blebtoxn_TODeferidorAlcada.cs" />
@@ -79,6 +81,12 @@
     <Compile Include="pgm\Blebtoxn_TODivisaoLimCalc.cs" />
     <Compile Include="pgm\Blebtoxn_TODivisaoLimNegoc.cs" />
     <Compile Include="pgm\Blebtoxn_TODivPreAprovado.cs" />
+    <Compile Include="pgm\Blebtoxn_TODocumentoTermoUnico.cs" />
+    <Compile Include="pgm\Blebtoxn_TODocumentoTermoUnicoAssinatura.cs" />
+    <Compile Include="pgm\Blebtoxn_TODocumentoTermoUnicoRetornoParametro.cs" />
+    <Compile Include="pgm\Blebtoxn_TODocumentoTermoUnicoRetornoListaItem.cs" />
+    <Compile Include="pgm\Blebtoxn_TODocumentoTermoUnicoRetornoLista.cs" />
+    <Compile Include="pgm\Blebtoxn_TODocumentoTermoUnicoRetorno.cs" />
     <Compile Include="pgm\Blebtoxn_TOEspecieExtra.cs" />
     <Compile Include="pgm\Blebtoxn_TOEtapaDeferimento.cs" />
     <Compile Include="pgm\Blebtoxn_TOFluxoDeferimento.cs" />
@@ -117,6 +125,7 @@
     <Compile Include="pgm\Blebtoxn_TOSitDeferimento.cs" />
     <Compile Include="pgm\Blebtoxn_TOSitNegociacao.cs" />
     <Compile Include="pgm\Blebtoxn_TOSitProposta.cs" />
+    <Compile Include="pgm\Blebtoxn_SimNao.cs" />
     <Compile Include="pgm\Blebtoxn_TOStatus.cs" />
     <Compile Include="pgm\Blebtoxn_TOStatusCliente.cs" />
     <Compile Include="pgm\Blebtoxn_TOTipoComite.cs" />

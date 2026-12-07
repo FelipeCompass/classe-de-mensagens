@@ -1,4 +1,4 @@
-﻿/************ ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
+/************ ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
 * Arquivo Origem - $URL: https://svnp/svn/ble/geral/trunk/blessexn_ServicosExternos/pgm/Blessexn_ServicosExternosWebService.cs $
 * Revisao        - $Revision: 15841 $
 */
@@ -391,18 +391,159 @@ namespace Bergs.Ble.Blessexn
             }
         }
 
+        /// <summary>Encerra o produto cartao de uma concessao PF sem atualizar o canal/BSS.</summary>
+        /// <param name="xmlTOLimiteNegociado">XML com NumCliente, NcCliente e CodOperadorEnc.</param>
+        /// <returns>XML com o retorno da regra de encerramento, incluindo as mensagens 691 e 938.</returns>
+        [WebMethod()]
+        public XmlDocument EncerrarProdutoCartaoDeUmLimiteSemAtualizacaoNoCanal(String xmlTOLimiteNegociado)
+        {
+            String etapa = "Entrada";
+            String correlacao = Guid.NewGuid().ToString("N");
+            const String ROTINA = "EncerrarProdutoCartaoDeUmLimiteSemAtualizacaoNoCanal";
+            try
+            {
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa, "Inicio");
+                etapa = "DeserializarParaTO";
+                TOLimiteNegociado toLimiteNegociado =
+                    Conversor.DeserializarParaTO<TOLimiteNegociado>(xmlTOLimiteNegociado);
+
+                etapa = "CamposEntrada";
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa,
+                    this.DescreverCamposLimites(toLimiteNegociado));
+
+                etapa = "InstanciarRN.EncerramentoDeLimitesCartaoMixPF";
+                EncerramentoDeLimitesCartaoMixPF rnEncerramento =
+                    this.Infra.InstanciarRN<EncerramentoDeLimitesCartaoMixPF>();
+
+                etapa = "ExecutarRN.EncerramentoDeLimitesCartaoMixPF";
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa, "Inicio RN");
+                Retorno<Int32> retorno =
+                    rnEncerramento.EncerrarProdutoCartaoDeUmLimiteSemAtualizacaoNoCanal(toLimiteNegociado);
+
+                etapa = "RetornoRN";
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa,
+                    "OK=" + retorno.OK + "; Mensagem=" +
+                    (retorno.Mensagem == null ? String.Empty : retorno.Mensagem.ParaOperador));
+                etapa = "SerializarRetorno";
+                return this.Infra.Retornar(retorno);
+            }
+            catch (Exception ex)
+            {
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa, ex.ToString());
+                return this.Infra.TratarExcecao(ex);
+            }
+        }
+
+        /// <summary>Altera o limite de cartao PF, incluindo o fluxo BYA e a atualizacao BSS previstos na regra.</summary>
+        /// <param name="xmlTOLimiteNegociado">XML com os dados da alteracao do limite negociado.</param>
+        /// <returns>XML com o retorno da regra de alteracao.</returns>
+        [WebMethod()]
+        public XmlDocument AlterarLimiteCartaoSemAtualizacaoNoCanal(String xmlTOLimiteNegociado)
+        {
+            String etapa = "Entrada";
+            String correlacao = Guid.NewGuid().ToString("N");
+            const String ROTINA = "AlterarLimiteCartaoSemAtualizacaoNoCanal";
+            try
+            {
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa, "Inicio");
+                etapa = "DeserializarParaTO";
+                TOLimiteNegociado toLimiteNegociado =
+                    Conversor.DeserializarParaTO<TOLimiteNegociado>(xmlTOLimiteNegociado);
+
+                etapa = "CamposEntrada";
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa,
+                    this.DescreverCamposLimites(toLimiteNegociado));
+
+                etapa = "InstanciarRN.AlteracaoDeLimitesCartaoMixPF";
+                AlteracaoDeLimitesCartaoMixPF rnAlteracao =
+                    this.Infra.InstanciarRN<AlteracaoDeLimitesCartaoMixPF>();
+
+                etapa = "InstanciarRN.Comunicacao";
+                Bergs.Ble.Blesexxn.Comunicacao rnComunicacao =
+                    this.Infra.InstanciarRN<Bergs.Ble.Blesexxn.Comunicacao>();
+                TradutorBya rnTradutorBya = this.Infra.InstanciarRN<TradutorBya>();
+
+                etapa = "ExecutarRN.AlteracaoDeLimitesCartaoMixPF";
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa, "Inicio RN");
+                Retorno<Int32> retorno =
+                    rnAlteracao.AlterarLimiteCartaoSemAtualizacaoNoCanal(
+                        toLimiteNegociado, rnComunicacao, rnTradutorBya);
+
+                etapa = "RetornoRN";
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa,
+                    "OK=" + retorno.OK + "; Mensagem=" +
+                    (retorno.Mensagem == null ? String.Empty : retorno.Mensagem.ParaOperador));
+                etapa = "SerializarRetorno";
+                return this.Infra.Retornar(retorno);
+            }
+            catch (Exception ex)
+            {
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa, ex.ToString());
+                return this.Infra.TratarExcecao(ex);
+            }
+        }
+
+        /// <summary>Consulta os limites contratados e retorna o valor total consolidado para o BUX.</summary>
+        /// <param name="xmlTOConsultaLimiteContratadoConsolidado">XML com CPF, agencia, especie e conta.</param>
+        /// <returns>XML com os valores individuais e o total consolidado.</returns>
+        [WebMethod()]
+        public XmlDocument ConsultarLimiteContratadoConsolidado(
+            String xmlTOConsultaLimiteContratadoConsolidado)
+        {
+            String etapa = "Entrada";
+            String correlacao = Guid.NewGuid().ToString("N");
+            const String ROTINA = "ConsultarLimiteContratadoConsolidado";
+            try
+            {
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa, "Inicio");
+
+                etapa = "DeserializarParaTO";
+                TOConsultaLimiteContratadoConsolidado entrada =
+                    Conversor.DeserializarParaTO<TOConsultaLimiteContratadoConsolidado>(
+                        xmlTOConsultaLimiteContratadoConsolidado);
+
+                etapa = "InstanciarRN.ConsultaLimiteContratadoConsolidado";
+                ConsultaLimiteContratadoConsolidado rnConsulta =
+                    this.Infra.InstanciarRN<ConsultaLimiteContratadoConsolidado>();
+
+                etapa = "ExecutarRN.ConsultaLimiteContratadoConsolidado";
+                Retorno<TOConsultaLimiteContratadoConsolidado> retorno =
+                    rnConsulta.Consultar(entrada);
+
+                etapa = "RetornoRN";
+                this.LogarDiagnosticoLimites(
+                    ROTINA,
+                    correlacao,
+                    etapa,
+                    "OK=" + retorno.OK + "; Mensagem=" +
+                    (retorno.Mensagem == null ? String.Empty : retorno.Mensagem.ParaOperador));
+
+                return this.Infra.Retornar(retorno);
+            }
+            catch (Exception ex)
+            {
+                this.LogarDiagnosticoLimites(ROTINA, correlacao, etapa, ex.ToString());
+                return this.Infra.TratarExcecao(ex);
+            }
+        }
+
         /// <summary>Reativa o processo para PF..</summary>
         /// <param name="xmlTOLimiteNegociado">XML de entrada para obter concessoes.</param>
         /// <returns>XML de retorno contendo as informacoes de resposta ou de erro.</returns>
         [WebMethod()]
         public XmlDocument FinalizarProcesso(String xmlTOLimiteNegociado)
         {
+            String etapa = "Entrada";
+            String correlacao = Guid.NewGuid().ToString("N");
             String sVersao = "UAS2428P-14/01/2026";
             String sChaveLog = "Blessexn_WS_FinalizarProcesso";
             String sRotina = "FinalizarProcesso";
             Blesrgxn.RotinasGenericas rnGenericas = this.Infra.InstanciarRN<Blesrgxn.RotinasGenericas>();
             try
             {
+                this.LogarDiagnosticoLimites(sRotina, correlacao, etapa,
+                    "Rota BCG/BYA; este metodo nao encerra o cartao.");
+                etapa = "ObterGravaLogHTT";
                 if (sGravaLogHTT == "NAO")
                 {
                     sGravaLogHTT = this.ObterGravaLogHTT("BCG", 2, "Blessexn_ServicosExternosWebService", sRotina);
@@ -420,28 +561,57 @@ namespace Bergs.Ble.Blessexn
 
                 rnGenericas.GravaLogBle(sChaveLog, sRotina, sLogHTT +
                     "Chamada DeserializarParaTO=" + xmlTOLimiteNegociado, String.Empty);
+                etapa = "DeserializarParaTO";
                 TOLimiteNegociado toLimiteNegociado = Conversor.DeserializarParaTO<TOLimiteNegociado>(xmlTOLimiteNegociado);
+                etapa = "ValidarCamposFinalizarProcesso";
+                this.LogarDiagnosticoLimites(sRotina, correlacao, etapa,
+                    this.DescreverCamposLimites(toLimiteNegociado));
+                if (toLimiteNegociado == null)
+                {
+                    return this.Infra.Retornar(this.Infra.RetornarFalha<Int32>(
+                        new Bergs.Pwx.Pwxoiexn.Mensagens.CampoObrigatorioMensagem("TO_LIMITE_NEGOCIADO em FinalizarProcesso")));
+                }
+                if (!toLimiteNegociado.CodCliente.FoiSetado)
+                {
+                    this.LogarDiagnosticoLimites(sRotina, correlacao, etapa, "Campo ausente: COD_CLIENTE");
+                    return this.Infra.Retornar(this.Infra.RetornarFalha<Int32>(
+                        new Bergs.Pwx.Pwxoiexn.Mensagens.CampoObrigatorioMensagem("COD_CLIENTE em FinalizarProcesso (rota BCG/BYA)")));
+                }
+                etapa = "CopiarCssIdParaIdContratoBcg";
                 if (toLimiteNegociado.CssId.FoiSetado && !toLimiteNegociado.IdContratoBcg.FoiSetado)
                 {
                     toLimiteNegociado.IdContratoBcg = toLimiteNegociado.CssId;
+                }
+                if (!toLimiteNegociado.IdContratoBcg.FoiSetado)
+                {
+                    this.LogarDiagnosticoLimites(sRotina, correlacao, etapa, "Campo ausente: ID_CONTRATO_BCG (CSS_ID tambem nao informado)");
+                    return this.Infra.Retornar(this.Infra.RetornarFalha<Int32>(
+                        new Bergs.Pwx.Pwxoiexn.Mensagens.CampoObrigatorioMensagem("ID_CONTRATO_BCG em FinalizarProcesso (rota BCG/BYA)")));
                 }
                 if (!toLimiteNegociado.GravaLogHTT.FoiSetado)
                 {
                     toLimiteNegociado.GravaLogHTT = sGravaLogHTT;
                 }
+                etapa = "SerializarEntradaFinalizarProcesso";
                 String sXmlDados = Conversor.Serializar<TOLimiteNegociado>(toLimiteNegociado);
 
+                etapa = "LerCodCliente";
                 String codCliente = toLimiteNegociado.CodCliente.ToString().PadLeft(14, '0');
                 String numCliente = codCliente.Substring(3, 9);
                 String ncCliente = codCliente.Substring(12, 2);
                 String btrCliente = String.Concat(numCliente, ncCliente);
-                rnGenericas.GravaBTR(btrCliente, "BLE-MP002", sChaveLog, "Dados: GRAVA_LOG_HTT='" + sGravaLogHTT + "', CssId= '" + toLimiteNegociado.IdContratoBcg + "'");
+                etapa = "LogIdContratoBcg";
+                String idContratoBcgLog = toLimiteNegociado.IdContratoBcg.FoiSetado
+                    ? toLimiteNegociado.IdContratoBcg.LerConteudoOuPadrao()
+                    : String.Empty;
+                rnGenericas.GravaBTR(btrCliente, "BLE-MP002", sChaveLog, "Dados: GRAVA_LOG_HTT='" + sGravaLogHTT + "', CssId= '" + idContratoBcgLog + "'");
 
                 rnGenericas.GravaLogBle(sChaveLog, sRotina, sLogHTT +
                     "sXmlDados=" + sXmlDados, String.Empty);
 
                 rnGenericas.GravaLogBle(sChaveLog, sRotina, sLogHTT +
                     "Chamada Blessexn.FinalizarProcesso", String.Empty);
+                etapa = "ExecutarRN.FinalizarProcesso";
                 Retorno<Int32> retFinalizar = rnServicosExternos.FinalizarProcesso(toLimiteNegociado);
                 if (!retFinalizar.OK)
                 {
@@ -453,9 +623,46 @@ namespace Bergs.Ble.Blessexn
             }
             catch (Exception ex)
             {
-                String mensagem = "InnerException='" + ex.InnerException + "', StackTrace='" + ex.StackTrace + "'";
-                rnGenericas.GravaLogBle(sChaveLog, sRotina, sLogHTT + mensagem, String.Empty);
+                this.LogarDiagnosticoLimites(sRotina, correlacao, etapa, ex.ToString());
                 return this.Infra.TratarExcecao(ex);
+            }
+        }
+
+        /// <summary>Registra apenas o preenchimento dos campos, sem converter wrappers em valores.</summary>
+        private String DescreverCamposLimites(TOLimiteNegociado entrada)
+        {
+            if (entrada == null)
+            {
+                return "TO_LIMITE_NEGOCIADO=null";
+            }
+            return "FoiSetado: NUM_CLIENTE=" + entrada.NumCliente.FoiSetado +
+                "; NUM2_CLIENTE=" + entrada.Num2Cliente.FoiSetado +
+                "; NC_CLIENTE=" + entrada.NcCliente.FoiSetado +
+                "; COD_OPERADOR_ENC=" + entrada.CodOperadorEnc.FoiSetado +
+                "; TIPO_PESSOA=" + entrada.TipoPessoa.FoiSetado +
+                "; COD_CLIENTE=" + entrada.CodCliente.FoiSetado +
+                "; CSS_ID=" + entrada.CssId.FoiSetado +
+                "; ID_CONTRATO_BCG=" + entrada.IdContratoBcg.FoiSetado +
+                "; GRAVA_LOG_HTT=" + entrada.GravaLogHTT.FoiSetado;
+        }
+
+        /// <summary>Identifica a rota, a chamada e a revisao do diagnostico.</summary>
+        /// <returns>Nulo quando o log e gravado; XML de tratamento quando ocorre falha no log.</returns>
+        private XmlDocument LogarDiagnosticoLimites(String rotina, String correlacao, String etapa, String detalhe)
+        {
+            String mensagem = "Diagnostico=BLE-LIMITES-20260909-02; Correlacao=" + correlacao +
+                "; Metodo=" + rotina + "; Etapa=" + etapa +
+                "; Componente=Blessexn.ServicosExternosWebService; RevisaoDiagnostico=20261021-01" +
+                "; " + detalhe;
+            try
+            {
+                Blesrgxn.RotinasGenericas rn = this.Infra.InstanciarRN<Blesrgxn.RotinasGenericas>();
+                rn.GravaLogBle("Blessexn_WS_DiagnosticoLimites", rotina, mensagem, String.Empty);
+                return null;
+            }
+            catch (Exception erroLog)
+            {
+                return this.Infra.TratarExcecao(erroLog);
             }
         }
 
@@ -475,6 +682,77 @@ namespace Bergs.Ble.Blessexn
                     return this.Infra.Retornar(retCancelarProcessoPF);
                 }
                 return this.Infra.Retornar(retCancelarProcessoPF);
+            }
+            catch (Exception ex)
+            {
+                return this.Infra.TratarExcecao(ex);
+            }
+        }
+
+        /// <summary>Prepara a concessao Mix PF para o Termo Unico sem emitir o PDF no BLE.</summary>
+        /// <param name="xmlTOMixProdutosPF">XML do TO de concessao Mix PF.</param>
+        /// <returns>XML com os dados da concessao ou as informacoes da falha.</returns>
+        [WebMethod()]
+        public XmlDocument PrepararConcessaoTermoUnico(String xmlTOMixProdutosPF)
+        {
+            try
+            {
+                TOMixProdutosPF concessao = Conversor.DeserializarParaTO<TOMixProdutosPF>(xmlTOMixProdutosPF);
+                ServicosExternos rnServicosExternos = this.Infra.InstanciarRN<ServicosExternos>();
+                return this.Infra.Retornar<TOMixProdutosPF>(
+                    rnServicosExternos.PrepararConcessaoTermoUnico(concessao));
+            }
+            catch (Exception ex)
+            {
+                return this.Infra.TratarExcecao(ex);
+            }
+        }
+
+        /// <summary>Consulta os parametros do Termo Unico para o BCG.</summary>
+        /// <param name="xmlTODocumentoTermoUnico">XML de identificacao do cliente e do processo.</param>
+        /// <returns>XML com modelo e parametros do documento ou falha da consulta.</returns>
+        [WebMethod()]
+        public XmlDocument ObterParametrosDocumentacao(String xmlTODocumentoTermoUnico)
+        {
+            try
+            {
+                TODocumentoTermoUnico entrada =
+                    Conversor.DeserializarParaTO<TODocumentoTermoUnico>(xmlTODocumentoTermoUnico);
+                ServicosExternos rnServicosExternos = this.Infra.InstanciarRN<ServicosExternos>();
+                Retorno<TODocumentoTermoUnicoRetorno> retorno =
+                    rnServicosExternos.ObterParametrosDocumentacao(entrada);
+                if (!retorno.OK)
+                {
+                    return this.Infra.Retornar<TODocumentoTermoUnicoRetorno>(retorno);
+                }
+
+                return TermoUnico.MontarXmlSucesso(retorno.Dados, retorno.Mensagem.ParaUsuario);
+            }
+            catch (Exception ex)
+            {
+                return this.Infra.TratarExcecao(ex);
+            }
+        }
+
+        /// <summary>Grava o identificador do Termo Unico assinado para a reimpressao no BLE.</summary>
+        /// <param name="xmlTODocumentoTermoUnico">XML de identificacao do cliente e do processo com o UID_BJT.</param>
+        /// <returns>XML com a identificacao do documento confirmado ou as informacoes da falha.</returns>
+        [WebMethod()]
+        public XmlDocument ConfirmarAssinaturaTermoUnico(String xmlTODocumentoTermoUnico)
+        {
+            try
+            {
+                TODocumentoTermoUnicoAssinatura entrada =
+                    Conversor.DeserializarParaTO<TODocumentoTermoUnicoAssinatura>(xmlTODocumentoTermoUnico);
+                ServicosExternos rnServicosExternos = this.Infra.InstanciarRN<ServicosExternos>();
+                Retorno<TODocumentoTermoUnicoRetorno> retorno =
+                    rnServicosExternos.ConfirmarAssinaturaTermoUnico(entrada);
+                if (!retorno.OK)
+                {
+                    return this.Infra.Retornar<TODocumentoTermoUnicoRetorno>(retorno);
+                }
+
+                return TermoUnico.MontarXmlSucesso(retorno.Dados, retorno.Mensagem.ParaUsuario);
             }
             catch (Exception ex)
             {

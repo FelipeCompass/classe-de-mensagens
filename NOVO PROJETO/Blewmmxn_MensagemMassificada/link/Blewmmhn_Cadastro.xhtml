@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<html xmlns="http://www.banrisul.com.br/bergs/MM4/xhtml">
+<metadados><estados>
+<estado nome="Inclusao">
+            <acao nome="Atualizar"><permissaoPha nome="Incluir" /></acao>
+            <acao nome="Pesquisar"></acao>
+            <acao nome="Voltar"></acao>
+</estado>
+<estado nome="Cadastro">
+            <acao nome="Novo"><permissaoPha nome="Incluir" /></acao>
+            <acao nome="Atualizar"><permissaoPha nome="Alterar" /></acao>
+            <acao nome="Excluir"><permissaoPha nome="Excluir" /></acao>
+            <acao nome="Pesquisar"></acao>
+            <acao nome="Voltar"></acao>
+</estado>
+</estados></metadados>
+<head><style>.botao { width: 100px; } .obrigatorio { color: #c00000; margin-left: 4px; font-weight: bold; }</style></head>
+<body onload="oCadastro.onload();" onkeypress="return oCadastro.teclarEnter(event);">
+<titulopagina />
+<form onsubmit="return false;" id="formCadastro" name="formCadastro" modoValidacao="">
+<input type="hidden" id="txtConsultarCodigo" name="txtConsultarCodigo" value="" />
+<boxdados id="BoxDados1" titulo="Mensagem Massificada">
+<table style="width:98%;">
+<tr><td align="right"><label for="txtCodMsgMassif">C&#243;digo da Mensagem Massificada:</label></td><td><input type="text" id="txtCodMsgMassif" name="txtCodMsgMassif" class="TEXTDADODESABILITADO" maxlength="5" size="6" readonly="readonly" title="Codigo definido ao salvar" /></td></tr>
+<tr><td align="right"><label for="txtDescrMensagem">Descri&#231;&#227;o da Mensagem:</label></td><td><textarea id="txtDescrMensagem" name="txtDescrMensagem" class="TEXTBOX" maxlength="100" rows="2" cols="40" regras="74"></textarea><span class="obrigatorio" title="Campo obrigat&#243;rio">*</span></td></tr>
+<tr><td align="right"><label for="txtCodBvkMsg">C&#243;digo da Mensagem BVK:</label></td><td><input type="text" id="txtCodBvkMsg" name="txtCodBvkMsg" class="TEXTBOX" maxlength="5" size="6" regras="74" /><span class="obrigatorio" title="Campo obrigat&#243;rio">*</span></td></tr>
+<tr><td align="right"><label for="txtCodBvkSms">C&#243;digo SMS Associado:</label></td><td><input type="text" id="txtCodBvkSms" name="txtCodBvkSms" class="TEXTBOX" maxlength="5" size="6" regras="74" /><span class="obrigatorio" title="Campo obrigat&#243;rio">*</span></td></tr>
+<tr><td align="right"><label for="txtComplemento">Complemento:</label></td><td><textarea id="txtComplemento" name="txtComplemento" class="TEXTBOX" maxlength="50" rows="4" cols="80" regras="74"></textarea></td></tr>
+<tr><td align="right"><label for="chkPrincipal">Regra principal:</label></td><td><input type="checkbox" id="chkPrincipal" name="chkPrincipal" value="S" onclick="oCadastro.sincronizarPrincipal();" />
+<input type="hidden" id="txtIndPrincipal" name="txtIndPrincipal" value="N" />
+<span>Ao marcar, as demais mensagens deixam de ser principais.</span></td></tr>
+<tr id="linhaOperador"><td align="right"><label for="txtCodOperador">Operador:</label></td><td><input type="text" id="txtCodOperador" name="txtCodOperador" class="TEXTDADODESABILITADO" readonly="readonly" size="6" /></td></tr>
+<tr id="linhaAtualizacao"><td align="right"><label for="txtUltAtualizacao2">&#218;ltima atualiza&#231;&#227;o:</label></td><td>
+<input type="hidden" id="txtUltAtualizacao" name="txtUltAtualizacao" />
+<input type="text" id="txtUltAtualizacao2" name="txtUltAtualizacao2" class="TEXTDADODESABILITADO" readonly="readonly" size="30" />
+</td></tr>
+</table></boxdados>
+<boxbotoes>
+<botao id="btnSalvar" tipo="Atualizar" onclick="oCadastro.clicarBotaoAtualizar();" value="Salvar" />
+<botao id="btnExcluir" tipo="Excluir" onclick="oCadastro.clicarBotaoExcluir();" value="Excluir" />
+<botao id="btnVoltar" tipo="Outro" onclick="oCadastro.clicarBotaoVoltar();" value="Voltar" />
+<botao id="btnNovo" tipo="Novo" onclick="oCadastro.clicarBotaoNovo();" value="Novo" />
+</boxbotoes>
+</form>
+</body>
+</html>

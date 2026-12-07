@@ -1,0 +1,1312 @@
+/************ ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
+* Arquivo Origem - $URL: https://svnp/svn/ble/geral/branches/CRE2686P/blebtoxn/pgm/Blebtoxn_TOLimiteNegociado.cs $
+* Revisao        - $Revision: 15656 $
+*/
+using Bergs.Pwx.Pwxodaxn;
+using Bergs.Pwx.Pwxoiexn;
+using System;
+using System.Xml.Serialization;
+using System.Collections.Generic;
+
+namespace Bergs.Ble.Blebtoxn
+{
+    /// <summary>Representa um registro da tabela LIMITE_NEGOCIADO da base de dados BLE.</summary>
+    public class TOLimiteNegociado : TOTabela
+    {
+        #region Atributos
+
+        #region Chaves Primárias
+        private CampoObrigatorio<DateTime> dthrNegociacaoLg;
+        private CampoObrigatorio<Int16> num2Cliente;
+        private CampoObrigatorio<Int32> numCliente;
+        private CampoObrigatorio<TiposPessoa> tipoPessoa;
+        #endregion
+
+        #region Campos Obrigatórios
+        private CampoObrigatorio<Int16> agenciaOperador;
+        private CampoObrigatorio<Int16> ageContaCorr;
+        private CampoObrigatorio<Int16> classificRisco;
+        private CampoObrigatorio<Int16> classifRiscoMix;
+        private CampoObrigatorio<Int16> codAlcada;
+        private CampoObrigatorio<String> codContaMae;
+        private CampoObrigatorio<Int16> codContrato;
+        private CampoObrigatorio<String> codOperador;
+        private CampoObrigatorio<Decimal> codTpPerfil;
+        private CampoObrigatorio<Decimal> codTpPerfilMix;
+        private CampoObrigatorio<Int32> ctaContaCorr;
+        private CampoObrigatorio<DateTime> dthrCalculoLg;
+        private CampoObrigatorio<String> dthrCalculoLgChar;
+        private CampoObrigatorio<DateTime> dtUltImprAdesao;
+        private CampoObrigatorio<Int16> espContaCorr;
+        private CampoObrigatorio<String> indCliEspecial;
+        private CampoObrigatorio<String> indCtrVoltaBya;
+        private CampoObrigatorio<String> indPossuiStatus;
+        private CampoObrigatorio<Decimal> limiteContratado;
+        private CampoObrigatorio<Decimal> limiteDeferido;
+        private CampoObrigatorio<Decimal> limiteGlobalCalc;
+        private CampoObrigatorio<Decimal> limiteMaxCalc;
+        private CampoObrigatorio<Decimal> limiteMinCalc;
+        private CampoObrigatorio<Decimal> limGlobalNegoc;
+        private CampoObrigatorio<Int16> ncCliente;
+        private CampoObrigatorio<Int32> numuniBluSeq;
+        private CampoObrigatorio<String> siglaSistemaOrig;
+        private CampoObrigatorio<String> sitDeferimento;
+        private CampoObrigatorio<Int16> sitNegociacao;
+        private CampoObrigatorio<String> tipoConcessao;
+        private CampoObrigatorio<String> tipoEnquadramento;
+        private CampoObrigatorio<DateTime> ultAtualizacao;
+        private CampoObrigatorio<Decimal> lgCtMaxSugerido;
+        private CampoObrigatorio<Decimal> lgCtMinSugerido;
+        private CampoObrigatorio<Decimal> lgCtSugerido;
+        private CampoObrigatorio<Decimal> lgCtSolicitado;
+        private CampoObrigatorio<Decimal> lgCtDeferido;
+        private CampoObrigatorio<Decimal> lgCtContratado;
+        private CampoObrigatorio<Decimal> lgCtRegistrado;
+        private CampoObrigatorio<Decimal> lgRegistrado;
+        private CampoObrigatorio<String> charDthrNegociacaoLg;
+        private CampoObrigatorio<String> charUltAtualizacao;
+        #endregion
+
+        #region Campos Opcionais
+        private CampoOpcional<String> codOperadorEnc;
+        private CampoOpcional<DateTime> dtAssinatAdesao;
+        private CampoOpcional<DateTime> dtDeferimento;
+        private CampoOpcional<DateTime> dtDistribuicao;
+        private CampoOpcional<DateTime> dtEncerramento;
+        private CampoOpcional<Decimal> percVariacaoLg;
+        private CampoOpcional<String> ageConcessao;
+        private CampoOpcional<String> espConcessao;
+        private CampoOpcional<String> ctaConcessao;
+        private CampoOpcional<Decimal> idPropostaCalc;
+        private CampoOpcional<Decimal> idDeferimento;
+        private CampoOpcional<String> idContratoBjp;
+        private CampoOpcional<String> origemChamada;
+        private CampoOpcional<String> indLgCartao;
+        private CampoOpcional<String> codOperadorAssin;
+        private CampoOpcional<String> codOperadorReg;
+        private CampoOpcional<DateTime> dthrRegAutomatic;
+        private CampoOpcional<String> codCliente;
+        private CampoOpcional<String> idPropostaBle;
+        private CampoOpcional<Char> contratado;
+        private CampoOpcional<String> listaCartoesPlasticos;
+        private CampoOpcional<String> numSistLimite;
+        private CampoOpcional<String> numUnicoCredito;
+        private CampoOpcional<String> indAssinaturaApp;
+        private CampoOpcional<Decimal> idProcessoAssin;
+        private CampoOpcional<String> indAssinatConjun;
+        private CampoOpcional<String> sistemaOrigem;
+        private CampoOpcional<String> gravaLogHTT;
+        private CampoOpcional<String> idContratoBxf;
+        private CampoOpcional<Decimal> codPoliticaBov;
+        private CampoOpcional<String> dataConcessao;
+        private CampoOpcional<String> dataEncerramento;
+        private CampoOpcional<String> dtEncerramentoString;
+        private CampoOpcional<String> idContratoBcg;
+        private CampoOpcional<String> cssIdBcg;
+        #endregion
+
+        #endregion
+
+        #region Propriedades
+
+        #region Chaves Primárias
+        /// <summary>Campo DTHR_NEGOCIACAO_LG da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dthr_negociacao_lg")]
+        [CampoTabela("DTHR_NEGOCIACAO_LG")]
+        public CampoObrigatorio<DateTime> DthrNegociacaoLg
+        {
+            get
+            {
+                return this.dthrNegociacaoLg;
+            }
+            set
+            {
+                this.dthrNegociacaoLg = value;
+            }
+        }
+
+        /// <summary>Campo NUM2_CLIENTE da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("num2_cliente")]
+        [CampoTabela("NUM2_CLIENTE")]
+        public CampoObrigatorio<Int16> Num2Cliente
+        {
+            get
+            {
+                return this.num2Cliente;
+            }
+            set
+            {
+                this.num2Cliente = value;
+            }
+        }
+
+        /// <summary>Campo NUM_CLIENTE da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("num_cliente")]
+        [CampoTabela("NUM_CLIENTE")]
+        public CampoObrigatorio<Int32> NumCliente
+        {
+            get
+            {
+                return this.numCliente;
+            }
+            set
+            {
+                this.numCliente = value;
+            }
+        }
+
+        /// <summary>Campo TIPO_PESSOA da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("tipo_pessoa")]
+        [CampoTabela("TIPO_PESSOA")]
+        public CampoObrigatorio<TiposPessoa> TipoPessoa
+        {
+            get
+            {
+                return this.tipoPessoa;
+            }
+            set
+            {
+                this.tipoPessoa = value;
+            }
+        }
+
+        #endregion
+
+        #region Campos Obrigatórios
+        /// <summary>Campo AGENCIA_OPERADOR da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("agencia_operador")]
+        [CampoTabela("AGENCIA_OPERADOR")]
+        public CampoObrigatorio<Int16> AgenciaOperador
+        {
+            get
+            {
+                return this.agenciaOperador;
+            }
+            set
+            {
+                this.agenciaOperador = value;
+            }
+        }
+
+        /// <summary>Campo AGE_CONTA_CORR da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("age_conta_corr")]
+        [CampoTabela("AGE_CONTA_CORR")]
+        public CampoObrigatorio<Int16> AgeContaCorr
+        {
+            get
+            {
+                return this.ageContaCorr;
+            }
+            set
+            {
+                this.ageContaCorr = value;
+            }
+        }
+
+        /// <summary>Campo CLASSIFIC_RISCO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("classific_risco")]
+        [CampoTabela("CLASSIFIC_RISCO")]
+        public CampoObrigatorio<Int16> ClassificRisco
+        {
+            get
+            {
+                return this.classificRisco;
+            }
+            set
+            {
+                this.classificRisco = value;
+            }
+        }
+
+        /// <summary>Campo CLASSIF_RISCO_MIX da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("classif_risco_mix")]
+        [CampoTabela("CLASSIF_RISCO_MIX")]
+        public CampoObrigatorio<Int16> ClassifRiscoMix
+        {
+            get
+            {
+                return this.classifRiscoMix;
+            }
+            set
+            {
+                this.classifRiscoMix = value;
+            }
+        }
+
+        /// <summary>Campo COD_ALCADA da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("cod_alcada")]
+        [CampoTabela("COD_ALCADA")]
+        public CampoObrigatorio<Int16> CodAlcada
+        {
+            get
+            {
+                return this.codAlcada;
+            }
+            set
+            {
+                this.codAlcada = value;
+            }
+        }
+
+        /// <summary>Campo COD_CONTA_MAE da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("cod_conta_mae")]
+        [CampoTabela("COD_CONTA_MAE")]
+        public CampoObrigatorio<String> CodContaMae
+        {
+            get
+            {
+                return this.codContaMae;
+            }
+            set
+            {
+                this.codContaMae = value;
+            }
+        }
+
+        /// <summary>Campo COD_CONTRATO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("cod_contrato")]
+        [CampoTabela("COD_CONTRATO")]
+        public CampoObrigatorio<Int16> CodContrato
+        {
+            get
+            {
+                return this.codContrato;
+            }
+            set
+            {
+                this.codContrato = value;
+            }
+        }
+
+        /// <summary>Campo COD_OPERADOR da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("cod_operador")]
+        [CampoTabela("COD_OPERADOR")]
+        public CampoObrigatorio<String> CodOperador
+        {
+            get
+            {
+                return this.codOperador;
+            }
+            set
+            {
+                this.codOperador = value;
+            }
+        }
+
+        /// <summary>Campo COD_TP_PERFIL da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("cod_tp_perfil")]
+        [CampoTabela("COD_TP_PERFIL")]
+        public CampoObrigatorio<Decimal> CodTpPerfil
+        {
+            get
+            {
+                return this.codTpPerfil;
+            }
+            set
+            {
+                this.codTpPerfil = value;
+            }
+        }
+
+        /// <summary>Campo COD_TP_PERFIL_MIX da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("cod_tp_perfil_mix")]
+        [CampoTabela("COD_TP_PERFIL_MIX")]
+        public CampoObrigatorio<Decimal> CodTpPerfilMix
+        {
+            get
+            {
+                return this.codTpPerfilMix;
+            }
+            set
+            {
+                this.codTpPerfilMix = value;
+            }
+        }
+
+        /// <summary>Campo CTA_CONTA_CORR da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("cta_conta_corr")]
+        [CampoTabela("CTA_CONTA_CORR")]
+        public CampoObrigatorio<Int32> CtaContaCorr
+        {
+            get
+            {
+                return this.ctaContaCorr;
+            }
+            set
+            {
+                this.ctaContaCorr = value;
+            }
+        }
+
+        /// <summary>Campo DTHR_CALCULO_LG da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dthr_calculo_lg")]
+        [CampoTabela("DTHR_CALCULO_LG")]
+        public CampoObrigatorio<DateTime> DthrCalculoLg
+        {
+            get
+            {
+                return this.dthrCalculoLg;
+            }
+            set
+            {
+                this.dthrCalculoLg = value;
+            }
+        }
+
+        /// <summary>Campo DTHR_CALCULO_LG da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dthr_calculo_lg_char")]
+        public CampoObrigatorio<String> DthrCalculoLgChar
+        {
+            get
+            {
+                return this.dthrCalculoLgChar;
+            }
+            set
+            {
+                this.dthrCalculoLgChar = value;
+            }
+        }
+
+        /// <summary>Campo DT_ULT_IMPR_ADESAO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dt_ult_impr_adesao")]
+        [CampoTabela("DT_ULT_IMPR_ADESAO")]
+        public CampoObrigatorio<DateTime> DtUltImprAdesao
+        {
+            get
+            {
+                return this.dtUltImprAdesao;
+            }
+            set
+            {
+                this.dtUltImprAdesao = value;
+            }
+        }
+
+        /// <summary>Campo ESP_CONTA_CORR da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("esp_conta_corr")]
+        [CampoTabela("ESP_CONTA_CORR")]
+        public CampoObrigatorio<Int16> EspContaCorr
+        {
+            get
+            {
+                return this.espContaCorr;
+            }
+            set
+            {
+                this.espContaCorr = value;
+            }
+        }
+
+        /// <summary>Campo IND_CLI_ESPECIAL da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("ind_cli_especial")]
+        [CampoTabela("IND_CLI_ESPECIAL")]
+        public CampoObrigatorio<String> IndCliEspecial
+        {
+            get
+            {
+                return this.indCliEspecial;
+            }
+            set
+            {
+                this.indCliEspecial = value;
+            }
+        }
+
+        /// <summary>Campo IND_CTR_VOLTA_BYA da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("ind_ctr_volta_bya")]
+        [CampoTabela("IND_CTR_VOLTA_BYA")]
+        public CampoObrigatorio<String> IndCtrVoltaBya
+        {
+            get
+            {
+                return this.indCtrVoltaBya;
+            }
+            set
+            {
+                this.indCtrVoltaBya = value;
+            }
+        }
+
+        /// <summary>Campo IND_POSSUI_STATUS da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("ind_possui_status")]
+        [CampoTabela("IND_POSSUI_STATUS")]
+        public CampoObrigatorio<String> IndPossuiStatus
+        {
+            get
+            {
+                return this.indPossuiStatus;
+            }
+            set
+            {
+                this.indPossuiStatus = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_CONTRATADO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("limite_contratado")]
+        [CampoTabela("LIMITE_CONTRATADO")]
+        public CampoObrigatorio<Decimal> LimiteContratado
+        {
+            get
+            {
+                return this.limiteContratado;
+            }
+            set
+            {
+                this.limiteContratado = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_DEFERIDO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("limite_deferido")]
+        [CampoTabela("LIMITE_DEFERIDO")]
+        public CampoObrigatorio<Decimal> LimiteDeferido
+        {
+            get
+            {
+                return this.limiteDeferido;
+            }
+            set
+            {
+                this.limiteDeferido = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_GLOBAL_CALC da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("limite_global_calc")]
+        [CampoTabela("LIMITE_GLOBAL_CALC")]
+        public CampoObrigatorio<Decimal> LimiteGlobalCalc
+        {
+            get
+            {
+                return this.limiteGlobalCalc;
+            }
+            set
+            {
+                this.limiteGlobalCalc = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_MAX_CALC da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("limite_max_calc")]
+        [CampoTabela("LIMITE_MAX_CALC")]
+        public CampoObrigatorio<Decimal> LimiteMaxCalc
+        {
+            get
+            {
+                return this.limiteMaxCalc;
+            }
+            set
+            {
+                this.limiteMaxCalc = value;
+            }
+        }
+
+        /// <summary>Campo LIMITE_MIN_CALC da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("limite_min_calc")]
+        [CampoTabela("LIMITE_MIN_CALC")]
+        public CampoObrigatorio<Decimal> LimiteMinCalc
+        {
+            get
+            {
+                return this.limiteMinCalc;
+            }
+            set
+            {
+                this.limiteMinCalc = value;
+            }
+        }
+
+    
+    /// <summary>Campo LIM_GLOBAL_NEGOC da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lim_global_negoc")]
+        [CampoTabela("LIM_GLOBAL_NEGOC")]
+        public CampoObrigatorio<Decimal> LimGlobalNegoc
+        {
+            get
+            {
+                return this.limGlobalNegoc;
+            }
+            set
+            {
+                this.limGlobalNegoc = value;
+            }
+        }
+
+        /// <summary>Campo NC_CLIENTE da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("nc_cliente")]
+        [CampoTabela("NC_CLIENTE")]
+        public CampoObrigatorio<Int16> NcCliente
+        {
+            get
+            {
+                return this.ncCliente;
+            }
+            set
+            {
+                this.ncCliente = value;
+            }
+        }
+
+        /// <summary>Campo NUMUNI_BLU_SEQ da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("numuni_blu_seq")]
+        [CampoTabela("NUMUNI_BLU_SEQ")]
+        public CampoObrigatorio<Int32> NumuniBluSeq
+        {
+            get
+            {
+                return this.numuniBluSeq;
+            }
+            set
+            {
+                this.numuniBluSeq = value;
+            }
+        }
+
+        /// <summary>Campo SIGLA_SISTEMA_ORIG da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("sigla_sistema_orig")]
+        [CampoTabela("SIGLA_SISTEMA_ORIG")]
+        public CampoObrigatorio<String> SiglaSistemaOrig
+        {
+            get
+            {
+                return this.siglaSistemaOrig;
+            }
+            set
+            {
+                this.siglaSistemaOrig = value;
+            }
+        }
+
+        /// <summary>Campo SIT_DEFERIMENTO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("sit_deferimento")]
+        [CampoTabela("SIT_DEFERIMENTO")]
+        public CampoObrigatorio<String> SitDeferimento
+        {
+            get
+            {
+                return this.sitDeferimento;
+            }
+            set
+            {
+                this.sitDeferimento = value;
+            }
+        }
+
+        /// <summary>Campo SIT_NEGOCIACAO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("sit_negociacao")]
+        [CampoTabela("SIT_NEGOCIACAO")]
+        public CampoObrigatorio<Int16> SitNegociacao
+        {
+            get
+            {
+                return this.sitNegociacao;
+            }
+            set
+            {
+                this.sitNegociacao = value;
+            }
+        }
+
+        /// <summary>Campo TIPO_CONCESSAO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("tipo_concessao")]
+        [CampoTabela("TIPO_CONCESSAO")]
+        public CampoObrigatorio<String> TipoConcessao
+        {
+            get
+            {
+                return this.tipoConcessao;
+            }
+            set
+            {
+                this.tipoConcessao = value;
+            }
+        }
+
+        /// <summary>Campo TIPO_ENQUADRAMENTO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("tipo_enquadramento")]
+        [CampoTabela("TIPO_ENQUADRAMENTO")]
+        public CampoObrigatorio<String> TipoEnquadramento
+        {
+            get
+            {
+                return this.tipoEnquadramento;
+            }
+            set
+            {
+                this.tipoEnquadramento = value;
+            }
+        }
+
+        /// <summary>Campo ULT_ATUALIZACAO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("ult_atualizacao")]
+        [CampoTabela("ULT_ATUALIZACAO")]
+        public CampoObrigatorio<DateTime> UltAtualizacao
+        {
+            get
+            {
+                return this.ultAtualizacao;
+            }
+            set
+            {
+                this.ultAtualizacao = value;
+            }
+        }
+
+        /// <summary>Campo LG_CT_MAX_SUGERIDO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lg_ct_max_sugerido")]
+        [CampoTabela("LG_CT_MAX_SUGERIDO")]
+        public CampoObrigatorio<Decimal> LgCtMaxSugerido
+        {
+            get { return this.lgCtMaxSugerido; }
+            set { this.lgCtMaxSugerido = value; }
+        }
+
+        /// <summary>Campo LG_CT_MIN_SUGERIDO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lg_ct_min_sugerido")]
+        [CampoTabela("LG_CT_MIN_SUGERIDO")]
+        public CampoObrigatorio<Decimal> LgCtMinSugerido
+        {
+            get { return this.lgCtMinSugerido; }
+            set { this.lgCtMinSugerido = value; }
+        }
+
+        /// <summary>Campo LG_CT_SUGERIDO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lg_ct_sugerido")]
+        [CampoTabela("LG_CT_SUGERIDO")]
+        public CampoObrigatorio<Decimal> LgCtSugerido
+        {
+            get { return this.lgCtSugerido; }
+            set { this.lgCtSugerido = value; }
+        }
+
+        /// <summary>Campo LG_SOLICITADO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lg_ct_solicitado")]
+        [CampoTabela("LG_CT_SOLICITADO")]
+        public CampoObrigatorio<Decimal> LgCtSolicitado
+        {
+            get { return this.lgCtSolicitado; }
+            set { this.lgCtSolicitado = value; }
+        }
+
+        /// <summary>Campo LG_CT_DEFERIDO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lg_ct_deferido")]
+        [CampoTabela("LG_CT_DEFERIDO")]
+        public CampoObrigatorio<Decimal> LgCtDeferido
+        {
+            get { return this.lgCtDeferido; }
+            set { this.lgCtDeferido = value; }
+        }
+
+        /// <summary>Campo LG_CT_CONTRATADO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lg_ct_contratado")]
+        [CampoTabela("LG_CT_CONTRATADO")]
+        public CampoObrigatorio<Decimal> LgCtContratado
+        {
+            get { return this.lgCtContratado; }
+            set { this.lgCtContratado = value; }
+        }
+
+        /// <summary>Campo LG_CT_REGISTRADO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lg_ct_registrado")]
+        [CampoTabela("LG_CT_REGISTRADO")]
+        public CampoObrigatorio<Decimal> LgCtRegistrado
+        {
+            get { return this.lgCtRegistrado; }
+            set { this.lgCtRegistrado = value; }
+        }
+
+        /// <summary>Campo LG_REGISTRADO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("lg_registrado")]
+        [CampoTabela("LG_REGISTRADO")]
+        public CampoObrigatorio<Decimal> LgRegistrado
+        {
+            get { return this.lgRegistrado; }
+            set { this.lgRegistrado = value; }
+        }
+
+        /// <summary>Campo DTHR_NEGOCIACAO_LG da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("char_dthr_negociacao_lg")]
+        public CampoObrigatorio<String> CharDthrNegociacaoLg
+        {
+            get
+            {
+                return this.charDthrNegociacaoLg;
+            }
+            set
+            {
+                this.charDthrNegociacaoLg = value;
+            }
+        }
+
+        /// <summary>Campo ULT_ATUALIZACAO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("char_ult_atualizacao")]
+        public CampoObrigatorio<String> CharUltAtualizacao
+        {
+            get
+            {
+                return this.charUltAtualizacao;
+            }
+            set
+            {
+                this.charUltAtualizacao = value;
+            }
+        }
+        #endregion
+
+        #region Campos Opcionais
+        /// <summary>Campo COD_OPERADOR_ENC da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("cod_operador_enc")]
+        [CampoTabela("COD_OPERADOR_ENC")]
+        public CampoOpcional<String> CodOperadorEnc
+        {
+            get
+            {
+                return this.codOperadorEnc;
+            }
+            set
+            {
+                this.codOperadorEnc = value;
+            }
+        }
+
+        /// <summary>Campo DT_ASSINAT_ADESAO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dt_assinat_adesao")]
+        [CampoTabela("DT_ASSINAT_ADESAO")]
+        public CampoOpcional<DateTime> DtAssinatAdesao
+        {
+            get
+            {
+                return this.dtAssinatAdesao;
+            }
+            set
+            {
+                this.dtAssinatAdesao = value;
+            }
+        }
+
+        /// <summary>Campo DT_DEFERIMENTO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dt_deferimento")]
+        [CampoTabela("DT_DEFERIMENTO")]
+        public CampoOpcional<DateTime> DtDeferimento
+        {
+            get
+            {
+                return this.dtDeferimento;
+            }
+            set
+            {
+                this.dtDeferimento = value;
+            }
+        }
+
+        /// <summary>Campo DT_DISTRIBUICAO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dt_distribuicao")]
+        [CampoTabela("DT_DISTRIBUICAO")]
+        public CampoOpcional<DateTime> DtDistribuicao
+        {
+            get
+            {
+                return this.dtDistribuicao;
+            }
+            set
+            {
+                this.dtDistribuicao = value;
+            }
+        }
+
+        /// <summary>Campo DT_ENCERRAMENTO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dt_encerramento")]
+        [CampoTabela("DT_ENCERRAMENTO")]
+        public CampoOpcional<DateTime> DtEncerramento
+        {
+            get
+            {
+                return this.dtEncerramento;
+            }
+            set
+            {
+                this.dtEncerramento = value;
+            }
+        }
+
+        /// <summary>Campo PERC_VARIACAO_LG da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("perc_variacao_lg")]
+        [CampoTabela("PERC_VARIACAO_LG")]
+        public CampoOpcional<Decimal> PercVariacaoLg
+        {
+            get
+            {
+                return this.percVariacaoLg;
+            }
+            set
+            {
+                this.percVariacaoLg = value;
+            }
+        }
+
+        /// <summary>Campo AGE_CONCESSAO.</summary>
+        [XmlAttribute("age_concessao")]
+        [CampoTabela("AGE_CONCESSAO")]
+        public CampoOpcional<String> AgeConcessao
+        {
+            get
+            {
+                return this.ageConcessao;
+            }
+            set
+            {
+                this.ageConcessao = value;
+            }
+        }
+
+        /// <summary>Campo ESP_CONCESSAO.</summary>
+        [XmlAttribute("esp_concessao")]
+        [CampoTabela("ESP_CONCESSAO")]
+        public CampoOpcional<String> EspConcessao
+        {
+            get
+            {
+                return this.espConcessao;
+            }
+            set
+            {
+                this.espConcessao = value;
+            }
+        }
+
+        /// <summary>Campo CTA_CONCESSAO.</summary>
+        [XmlAttribute("cta_concessao")]
+        [CampoTabela("CTA_CONCESSAO")]
+        public CampoOpcional<String> CtaConcessao
+        {
+            get
+            {
+                return this.ctaConcessao;
+            }
+            set
+            {
+                this.ctaConcessao = value;
+            }
+        }
+
+        /// <summary>Campo ID_PROPOSTA_CALC da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("id_proposta_calc")]
+        [CampoTabela("ID_PROPOSTA_CALC")]
+        public CampoOpcional<Decimal> IdPropostaCalc
+        {
+            get
+            {
+                return this.idPropostaCalc;
+            }
+            set
+            {
+                this.idPropostaCalc = value;
+            }
+        }
+
+        /// <summary>Campo ID_PROPOSTA_CALC da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("id_deferimento")]
+        [CampoTabela("ID_DEFERIMENTO")]
+        public CampoOpcional<Decimal> IdDeferimento
+        {
+            get
+            {
+                return this.idDeferimento;
+            }
+            set
+            {
+                this.idDeferimento = value;
+            }
+        }
+
+        /// <summary>Campo ID_CONTRATO_BJP da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("id_contrato_bjp")]
+        [CampoTabela("ID_CONTRATO_BJP")]
+        public CampoOpcional<String> IdContratoBjp
+        {
+            get
+            {
+                return this.idContratoBjp;
+            }
+            set
+            {
+                this.idContratoBjp = value;
+            }
+        }
+
+        /// <summary>Campo ORIGEM_CHAMADA para impressao do contrato.</summary>
+        [XmlAttribute("origem_chamada")]
+        public CampoOpcional<String> OrigemChamada
+        {
+            get
+            {
+                return this.origemChamada;
+            }
+            set
+            {
+                this.origemChamada = value;
+            }
+        }
+
+        /// <summary>Campo IND_LG_CARTAO para informar se cliente possui LG Cartao.</summary>
+        [XmlAttribute("ind_lg_cartao")]
+        public CampoOpcional<String> IndLgCartao
+        {
+            get
+            {
+                return this.indLgCartao;
+            }
+            set
+            {
+                this.indLgCartao = value;
+            }
+        }
+
+        /// <summary>Campo COD_OPERADOR_ASSIN da tabela BLE.LIMITE_NEGOC.</summary>
+        [XmlAttribute("cod_operador_assin")]
+        [CampoTabela("COD_OPERADOR_ASSIN")]
+        public CampoOpcional<String> CodOperadorAssin
+        {
+            get
+            {
+                return this.codOperadorAssin;
+            }
+            set
+            {
+                this.codOperadorAssin = value;
+            }
+        }
+
+        /// <summary>Campo COD_OPERADOR_REG da tabela BLE.LIMITE_NEGOC.</summary>
+        [XmlAttribute("cod_operador_reg")]
+        [CampoTabela("COD_OPERADOR_REG")]
+        public CampoOpcional<String> CodOperadorReg
+        {
+            get
+            {
+                return this.codOperadorReg;
+            }
+            set
+            {
+                this.codOperadorReg = value;
+            }
+        }
+
+        /// <summary>Campo DTHR_REG_AUTOMATIC da tabela BLE.LIMITE_NEGOC.</summary>
+        [XmlAttribute("dthr_reg_automatic")]
+        [CampoTabela("DTHR_REG_AUTOMATIC")]
+        public CampoOpcional<DateTime> DthrRegAutomatic
+        {
+            get
+            {
+                return this.dthrRegAutomatic;
+            }
+            set
+            {
+                this.dthrRegAutomatic = value;
+            }
+        }
+
+        /// <summary>Campo COD_CLIENTE da tabela BLE.LIMITE_NEGOC - 11 dígitos.</summary>
+        [XmlAttribute("cod_cliente")]
+        public CampoOpcional<String> CodCliente
+        {
+            get
+            {
+                return this.codCliente;
+            }
+            set
+            {
+                this.codCliente = value;
+            }
+        }
+
+        /// <summary>Campo ID_PROPOSTA_BLE da tabela BLE.LIMITE_NEGOC.</summary>
+        [XmlAttribute("id_proposta_ble")]
+        public CampoOpcional<String> IdPropostaBle
+        {
+            get
+            {
+                return this.idPropostaBle;
+            }
+            set
+            {
+                this.idPropostaBle = value;
+            }
+        }
+
+        /// <summary>Campo CONTRATADO.</summary>
+        [XmlAttribute("contratado")]
+        public CampoOpcional<Char> Contratado
+        {
+            get
+            {
+                return this.contratado;
+            }
+            set
+            {
+                this.contratado = value;
+            }
+        }
+
+        /// <summary>Lista de cartões de crédito do cliente.</summary>
+        [XmlAttribute("lista_cartoes_plasticos")]
+        public CampoOpcional<String> ListaCartoesPlasticos
+        {
+            get
+            {
+                return this.listaCartoesPlasticos;
+            }
+            set
+            {
+                this.listaCartoesPlasticos = value;
+            }
+        }
+
+        /// <summary>Campo NUM_SIST_LIMITE.</summary>
+        [XmlAttribute("num_sist_limite")]
+        public CampoOpcional<String> NumSistLimite
+        {
+            get
+            {
+                return this.numSistLimite;
+            }
+            set
+            {
+                this.numSistLimite = value;
+            }
+        }
+
+        /// <summary>Campo NUM_UNICO_CREDITO.</summary>
+        [XmlAttribute("num_unico_credito")]
+        public CampoOpcional<String> NumUnicoCredito
+        {
+            get
+            {
+                return this.numUnicoCredito;
+            }
+            set
+            {
+                this.numUnicoCredito = value;
+            }
+        }
+
+        /// <summary>Campo IND_ASSINATURA_APP.</summary>
+        [XmlAttribute("ind_assinatura_app")]
+        public CampoOpcional<String> IndAssinaturaApp
+        {
+            get
+            {
+                return this.indAssinaturaApp;
+            }
+            set
+            {
+                this.indAssinaturaApp = value;
+            }
+        }
+
+        /// <summary>Campo ID_PROCESSO_ASSIN.</summary>
+        [XmlAttribute("id_processo_assin")]
+        public CampoOpcional<Decimal> IdProcessoAssin
+        {
+            get
+            {
+                return this.idProcessoAssin;
+            }
+            set
+            {
+                this.idProcessoAssin = value;
+            }
+        }
+
+        /// <summary>Campo IND_ASSINAT_CONJUN.</summary>
+        [XmlAttribute("ind_assinat_conjun")]
+        public CampoOpcional<String> IndAssinatConjun
+        {
+            get
+            {
+                return this.indAssinatConjun;
+            }
+            set
+            {
+                this.indAssinatConjun = value;
+            }
+        }
+
+        /// <summary>Campo SISTEMA_ORIGEM para guardar quem chama a rotina.</summary>
+        [XmlAttribute("sistema_origem")]
+        public CampoOpcional<String> SistemaOrigem
+        {
+            get
+            {
+                return this.sistemaOrigem;
+            }
+            set
+            {
+                this.sistemaOrigem = value;
+            }
+        }
+
+        /// <summary>Campo GRAVA_LOG_HTT para gravar log sem restrição HTT.</summary>
+        [XmlAttribute("grava_log_htt")]
+        public CampoOpcional<String> GravaLogHTT
+        {
+            get
+            {
+                return this.gravaLogHTT;
+            }
+            set
+            {
+                this.gravaLogHTT = value;
+            }
+        }
+
+        /// <summary>Campo ID_CONTRATO_BXF da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("id_contrato_bxf")]
+        [CampoTabela("ID_CONTRATO_BXF")]
+        public CampoOpcional<String> IdContratoBxf
+        {
+            get
+            {
+                return this.idContratoBxf;
+            }
+            set
+            {
+                this.idContratoBxf = value;
+            }
+        }
+
+        /// <summary>Campo COD_POLITICA_BOV para gravar codigo retornado na consulta BOV.</summary>
+        [XmlAttribute("cod_politica_bov")]
+        public CampoOpcional<Decimal> CodPoliticaBov
+        {
+            get
+            {
+                return this.codPoliticaBov;
+            }
+            set
+            {
+                this.codPoliticaBov = value;
+            }
+        }
+
+        /// <summary>Campo DATA_CONCESSAO para informar quando foi concedida a proposta.</summary>
+        [XmlAttribute("data_concessao")]
+        public CampoOpcional<String> DataConcessao
+        {
+            get
+            {
+                return this.dataConcessao;
+            }
+            set
+            {
+                this.dataConcessao = value;
+            }
+        }
+
+        /// <summary>Campo DATA_ENCERRAMENTO para informar quando foi concedida a proposta.</summary>
+        [XmlAttribute("data_encerramento")]
+        public CampoOpcional<String> DataEncerramento
+        {
+            get
+            {
+                return this.dataEncerramento;
+            }
+            set
+            {
+                this.dataEncerramento = value;
+            }
+        }
+
+        /// <summary>Campo DT_ENCERRAMENTO da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("dt_encerramento_string")]
+        [CampoTabela("DT_ENCERRAMENTO")]
+        public CampoOpcional<String> DtEncerramentoString
+        {
+            get
+            {
+                return this.dtEncerramentoString;
+            }
+            set
+            {
+                this.dtEncerramentoString = value;
+            }
+        }
+
+        /// <summary>Campo auxiliar DATA_INI para pesquisa com BETWEEN.</summary>
+        public CampoOpcional<DateTime> DataPesquisaIni { get; set; }
+
+        /// <summary>Campo auxiliar DATA_FIM para pesquisa com BETWEEN.</summary>
+        public CampoOpcional<DateTime> DataPesquisaFim { get; set; }
+
+        /// <summary>NomeCliente obtido no sistema BAL pela view BAL.V_NOME_CLIENTE BAL.</summary>
+        [XmlAttribute("nome_cliente")]
+        public CampoOpcional<String> NomeCliente { get; set; }
+
+        /// <summary>CodProcessoBya, obtido no sistema BYA, método ByaClienteProcessoObter.</summary>
+        public CampoOpcional<Int16> CodProcessoBya { get; set; }
+
+        /// <summary>Filtro para Situações Negociações na camada Q de Limite Negociado.</summary>
+        public CampoOpcional<TipoPesquisaSituacaoNegociacao> TipoPesquisaSituacaoNegociacao { get; set; }
+
+        /// <summary>Filtro para Origem das Negociações na camada Q de Limite Negociado.</summary>
+        public CampoOpcional<TipoPesquisaOrigemNegociacao> TipoPesquisaOrigem { get; set; }
+
+        /// <summary>Verifica se deve chamar o método Blesexxn.Comunicacao.ByaClienteProcessoObter no método Bleslnxn.Listar.</summary>
+        public CampoOpcional<SimNao> IndObterClienteProcBya { get; set; }
+
+        /// <summary>ClienteProcBya para o método Bleslnxn.Listar (para saber se deve colorir a linha de vermelho na tela).</summary>
+        public CampoOpcional<TOClienteProcBya> ClienteProcBya { get; set; }
+
+        /// <summary>Código do Cliente formatado obtido pela concatenação dos campos NUM_CLIENTE, NUM2_CLIENTE e NC_CLIENTE.</summary>
+        [XmlAttribute("cod_cliente_formatado")]
+        public CampoOpcional<String> CodClienteFormatado
+        {
+            get
+            {
+                if (this.tipoPessoa.FoiSetado && this.numCliente.FoiSetado && this.num2Cliente.FoiSetado && this.ncCliente.FoiSetado)
+                {
+                    String sCodAux = String.Empty;
+                    switch (this.tipoPessoa.LerConteudoOuPadrao())
+                    {
+                        case TiposPessoa.Fisica:
+                            sCodAux = String.Concat(this.numCliente.ToString().PadLeft(9, '0'), this.ncCliente.ToString().PadLeft(2, '0'));
+                            break;
+                        case TiposPessoa.Juridica:
+                            sCodAux = String.Concat(this.numCliente.ToString().PadLeft(8, '0'), this.num2Cliente.ToString().PadLeft(4, '0'), this.ncCliente.ToString().PadLeft(2, '0'));
+                            break;
+                        default:
+                            return new CampoOpcional<String>();
+                    }
+                    return new CampoOpcional<String>(sCodAux);
+                }
+                else
+                {
+                    return new CampoOpcional<String>();
+                }
+            }
+        }
+        #endregion
+
+        /// <summary>TOBjeAssinaturaDigital para Confirmar Assinatura junto ao sistema BJE.</summary>
+        public CampoOpcional<TOBjeAssinaturaDigital> AssinaturaDigital { get; set; }
+
+        /// <summary>Campo ID_CONTRATO_BCG da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("id_contrato_bcg")]
+        [CampoTabela("ID_CONTRATO_BCG")]
+        public CampoOpcional<String> IdContratoBcg
+        { 
+            get { return this.idContratoBcg; }
+            set { this.idContratoBcg = value; }
+        }
+
+        /// <summary>Campo ID_CONTRATO_BCG da tabela LIMITE_NEGOCIADO.</summary>
+        [XmlAttribute("css_id")]
+        public CampoOpcional<String> CssId
+        {
+            get { return this.cssIdBcg; }
+            set { this.cssIdBcg = value; }
+        }
+        #endregion
+

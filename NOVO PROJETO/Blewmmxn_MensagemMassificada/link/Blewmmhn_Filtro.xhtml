@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<html xmlns="http://www.banrisul.com.br/bergs/MM4/xhtml">
+<metadados><estados>
+<estado nome="Filtro">
+            <acao nome="Novo"><permissaoPha nome="Incluir" /></acao>
+            <acao nome="Pesquisar"></acao>
+</estado>
+</estados></metadados>
+<head><style>.botao { width: 100px; }</style></head>
+<body onload="oFiltro.onload();" onkeypress="return oFiltro.teclarEnter(event);">
+<titulopagina />
+<form onsubmit="return false;" id="formFiltro" name="formFiltro" modoValidacao="">
+<boxdados id="BoxDados1" titulo="Informe os filtros e pressione Pesquisar">
+<table style="width:800px;">
+<tr><td align="right"><label for="txtCodMsgMassif">C&#243;digo da Mensagem Massificada:</label></td><td><input type="text" id="txtCodMsgMassif" name="txtCodMsgMassif" class="TEXTBOX" maxlength="5" size="12" regras="74" /></td></tr>
+<tr><td align="right"><label for="txtDescrMensagem">Descri&#231;&#227;o da Mensagem:</label></td><td><input type="text" id="txtDescrMensagem" name="txtDescrMensagem" class="TEXTBOX" maxlength="100" size="65" regras="74" /></td></tr>
+<tr><td align="right"><label for="txtCodBvkMsg">C&#243;digo da Mensagem BVK:</label></td><td><input type="text" id="txtCodBvkMsg" name="txtCodBvkMsg" class="TEXTBOX" maxlength="5" size="45" regras="74" /></td></tr>
+</table></boxdados>
+<boxbotoes>
+<botao id="btnPesquisar" tipo="Pesquisar" onclick="oFiltro.clicarPesquisar();" value="Pesquisar" />
+<botao id="btnLimpar" tipo="Outro" onclick="oFiltro.clicarLimpar();" value="Limpar" />
+<botao id="btnNovo" tipo="Novo" onclick="oFiltro.clicarBotaoNovo();" value="Novo" />
+</boxbotoes>
+</form>
+</body>
+</html>

@@ -1,0 +1,230 @@
+= Termo Único Mix PF - Serviços do BLE =
+
+=== Descrição ===
+O BLE disponibiliza dois serviços para a geração do Termo Único de limites de crédito de pessoa física (Mix PF) no onboarding:
+
+# '''ObterParametrosDocumentacao''': devolve o modelo do documento e as tags com os valores da concessão para a montagem do termo.
+# '''ConfirmarAssinaturaTermoUnico''': depois da assinatura, grava no BLE o identificador do documento assinado (UID_BJT). Esse identificador permite reimprimir o termo pelas telas de consulta do BLE.
+
+Os dois métodos seguem o padrão definido para todos os sistemas que participam do Termo Único. Recebem os mesmos dados de identificação do processo; a confirmação recebe também o ''uid_bjt''.
+
+O ''cod_cliente'' segue o padrão do onboarding, com 14 dígitos; para pessoa física, é o CPF com zeros à esquerda. O BLE localiza a proposta pelo CPF informado em ''cod_cliente''. Ele consulta o último processo de concessão do cliente no BYA e usa a proposta vinculada a esse processo em BLE.LIMITE_NEGOCIADO.
+
+=== Serviços ===
+
+==== <u>Blessexn_ServicosExternos</u> ====
+'''Programa:''' Blessexn_ServicosExternosWebService<br>
+'''Mnemônico:''' LESE<br>
+'''Namespace:''' Bergs.Ble.Blessexn<br>
+
+===== <u>ObterParametrosDocumentacao</u> =====
+
+'''Método:''' ObterParametrosDocumentacao<br>
+'''Parâmetro:''' String xmlTODocumentoTermoUnico<br>
+'''Retorno:''' modelo do documento e lista de parâmetros (tag/valor)<br>
+
+====== Entrada ======
+{| class="wikitable"
+!Atributo
+!Tipo
+!Formato
+!Exemplo
+|-
+|cod_cliente
+|obrigatório
+|string, 14 dígitos sem máscara (CPF com zeros à esquerda)
+|00012345678909
+|-
+|tipo_pessoa
+|obrigatório
+|string; somente pessoa física (F)
+|F
+|-
+|id_proc_execucao
+|informativo
+|int
+|123456
+|-
+|css_id
+|informativo
+|string
+|BLE_CSS_0001
+|-
+|dthr_inicio_processo
+|informativo
+|data e hora
+|02/12/2026 10:00:00.000000
+|-
+|dthr_geracao
+|informativo
+|data e hora
+|02/12/2026 10:05:00.000000
+|-
+|cod_agencia
+|informativo
+|short
+|10
+|-
+|cod_especie
+|informativo
+|short
+|1
+|-
+|cod_conta
+|informativo
+|int
+|32100081
+|}
+
+Os atributos informativos fazem parte do padrão do Termo Único e são devolvidos no retorno, mas não são usados pelo BLE para localizar a proposta.
+
+Entrada - TODocumentoTermoUnico
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario cod_cliente="00012345678909" tipo_pessoa="F" id_proc_execucao="123456" css_id="BLE_CSS_0001"
+                         dthr_inicio_processo="02/12/2026 10:00:00.000000" dthr_geracao="02/12/2026 10:05:00.000000"
+                         cod_agencia="10" cod_especie="1" cod_conta="32100081" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+====== Saída - TODocumentoTermoUnicoRetorno ======
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operação realizada com sucesso." />
+    <dados>
+        <registrousuario sistema_origem="BLE" modelo_documento="CRCEMIXPF" descr_documento="Termo Unico Mix PF">
+            <lista_parametros_documento>
+                <lista_parametros_documento tag="BLELIMCONTRCHESP" valor="1.000,00" />
+                <lista_parametros_documento tag="BLELIMSOLCHESP" valor="1.000,00" />
+                <lista_parametros_documento tag="BLEDTVENCCHESP" valor="02/12/2027" />
+                <!-- demais tags conforme a tabela abaixo -->
+            </lista_parametros_documento>
+        </registrousuario>
+    </dados>
+</xml>
+</syntaxhighlight>
+
+{| class="wikitable"
+!Produto
+!Tags retornadas
+|-
+|Cheque Especial
+|BLELIMCONTRCHESP, BLELIMSOLCHESP, BLEDTVENCCHESP
+|-
+|Banricompras
+|BLELIMCONTRBANRI, BLELIMSOLBANRI
+|-
+|Crédito 1 Minuto
+|BLELIMCONTRCREDMIN, BLELIMSOLCREDMIN, BLEDIAPAGPARCREDMIN, BLEDTVENCCREDMIN
+|-
+|Crédito Parcelado
+|BLELIMCONTRCPBCDC, BLELIMSOLCPBCDC, BLEDTVENCPBCDC
+|}
+
+As tags são sempre devolvidas. Para um produto que não está na proposta, o valor vem vazio ou zerado. Valores monetários vêm no formato 1.000,00 e datas no formato dd/mm/aaaa.
+
+===== <u>ConfirmarAssinaturaTermoUnico</u> =====
+
+'''Método:''' ConfirmarAssinaturaTermoUnico<br>
+'''Parâmetro:''' String xmlTODocumentoTermoUnico<br>
+'''Retorno:''' TODocumentoTermoUnicoRetorno (identificação do documento confirmado)<br>
+
+Deve ser chamado depois que o termo for assinado. O BLE grava o ''uid_bjt'' na coluna ID_CONTRATO_BCG da proposta (BLE.LIMITE_NEGOCIADO). A reimpressão do termo nas telas de consulta do BLE usa esse identificador.
+
+====== Entrada ======
+Os mesmos atributos de ''ObterParametrosDocumentacao'', acrescidos de:
+{| class="wikitable"
+!Atributo
+!Tipo
+!Formato
+!Exemplo
+|-
+|uid_bjt
+|obrigatório
+|string, até 36 posições; numérico ou alfanumérico (UID do documento no ECM)
+|6b74042b-c7f5-4cc7-b0a2-6108ad625579
+|-
+|hash
+|informativo
+|string
+|A1B2C3D4
+|-
+|dthr_assinatura
+|informativo
+|data e hora
+|02/12/2026 10:15:00.000000
+|-
+|tipo_assinatura
+|informativo
+|string
+|D
+|}
+
+Para a confirmação, os obrigatórios são ''cod_cliente'', ''tipo_pessoa'' e ''uid_bjt''.
+
+Entrada - TODocumentoTermoUnicoAssinatura
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario cod_cliente="00012345678909" tipo_pessoa="F" id_proc_execucao="123456" css_id="BLE_CSS_0001"
+                         dthr_inicio_processo="02/12/2026 10:00:00.000000" dthr_geracao="02/12/2026 10:05:00.000000"
+                         cod_agencia="10" cod_especie="1" cod_conta="32100081"
+                         uid_bjt="6b74042b-c7f5-4cc7-b0a2-6108ad625579" hash="A1B2C3D4" dthr_assinatura="02/12/2026 10:15:00.000000" tipo_assinatura="D" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+====== Saída - TODocumentoTermoUnicoRetorno ======
+O sucesso é indicado por ''codigoretorno="00"'' no nó ''status''. O leiaute é o mesmo de ''ObterParametrosDocumentacao'', com a lista de parâmetros vazia.
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operação realizada com sucesso." />
+    <dados>
+        <registrousuario sistema_origem="BLE" modelo_documento="CRCEMIXPF" descr_documento="Termo Unico Mix PF">
+            <lista_parametros_documento />
+        </registrousuario>
+    </dados>
+</xml>
+</syntaxhighlight>
+
+=== Falhas ===
+Em caso de falha, o ''status'' vem com ''codigoretorno'' diferente de 00 e o motivo no atributo ''mensagem'', no formato padrão da Infra. Principais casos:
+
+{| class="wikitable"
+!Situação
+!Métodos
+|-
+|''cod_cliente'' ausente, sem 14 dígitos numéricos ou sem os zeros à esquerda do CPF
+|ambos
+|-
+|''tipo_pessoa'' diferente de pessoa física
+|ambos
+|-
+|''uid_bjt'' não informado
+|ConfirmarAssinaturaTermoUnico
+|-
+|Cliente sem processo de concessão no BYA, ou processo sem data de início
+|ambos
+|-
+|Proposta do processo não localizada no BLE
+|ambos
+|-
+|Proposta sem produtos
+|ObterParametrosDocumentacao
+|-
+|A proposta foi alterada por outra operação durante a gravação (concorrência)
+|ConfirmarAssinaturaTermoUnico. Basta repetir a chamada.
+|}
+
+=== Observações ===
+* As chamadas são registradas no log do BLE. Cada valor recebido é gravado separadamente para análise em caso de erro. As chaves de log são ''Blessexn_Termo_Unico'' e ''Blessexn_Confirmar_Assinatura_Termo_Unico''.
+* Repetir ''ConfirmarAssinaturaTermoUnico'' para o mesmo cliente sobrescreve o ''uid_bjt'' gravado na proposta do último processo.
+* Os serviços atendem somente pessoa física.

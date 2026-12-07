@@ -195,8 +195,7 @@ namespace Bergs.Ble.Blebtoxn
         
         /// <summary>Campo IND_VALIDA_SALDO da tabela PRODUTO_LIM_NEGOC.</summary>
         [XmlAttribute("ind_valida_saldo")]
-        [CampoTabela("IND_VALIDA_SALDO", TipoParametro = DbType.String, Tamanho = 1, Precisao = 1)]
-        public CampoOpcional<string> IndValidaSaldo { get; set; }
+        public CampoOpcional<SimNao> IndValidaSaldo { get; set; }
         #endregion
         
         #endregion
@@ -344,11 +343,8 @@ namespace Bergs.Ble.Blebtoxn
                         }
                         break;
                     case "IND_VALIDA_SALDO":
-                        IndValidaSaldo = LerCampoOpcional<string>(campo);
-                        if(IndValidaSaldo.TemConteudo)
-                        {
-                            IndValidaSaldo = IndValidaSaldo.LerConteudoOuPadrao().Trim();
-                        }
+                    case "_IND_VALIDA_SALDO":
+                        IndValidaSaldo = LerCampoOpcional<SimNao>(campo);
                         break;
                     #endregion
 

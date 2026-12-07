@@ -1,0 +1,728 @@
+= Produtos disponíveis para contratação =
+
+=== Descrição ===
+Verifica se o cliente pode contratar pelo menos um produto do mix de crédito e retorna a lista de produtos que o cliente pode contratar.
+
+Os códigos dos produtos são:<blockquote>1 - Limite de Conta</blockquote><blockquote>2 - Crédito 1 Minuto</blockquote><blockquote>31 - Crédito Parcelado</blockquote><blockquote>3 - Cartão de Crédito</blockquote>
+
+=== Serviços ===
+
+==== <u>Blessexn_ServiçosExternos</u> ====
+'''Programa:''' Blessexn_ServicosExternosWebService<br>
+'''Mnemônico:''' LESE<br>
+
+===== <u>AtualizaProcessoReducao</u> =====
+
+===== <u>AtualizarTermoDigital</u> =====
+
+'''Método:''' AtualizarTermoDigital<br>
+'''Parâmetro:''' String xmlParametros<br>
+Entrada
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|cod_cliente
+|tipo: obrigatorio<br>
+atributo: string<br>
+Ex: 00012345678900
+|-
+|tipo_pessoa
+|tipo: obrigatorio<br>
+atributo: string<br>
+Ex: F
+|-
+|id_contrato_bcg
+|tipo: obrigatorio<br>
+atributo: string<br>
+Ex: BRB_2023072723422801926610
+|}
+
+Entrada - ToLimiteNegociado
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario cod_cliente="00012345678900" tipo_pessoa="F" id_contrato_bcg="BRB_2023072723422801926610" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== <u>ClienteContratado</u> =====
+
+===== <u>ObterIndicadoresBle</u> =====
+
+'''Método:''' ObterIndicadoresBle<br>
+'''Parâmetro:''' String xmlParametros<br>
+Retorno:<br>
+ - ind_processo_bya: retorna S/N e indica se tem processo de concessão BYA em andamento.
+ - ind_processo_bwa: retorna S/N e indica se tem processo de deferimento BWA em andamento.
+ - ind_processo_bss: retorna S/N e indica se tem aumento de limites de cartão e precisa desviar para transação do BSS.
+ - ind_proposta_ativa: retorna S/N e indica se cliente tem proposta contratada no BLE.
+
+====== Entrada ======
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|cod_cliente
+|tipo: obrigatorio<br>
+atributo: string<br>
+Ex: 00012345678900
+|-
+|tipo_pessoa
+|tipo: obrigatorio<br>
+atributo: string<br>
+Ex: F
+|}
+
+Entrada - ToIndicadoresBle
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario cod_cliente="00012345678900" tipo_pessoa="F" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+====== Saida - ToIndicadoresBle ======
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operação realizada com sucesso." />
+    <dados>
+        <registrousuario ind_processo_bya="S" ind_processo_bwa="N" ind_processo_bss="S" ind_proposta_ativa="N" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== <u>ConsultarExtraContabilDepositoDestino</u> =====
+'''Método:''' ConsultarExtraContabilDepositoDestino
+
+'''Parâmetro:''' String xmlToEspecieExtra
+
+Retorno:
+ - TO com o codEctDestino
+
+====== Entrada ======
+{| class="wikitable"
+!Atributo
+!Tipo
+!Atributo
+!Exemplo
+|-
+|cod_extra_contabil
+|obrigatório
+|short
+|1
+|-
+|cod_especie
+|obrigatório
+|short
+|2
+|-
+|cod_tp_perfil
+|opcional
+|decimal
+|1
+|-
+|classfic_risco
+|opcional
+|short
+|1
+|}
+Entrada - TOEspecieExtra<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="iso-8859-1"?><xml>
+      <status codigoretorno="00" codigomensagem="" mensagem="" />  
+        <dados>
+                <registrousuario cod_extra_contabil="12" classific_risco="1" cod_especie="0" cod_tp_perfil="1" />  
+</dados></xml>
+</syntaxhighlight>
+
+====== Saida - TOEspecieExtra ======
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>  <status codigoretorno="00" codigomensagem="" mensagem="" />  <dados>
+    <registrousuario classific_risco="1" cod_conta_mae="32100081" cod_especie="0" cod_tp_perfil="1" seq_especie="1" cod_extracontabil="0" ind_deposito_empre="E" cod_ect_destino="1" /> 
+</dados></xml>
+</syntaxhighlight><syntaxhighlight>
+Retornos de erro:
+- cod_especie não encontrada = Espécie da conta não encontrada. Contatar Crédito Gestão Limites.
+- Extra-contábil destino não encontrado. Contatar Crédito Gestão Limites.
+- cod_ect_destino não encontrado = Extra-contábil destino não cadastrado. Contatar Crédito Gestão Limites.
+
+</syntaxhighlight>
+
+==== <u>Blesw5xn</u> ====
+Blesw5xn_ConsultaWebService.asmx\ObterProdutosDisponiveisParaContratacao
+
+===== Entrada =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario cod_cliente="11111111111" tipo_pessoa="F" cod_agencia="30" cod_conta="11111111" cod_especie="35" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Saída =====
+<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operação realizada com sucesso." />
+    <dados>
+        <registrousuario>
+            <produtos>
+                <produtos cod_produto="1" descr_prod_cred="Limite de Conta" />
+                <produtos cod_produto="2" descr_prod_cred="Crédito 1 Minuto" />
+                <produtos cod_produto="31" descr_prod_cred="Crédito Parcelado" />
+                <produtos cod_produto="3" descr_prod_cred="Cartão de Crédito" />
+            </produtos>
+        <registrousuario\>
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Códigos de retorno =====
+* 3 - Outra conta possui limite
+* 4230 - Não encontrou a conta do cliente
+* 4231 - A conta do cliente é uma conta conjunta
+* 4226 - Espécie da conta é desconhecida
+* 4219 - Espécie é de uma conta INSS
+* 4220 - Espécie é de uma conta jovem
+* 4221 - Espécie é de uma conta mesada
+* 4222 - Espécie é de uma conta poupança
+* 4223 - Espécie é de uma conta investimento
+* 4224 - Espécie é de uma conta banco popular
+* 4225 - Espécie é de uma conta IndVisualizaBle
+* 4216 - Conta encerrada
+* 4217 - Conta paralisada
+* 4218 - Situação da conta desconhecida
+* 4212 - Mais de uma conta com Limite de Conta
+* 4215 - Outra conta com Limite de Conta
+* 4210 - Mais de uma conta com C1M
+* 4213 - Outra conta com C1M
+* 4211 - Mais de uma conta com Crédito Parcelado
+* 4214 - Outra conta com Crédito Parcelado
+* 4229 - Conta com restrição desconhecida
+* 4227 - Conta com impedimento
+* 4228 - Conta em transferência
+* 4008 - Cliente com cadastro desatualizado
+* 4009 - Cliente com algum impedimento
+* 1707 - Não existe produtos disponíveis para o cliente na política do BLE
+* 1708 - Não existe tipo de produto para o cliente na política do BLE
+* 1701 - Prioridade definida pela política BLE não é única
+* 4011 - Política do BLE não permite o valor que o cliente tem contratado
+* 4004 - Política do BLE não permite algum dos produtos que o cliente tem contratado
+* 4021 - O cliente possui algum plástico de Cartão de Crédito pendente de processamento
+* 4012 - Inconsistência entre o BLE e o(s) canal(is)
+* 4033 - Nenhum produto pode ser contratado
+* 4003 - Cliente com Crédito Parcelado em outro canal
+
+===== <u>IncluirContratoContaNacional</u> =====
+
+'''Produto de Origem:''' LIMITES MIX<br>
+'''Mnemônico de Origem:''' LEW7<br>
+'''Serviço:''' Blesw5xn_SolicitacaoWebService.asmx<br>
+'''Método:''' IncluirContratoContaNacional<br>
+'''Parâmetro:''' String xmlSolicitacao<br>
+
+Entrada:
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|cod_cliente
+|tipo: obrigatorio<br>
+atributo: string<br>
+Ex: 12345678900
+|-
+|hash_contrato
+|tipo: obrigatorio<br>
+atributo: string<br>
+Ex: CSS_2025120300000000000000
+|}
+
+Entrada - TOSolicitacao
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario cod_cliente="12345678900" hash_contrato="CSS_2025120300000000000000" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+==== <u>FinalizarProcesso</u> ====
+
+'''Programa:''' Blessexn_ServicosExternosWebService<br>
+'''Mnemônico:''' LESE<br>
+'''Método:''' FinalizarProcesso<br>
+'''Parâmetro:''' String xmlTOLimiteNegociado<br>
+
+Entrada
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|cod_cliente
+|tipo: obrigatorio<br>
+atributo: string<br>
+Ex: 00012345678900
+|}
+
+===== Entrada - TOLimiteNegociado =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario cod_cliente="00012345678900" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Saida  - TOClienteProcBya =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operacao realizada com sucesso." />
+    <dados>
+        <registrousuario cod_processo="1234506" num_cliente="123456" num2_cliente="0" tipo_pessoa="J" />
+    </dados>
+</xml>
+</syntaxhighlight>
+==== <u>CancelarProcessoPF</u> ====
+
+'''Programa:''' Blessexn_ServicosExternosWebService<br>
+'''Mnemônico:''' LESE<br>
+'''Método:''' CancelarProcessoPF<br>
+'''Parâmetro:''' String xmlTOLimiteNegociado<br>
+
+Entrada
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|num_cliente
+|tipo: obrigatorio<br>
+atributo: int<br>
+Ex: 001234567
+|-
+|nc_cliente
+|tipo: obrigatório
+
+atributo: short
+
+Ex: 12
+|-
+|num2_cliente
+|tipo: obrigatório
+
+atributo: short
+
+Ex: 0
+|-
+|tipo_pessoa
+|tipo: obrigatório
+
+atributo: Enum TipoPessoa
+
+Ex: "J"
+|}
+
+===== Entrada - TOLimiteNegociado =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario num_cliente="123456" nc_cliente="1" num2_cliente="0" tipo_pessoa="J" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Saida  - TOClienteProcBya =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operacao realizada com sucesso." />
+    <dados>
+        <registrousuario cod_processo="1234506" num2_cliente="0" num_cliente="123456" tipo_pessoa="J" />
+    </dados>
+</xml>
+</syntaxhighlight>
+==== <u>ListarDocumentosParaOnboarding</u> ====
+
+'''Programa:''' Blessexn_ServicosExternosWebService<br>
+'''Mnemônico:''' LESE<br>
+'''Método:''' ListarDocumentosParaOnboarding<br>
+'''Parâmetro:''' String xmlTOBcgDocumento<br>
+
+Entrada
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|cod_cliente
+|atributo: obrigatorio<br>
+tipo: string<br>
+Ex: 0012345678910
+|-
+|tipo_pessoa
+|atributo: obrigatório
+
+tipo: Enum TipoPessoa
+
+Ex: "J"
+|}
+
+===== Entrada - TOBcgDocumento =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario num_cliente="12345678910" tipo_pessoa="J" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Saida  - List<TOBcgDocumento> =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operacao realizada com sucesso." />
+    <dados>
+        <registrousuario>
+            <BjpMdAssinatura css_id="1234506" chave_log="123456" num_cliente="123456" tipo_pessoa="J" />
+        </registrousuario> 
+    </dados>
+</xml>
+</syntaxhighlight>OBS: Pode retornar uma lista vazia caso não exista um processo ativo.
+
+==== <u>EncerrarProdutosBpvDeUmLimite</u> ====
+
+'''Programa:''' Blessexn_ServicosExternosWebService<br>
+'''Mnemônico:''' LESE<br>
+'''Método:''' EncerrarProdutosBpvDeUmLimite<br>
+'''Parâmetros:''' string xmlToLimiteNegociado, string xmlListaTOProdutoLimNegoc<br>
+
+Entrada 1:
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|num_cliente
+|atributo: obrigatorio
+tipo: string<br>
+Ex: 0012345678910
+|-
+|nc_cliente
+|atributo: obrigatório
+tipo: short
+
+Ex: 0
+|-
+|tipo_pessoa
+|atributo: obrigatório
+
+tipo: Enum TipoPessoa
+
+Ex: "J"
+|-
+|cod_operador_enc
+|atributo: obrigatório
+tipo: string
+
+ex: B12001
+|}
+Entrada 2:
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|cod_conta_bib
+|atributo: obrigatorio
+tipo: string<br>
+Ex: 0012345
+|}
+
+===== Entrada - TOLimiteNegociado =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?><xml>  
+    <status codigoretorno="00" codigomensagem="" mensagem="" />  
+    <dados>
+            <registrousuario num_cliente="3" tipo_pessoa="J" nc_cliente="53" cod_operador_enc="B1234" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Entrada - List<TOProdutoLimNegoc> =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?><xml>
+      <status codigoretorno="00" codigomensagem="" mensagem="" />  
+      <dados>    
+        <registrousuario cod_conta_bib="1" />  
+        <registrousuario cod_conta_bib="1" />
+    </dados>
+</xml>
+
+
+</syntaxhighlight>
+===== Saída - int =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operacao realizada com sucesso." />
+    <dados>
+        <registrousuario qtd_registros="2" />
+    <dados/>
+</xml>
+</syntaxhighlight>
+==== <u>AlterarLimiteCheque</u> ====
+
+'''Programa:''' Blessexn_ServicosExternosWebService<br>
+'''Mnemônico:''' LESE<br>
+'''Método:''' AlterarLimiteCheque<br>
+'''Parâmetros:''' string xmlToLimiteNegociado<br>
+
+Entrada 1:
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|cod_cliente
+|atributo: obrigatorio
+tipo: string<br>
+Ex: 0012345678910
+|-
+|tipo_pessoa
+|atributo: obrigatório
+
+tipo: Enum TipoPessoa
+
+Ex: "J"
+|-
+|age_conta_corr
+|atributo: obrigatorio
+tipo: short<br>
+Ex: 100
+|-
+|limite_global_calc
+|atributo: obrigatorio
+tipo: decimal<br>
+Ex: 00123456.54
+|-
+|lg_ct_sugerido
+|atributo: obrigatorio
+tipo: decimal<br>
+Ex: 01234567891
+|-
+|vlr_negociado
+|atributo: obrigatorio
+tipo: decimal<br>
+Ex: 0012345678910
+|-
+|classific_risco
+|atributo: obrigatorio
+tipo: short<br>
+Ex: 10
+|-
+|cod_tp_perfil
+|atributo: obrigatório
+tipo: decimal
+
+Ex: 12001
+|-
+|esp_conta_corr
+|atributo: obrigatorio
+tipo: short<br>
+Ex: 100
+|-
+|cta_conta_corr
+|atributo: obrigatorio
+tipo: int<br>
+Ex: 100
+|-
+|dthr_calculo_lg
+|atributo: obrigatorio
+tipo: datetime
+
+Ex: 2006-10-19-12.08.19.627344
+|-
+|dthr_negociacao_lg
+|atributo: obrigatorio
+tipo: datetime
+
+Ex: 2006-10-19-12.08.19.627344
+|-
+|sigla_sistema_orig
+|atributo: obrigatorio
+tipo: string<br>
+Ex: BZT
+|-
+|cod_operador
+|atributo: obrigatorio
+tipo: string<br>
+Ex: B33256
+|}
+===== Entrada - TOLimiteNegociado =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?><xml>  
+    <status codigoretorno="00" codigomensagem="" mensagem="" />  
+    <dados>
+            <registrousuario cod_cliente="123456789" tipo_pessoa="F" age_conta_corr="100" limite_global_calc="1234" lg_ct_sugerido="1234.5" vlr_negociado="1234" classific_risco="3" cod_tp_perfil="2008" esp_conta_corr="35" cta_conta_corr="1234" dthr_calculo_lg="2006-10-19-12.08.19.627344" dthr_negociacao_lg="2006-10-19-12.08.19.627344" sigla_sistema_orig="BZT" cod_operador="B33256" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Saída - int =====
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="Operacao realizada com sucesso." />
+    <dados>
+        <registrousuario qtd_registros="0" />
+    <dados/>
+</xml>
+</syntaxhighlight>
+
+==== <u>EncerrarProdutoCartaoDeUmLimiteSemAtualizacaoNoCanal</u> ====
+
+'''Programa:''' Blessexn_ServicosExternosWebService<br>
+'''Mnemônico:''' LESE<br>
+'''Método:''' EncerrarProdutoCartaoDeUmLimiteSemAtualizacaoNoCanal<br>
+'''Parâmetro:''' String xmlTOLimiteNegociado<br>
+'''Entrada:''' TOLimiteNegociado<br>
+'''Retorno:''' int, com as mensagens da regra de negócio<br>
+
+Encerra o produto Cartão de Crédito de uma concessão PF no BLE, sem chamar BSS. Se o cartão for o último produto ativo, encerra também a concessão. Esse método é diferente de FinalizarProcesso, que pertence ao fluxo BCG/BYA.
+
+===== Entrada =====
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|num_cliente
+|Obrigatório; int. Parte numérica do CPF, sem os dois dígitos verificadores.
+|-
+|nc_cliente
+|Obrigatório; short. Dois dígitos verificadores do CPF.
+|-
+|cod_operador_enc
+|Obrigatório; string. Matrícula do operador que solicita o encerramento.
+|-
+|num2_cliente
+|Para PF, usar 0; a regra também fixa 0 nas consultas.
+|-
+|tipo_pessoa
+|Para PF, usar F; a regra trata o cliente como pessoa física.
+|}
+
+===== Entrada - TOLimiteNegociado =====
+O XML abaixo é o conteúdo do parâmetro ''xmlTOLimiteNegociado''. Cliente e operador são apenas exemplos e devem ser substituídos pelos dados de teste autorizados.
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario num_cliente="033827989" num2_cliente="0" nc_cliente="05"
+                         tipo_pessoa="F" cod_operador_enc="B43802" grava_log_htt="NAO" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Processamento e retorno =====
+* Busca a proposta ativa do cliente. Se não houver proposta contratada ativa, retorna sucesso com a mensagem 691 e o CPF formatado.
+* Procura o produto Cartão de Crédito, código 3, em situação C. Se não houver cartão ativo na proposta, retorna sucesso com a mensagem 938.
+* Encerra o cartão com código 108, operador e data de encerramento. Consulta novamente os produtos ativos; se não restar nenhum, encerra também a concessão.
+* Em caso de erro de entrada, consulta ou gravação, retorna falha. O consumidor deve verificar o indicador de sucesso antes de usar os dados do retorno.
+
+==== <u>AlterarLimiteCartaoSemAtualizacaoNoCanal</u> ====
+
+'''Componente:''' Blessexn<br>
+'''Classe:''' AlteracaoDeLimitesCartaoMixPF<br>
+'''Método da regra de negócio:''' AlterarLimiteCartaoSemAtualizacaoNoCanal<br>
+'''Entrada:''' TOLimiteNegociado<br>
+'''Retorno:''' Retorno&lt;Int32&gt;<br>
+
+'''Disponibilidade:''' no fonte local, a alteração está implementada como regra de negócio e não há WebMethod homônimo em Blessexn_ServicosExternosWebService. O XML abaixo representa o TO de entrada; ele não define uma URL de WebService nem um envelope SOAP. Para chamada HTTP, a camada de integração precisa expor e publicar um método específico.
+
+A alteração cria uma nova proposta para cliente PF a partir da proposta e do cartão contratados. Encerra os produtos e a proposta anteriores, ativa os novos registros e atualiza o limite global no BSS. Apesar do nome ''SemAtualizacaoNoCanal'', a implementação chama ''BssAlteraLimiteAutomatico'' após a ativação da nova proposta.
+
+===== Entrada =====
+{| class="wikitable"
+!Atributo
+!Descrição
+|-
+|num_cliente, nc_cliente
+|Obrigatórios; int e short. Identificam o cliente PF.
+|-
+|limite_global_calc, lg_ct_sugerido
+|Obrigatórios; decimal. Valores usados na nova proposta.
+|-
+|lim_global_negoc
+|Obrigatório no TO legado deste repositório; decimal. Alternativa ao campo VlrNegociado quando disponível no TO do ambiente.
+|-
+|classific_risco, cod_tp_perfil
+|Obrigatórios; short e decimal. Risco e perfil recebidos.
+|-
+|age_conta_corr, esp_conta_corr, cta_conta_corr
+|Obrigatórios no contrato local; short, short e int. Dados da conta corrente.
+|-
+|agencia_operador
+|Obrigatório; short. Agência do operador.
+|-
+|dthr_calculo_lg
+|Obrigatório; data e hora do cálculo.
+|-
+|sigla_sistema_orig
+|Obrigatório; string. Sistema de origem.
+|-
+|cod_operador
+|Obrigatório; string. Operador da alteração.
+|-
+|cod_operador_enc
+|Operador usado no encerramento da proposta anterior. Quando ausente, a regra copia cod_operador.
+|}
+
+A regra fixa internamente ''tipo_pessoa=F'', ''num2_cliente=0'' nas consultas e ''cod_conta_mae=32100081''. O exemplo informa esses valores explicitamente.
+
+===== Entrada - TOLimiteNegociado =====
+Substituir a massa ilustrativa antes de executar a regra. A data é a data do cálculo recebida; a data de início do novo processo/proposta é atribuída pela implementação.
+<syntaxhighlight lang="xml" line="1">
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+    <status codigoretorno="00" codigomensagem="" mensagem="" />
+    <dados>
+        <registrousuario num_cliente="33827989" num2_cliente="0" nc_cliente="5"
+                         tipo_pessoa="F" limite_global_calc="6000.00"
+                         lg_ct_sugerido="6000.00" lim_global_negoc="6000.00"
+                         classific_risco="1" cod_tp_perfil="1"
+                         age_conta_corr="10" esp_conta_corr="1" cta_conta_corr="32100081"
+                         agencia_operador="10" dthr_calculo_lg="2026-09-10T10:00:00"
+                         sigla_sistema_orig="BLE" cod_operador="T11508"
+                         cod_operador_enc="T11508" cod_conta_mae="32100081"
+                         grava_log_htt="NAO" />
+    </dados>
+</xml>
+</syntaxhighlight>
+
+===== Processamento e retorno =====
+* Exige proposta contratada ativa e cartão de código 3 em situação C. Sem proposta, lista válida ou cartão ativo, retorna sucesso com a mensagem 691 e o CPF formatado.
+* Inclui novo limite calculado, nova proposta, divisões e produtos. Encerra os registros antigos com código 108 e ativa os novos após consultar suas versões persistidas.
+* Chama o BSS com novo limite 0 e número único de crédito da proposta anterior. Essa etapa é obrigatória com ou sem BYA.
+* Quando ''Comunicacao'' e ''TradutorBya'' são informados juntos, consulta processo BYA em andamento, inclui processo, produtos e campos traduzidos e finaliza o processo após o BSS. Processo já em andamento ou falha de integração interrompem a alteração.
+* O sucesso retorna ''Retorno&lt;Int32&gt;'' com ''Dados=1''. A transação local é efetivada apenas após as etapas obrigatórias retornarem sucesso.
+
+===== Tradutor BYA =====
+''TradutorBya'' monta os objetos BLE no formato do BYA; ''Comunicacao'' executa as chamadas ao BYA. O tradutor converte ''TOLimiteNegociado'' em ''TOClienteProcBya'' para consulta e inclusão, e converte cada ''TOProdutoLimNegoc'' elegível em ''TOClienteProdBya'' e campos ''TOClienteCampoBya''. São enviados produtos de código 1, 2, 3 e 31. Os campos BYA de código 10 e 20 representam, respectivamente, valor utilizado e limite; outros campos dependem do produto e dos dados preenchidos.
+
+O processo incluído usa ''CodProcesso=12'', enquanto os registros de ''CLIENTE_CAMPO'' usam ''CodProcesso=10''. Essa diferença deve ser confirmada na homologação do contrato BYA.

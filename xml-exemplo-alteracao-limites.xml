@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+  <status codigoretorno="00" codigomensagem="" mensagem="" />
+  <dados>
+    <registrousuario
+      num_cliente="33827989"
+      num2_cliente="0"
+      nc_cliente="5"
+      tipo_pessoa="F"
+      limite_global_calc="6000.00"
+      lg_ct_sugerido="6000.00"
+      lim_global_negoc="6000.00"
+      classific_risco="1"
+      cod_tp_perfil="1"
+      age_conta_corr="10"
+      esp_conta_corr="1"
+      cta_conta_corr="32100081"
+      agencia_operador="10"
+      dthr_calculo_lg="2026-09-10T10:00:00"
+      sigla_sistema_orig="BLE"
+      cod_operador="T11508"
+      cod_operador_enc="T11508"
+      cod_conta_mae="32100081"
+      grava_log_htt="NAO" />
+  </dados>
+</xml>

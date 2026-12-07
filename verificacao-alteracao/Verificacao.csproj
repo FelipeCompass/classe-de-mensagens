@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="TradutorOriginal.cs.txt" CopyToOutputDirectory="Always" />
+    <None Update="TOLimiteNegociadoContrato.cs.txt" CopyToOutputDirectory="Always" />
+    <None Update="TOProdutoLimNegocContrato.cs.txt" CopyToOutputDirectory="Always" />
+    <None Update="TOLimiteCalculadoContrato.cs.txt" CopyToOutputDirectory="Always" />
+    <None Update="TODivisaoLimNegocContrato.cs.txt" CopyToOutputDirectory="Always" />
+    <Reference Include="Microsoft.CodeAnalysis"><HintPath>$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.dll</HintPath></Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp"><HintPath>$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll</HintPath></Reference>
+    <None Include="../blessexn_ServicosExternos/pgm/Blessexn_AlteracaoDeLimitesCartaoMixPF.cs" Link="Fontes/Principal.cs" CopyToOutputDirectory="Always" />
+    <None Include="../blessexn_ServicosExternos/pgm/Ativacao/Blessexn_AlteracaoDeLimitesCartaoMixPF.cs" Link="Fontes/Ativacao.cs" CopyToOutputDirectory="Always" />
+    <None Include="../blessexn_ServicosExternos/pgm/Blessexn_TradutorBya.cs" Link="Fontes/Tradutor.cs" CopyToOutputDirectory="Always" />
+    <None Include="../blessexn_ServicosExternos/pgm/Blessexn_ServicosExternosWebService.cs" Link="Fontes/WebService.cs" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+</Project>

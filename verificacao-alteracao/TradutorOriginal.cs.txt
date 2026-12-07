@@ -1,0 +1,340 @@
+/************ ATENCAO - NAO ALTERE A DOCUMENTACAO *******************
+* Arquivo Origem - local
+* Revisao        - local
+*/
+using Bergs.Ble.Blebtoxn;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+
+namespace Bergs.Ble.Blessexn
+{
+    /// <summary>
+    /// Tradutor de objetos do fluxo BLE para o processo BYA.
+    /// </summary>
+    public class TradutorBya
+    {
+        /// <summary>
+        /// Converte o limite negociado para consulta de processo BYA em andamento.
+        /// </summary>
+        /// <param name="toLimiteNegociado">Dados de entrada do fluxo.</param>
+        /// <returns>TO para consulta no BYA.</returns>
+        public virtual TOClienteProcBya ConverterTOLimiteNegociadoParaTOClienteProcByaParaConsulta(TOLimiteNegociado toLimiteNegociado)
+        {
+            TOClienteProcBya toClienteProcBya = new TOClienteProcBya();
+            toClienteProcBya.NumCliente = toLimiteNegociado.NumCliente.LerConteudoOuPadrao();
+            toClienteProcBya.Num2Cliente = 0;
+            toClienteProcBya.NcCliente = toLimiteNegociado.NcCliente.LerConteudoOuPadrao();
+            toClienteProcBya.TipoPessoa = toLimiteNegociado.TipoPessoa.LerConteudoOuPadrao();
+            return toClienteProcBya;
+        }
+
+        /// <summary>
+        /// Converte o limite negociado para inclusao de processo no BYA.
+        /// </summary>
+        /// <param name="toLimiteNegociado">Dados de entrada do fluxo.</param>
+        /// <param name="dthrProcesso">Data base da nova proposta/processo.</param>
+        /// <returns>TO para inclusao no BYA.</returns>
+        public virtual TOClienteProcBya ConverterTOLimiteNegociadoParaTOClienteProcByaParaInclusao(TOLimiteNegociado toLimiteNegociado, DateTime dthrProcesso)
+        {
+            TOClienteProcBya toClienteProcBya = new TOClienteProcBya();
+            toClienteProcBya.CodProcesso = 12;
+            toClienteProcBya.NumCliente = toLimiteNegociado.NumCliente.LerConteudoOuPadrao();
+            toClienteProcBya.Num2Cliente = 0;
+            toClienteProcBya.NcCliente = toLimiteNegociado.NcCliente.LerConteudoOuPadrao();
+            toClienteProcBya.TipoPessoa = toLimiteNegociado.TipoPessoa.LerConteudoOuPadrao();
+            toClienteProcBya.DthrInicioProc = dthrProcesso;
+            toClienteProcBya.InicioProcesso = dthrProcesso;
+            toClienteProcBya.CodOperador = toLimiteNegociado.CodOperador.LerConteudoOuPadrao();
+            toClienteProcBya.AgenciaOperador = toLimiteNegociado.AgeContaCorr.LerConteudoOuPadrao();
+            toClienteProcBya.SitProcesso = SituacoesProcesso.Ativo;
+            toClienteProcBya.ClassificRisco = toLimiteNegociado.ClassificRisco.LerConteudoOuPadrao();
+            toClienteProcBya.CodContaMae = "32100081";
+            toClienteProcBya.LimiteCalculado = 0;
+            toClienteProcBya.LimiteMaxCalc = 0;
+            toClienteProcBya.LimiteMinCalc = 0;
+            toClienteProcBya.AgeContaCorr = toLimiteNegociado.AgeContaCorr.LerConteudoOuPadrao();
+            if (toLimiteNegociado.EspContaCorr.FoiSetado)
+            {
+                toClienteProcBya.EspContaCorr = toLimiteNegociado.EspContaCorr.LerConteudoOuPadrao();
+            }
+            if (toLimiteNegociado.CtaContaCorr.FoiSetado)
+            {
+                toClienteProcBya.CtaContaCorr = toLimiteNegociado.CtaContaCorr.LerConteudoOuPadrao();
+            }
+            toClienteProcBya.DthrGravRisco = dthrProcesso;
+            toClienteProcBya.IndValidacao = "0";
+            toClienteProcBya.NroDias = 0;
+            toClienteProcBya.SequenciaProc = 1;
+            toClienteProcBya.SiglaSistemaOrig = toLimiteNegociado.SiglaSistemaOrig.LerConteudoOuPadrao();
+            toClienteProcBya.CodTpPerfil = toLimiteNegociado.CodTpPerfil.LerConteudoOuPadrao();
+            toClienteProcBya.IndClienteBle = SimNao.Sim;
+            toClienteProcBya.IndProcesso = AcoesProcesso.AceitaCancelar;
+            toClienteProcBya.TipoCalcLimite = (short)0;
+            if (toLimiteNegociado.NomeCliente.FoiSetado)
+            {
+                toClienteProcBya.NomeCliente = toLimiteNegociado.NomeCliente.LerConteudoOuPadrao();
+            }
+            if (toLimiteNegociado.IndCliEspecial.FoiSetado)
+            {
+                toClienteProcBya.IndEspecialBrm = toLimiteNegociado.IndCliEspecial.LerConteudoOuPadrao();
+            }
+            return toClienteProcBya;
+        }
+
+        /// <summary>
+        /// Converte um produto contratado para inclusao na tabela BYA.CLIENTE_PRODUTO.
+        /// </summary>
+        /// <param name="toLimiteNegociado">Dados gerais da proposta.</param>
+        /// <param name="toClienteProcBya">Processo BYA previamente incluido.</param>
+        /// <param name="toProdutoLimNegoc">Produto contratado da proposta ativa.</param>
+        /// <param name="sequenciaProdCred">Sequencia do produto no processo.</param>
+        /// <returns>TO para inclusao na tabela BYA.CLIENTE_PRODUTO.</returns>
+        public virtual TOClienteProdBya ConverterTOProdutoLimNegocParaTOClienteProdBya(
+            TOLimiteNegociado toLimiteNegociado,
+            TOClienteProcBya toClienteProcBya,
+            TOProdutoLimNegoc toProdutoLimNegoc,
+            Int16 sequenciaProdCred)
+        {
+            TOClienteProdBya toClienteProdBya = new TOClienteProdBya();
+            toClienteProdBya.CodProcesso = toClienteProcBya.CodProcesso.LerConteudoOuPadrao();
+            toClienteProdBya.CodProdCred = toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao();
+            toClienteProdBya.Num2Cliente = 0;
+            toClienteProdBya.NumCliente = toLimiteNegociado.NumCliente.LerConteudoOuPadrao();
+            toClienteProdBya.SeqProdCred = sequenciaProdCred;
+            toClienteProdBya.TipoPessoa = toLimiteNegociado.TipoPessoa.LerConteudoOuPadrao();
+            toClienteProdBya.IndStatusProd = this.ObterStatusProdutoBya(toProdutoLimNegoc);
+            toClienteProdBya.ProcessaBatch = "N";
+            toClienteProdBya.UltAtualizacao = DateTime.Now;
+            toClienteProdBya.SeqProcesso = toClienteProcBya.SequenciaProc.LerConteudoOuPadrao();
+            toClienteProdBya.SeqProduto = 0;
+            toClienteProdBya.NcCliente = toLimiteNegociado.NcCliente.LerConteudoOuPadrao();
+            return toClienteProdBya;
+        }
+
+        /// <summary>
+        /// Converte um produto contratado para os campos BYA correspondentes.
+        /// </summary>
+        /// <param name="toLimiteNegociado">Dados gerais da proposta.</param>
+        /// <param name="toProdutoLimNegoc">Produto contratado da proposta ativa.</param>
+        /// <returns>Lista de campos para inclusao na tabela BYA.CLIENTE_CAMPO.</returns>
+        public virtual List<TOClienteCampoBya> ConverterTOProdutoLimNegocParaListaTOClienteCampoBya(
+            TOLimiteNegociado toLimiteNegociado,
+            TOProdutoLimNegoc toProdutoLimNegoc)
+        {
+            List<TOClienteCampoBya> lista = new List<TOClienteCampoBya>();
+
+            lista.Add(this.CriarClienteCampoBya(
+                toLimiteNegociado,
+                toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao(),
+                10,
+                toProdutoLimNegoc.VlrUtilizado.LerConteudoOuPadrao().ToString("0.00")));
+
+            lista.Add(this.CriarClienteCampoBya(
+                toLimiteNegociado,
+                toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao(),
+                20,
+                this.ObterValorLimiteBya(toProdutoLimNegoc)));
+
+            if (toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao() == 1 &&
+                toProdutoLimNegoc.EctProduto.FoiSetado)
+            {
+                lista.Add(this.CriarClienteCampoBya(
+                    toLimiteNegociado,
+                    toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao(),
+                    1,
+                    toProdutoLimNegoc.EctProduto.LerConteudoOuPadrao().ToString()));
+            }
+
+            if ((toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao() == 2 ||
+                 toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao() == 31) &&
+                toProdutoLimNegoc.DiaVcto.FoiSetado)
+            {
+                lista.Add(this.CriarClienteCampoBya(
+                    toLimiteNegociado,
+                    toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao(),
+                    1,
+                    toProdutoLimNegoc.DiaVcto.LerConteudoOuPadrao().ToString()));
+            }
+
+            this.AdicionarCampoOpcionalPorReflexao(
+                lista,
+                toLimiteNegociado,
+                toProdutoLimNegoc,
+                2,
+                60,
+                "SitOrigemC1m");
+
+            this.AdicionarCampoOpcionalPorReflexao(
+                lista,
+                toLimiteNegociado,
+                toProdutoLimNegoc,
+                31,
+                30,
+                "AgeContaBpv");
+
+            this.AdicionarCampoOpcionalPorReflexao(
+                lista,
+                toLimiteNegociado,
+                toProdutoLimNegoc,
+                31,
+                31,
+                "EspContaBpv");
+
+            this.AdicionarCampoOpcionalPorReflexao(
+                lista,
+                toLimiteNegociado,
+                toProdutoLimNegoc,
+                31,
+                32,
+                "CtaContaBpv");
+
+            if (toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao() == 31 &&
+                toProdutoLimNegoc.IndValorBpv.FoiSetado)
+            {
+                lista.Add(this.CriarClienteCampoBya(
+                    toLimiteNegociado,
+                    toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao(),
+                    50,
+                    toProdutoLimNegoc.IndValorBpv.LerConteudoOuPadrao()));
+            }
+
+            this.AdicionarCampoOpcionalPorReflexao(
+                lista,
+                toLimiteNegociado,
+                toProdutoLimNegoc,
+                31,
+                55,
+                "ExistePmtBpv");
+
+            return lista;
+        }
+
+        /// <summary>
+        /// Cria um TO base da tabela BYA.CLIENTE_CAMPO.
+        /// </summary>
+        /// <param name="toLimiteNegociado">Dados de entrada do fluxo.</param>
+        /// <param name="codProdCred">Codigo do produto BYA.</param>
+        /// <param name="codSeqCampo">Codigo sequencial do campo.</param>
+        /// <param name="conteudo">Conteudo do campo.</param>
+        /// <returns>TO pronto para inclusao.</returns>
+        private TOClienteCampoBya CriarClienteCampoBya(
+            TOLimiteNegociado toLimiteNegociado,
+            Int16 codProdCred,
+            Int16 codSeqCampo,
+            String conteudo)
+        {
+            TOClienteCampoBya toClienteCampoBya = new TOClienteCampoBya();
+            toClienteCampoBya.CodProcesso = 10;
+            toClienteCampoBya.CodProdCred = codProdCred;
+            toClienteCampoBya.CodSeqCampo = codSeqCampo;
+            toClienteCampoBya.Num2Cliente = 0;
+            toClienteCampoBya.NumCliente = toLimiteNegociado.NumCliente.LerConteudoOuPadrao();
+            toClienteCampoBya.NcCliente = Convert.ToInt16(toLimiteNegociado.NcCliente.LerConteudoOuPadrao());
+            toClienteCampoBya.TipoPessoa = toLimiteNegociado.TipoPessoa.LerConteudoOuPadrao();
+            toClienteCampoBya.Conteudo = conteudo;
+            toClienteCampoBya.UltAtualizacao = DateTime.Now;
+            return toClienteCampoBya;
+        }
+
+        /// <summary>
+        /// Traduz a situacao do produto BLE para o status esperado pelo BYA.
+        /// </summary>
+        /// <param name="toProdutoLimNegoc">Produto contratado.</param>
+        /// <returns>Status para inclusao na tabela BYA.CLIENTE_PRODUTO.</returns>
+        private StatusProduto ObterStatusProdutoBya(TOProdutoLimNegoc toProdutoLimNegoc)
+        {
+            if (toProdutoLimNegoc.SitProduto.FoiSetado &&
+                "C".Equals(toProdutoLimNegoc.SitProduto.LerConteudoOuPadrao(), StringComparison.OrdinalIgnoreCase))
+            {
+                return StatusProduto.Contratado;
+            }
+
+            return StatusProduto.PendenteDeContratacao;
+        }
+
+        /// <summary>
+        /// Adiciona um campo BYA quando a propriedade existir no TO do produto.
+        /// </summary>
+        private void AdicionarCampoOpcionalPorReflexao(
+            List<TOClienteCampoBya> lista,
+            TOLimiteNegociado toLimiteNegociado,
+            TOProdutoLimNegoc toProdutoLimNegoc,
+            Int16 codProdCredEsperado,
+            Int16 codSeqCampo,
+            String nomePropriedade)
+        {
+            if (toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao() != codProdCredEsperado)
+            {
+                return;
+            }
+
+            String conteudo;
+            if (this.TryLerCampoComoString(toProdutoLimNegoc, nomePropriedade, out conteudo))
+            {
+                lista.Add(this.CriarClienteCampoBya(
+                    toLimiteNegociado,
+                    toProdutoLimNegoc.CodProdCred.LerConteudoOuPadrao(),
+                    codSeqCampo,
+                    conteudo));
+            }
+        }
+
+        /// <summary>
+        /// Tenta ler um campo opcional/obrigatorio do TO como string por reflexão.
+        /// </summary>
+        private Boolean TryLerCampoComoString(object origem, String nomePropriedade, out String conteudo)
+        {
+            conteudo = null;
+            if (origem == null)
+            {
+                return false;
+            }
+
+            PropertyInfo propriedade = origem.GetType().GetProperty(nomePropriedade);
+            if (propriedade == null)
+            {
+                return false;
+            }
+
+            object campo = propriedade.GetValue(origem, null);
+            if (campo == null)
+            {
+                return false;
+            }
+
+            PropertyInfo propriedadeFoiSetado = campo.GetType().GetProperty("FoiSetado");
+            if (propriedadeFoiSetado != null && !Convert.ToBoolean(propriedadeFoiSetado.GetValue(campo, null)))
+            {
+                return false;
+            }
+
+            MethodInfo metodoLerConteudo = campo.GetType().GetMethod("LerConteudoOuPadrao", Type.EmptyTypes);
+            if (metodoLerConteudo == null)
+            {
+                return false;
+            }
+
+            object valor = metodoLerConteudo.Invoke(campo, null);
+            if (valor == null)
+            {
+                return false;
+            }
+
+            conteudo = Convert.ToString(valor);
+            return !String.IsNullOrEmpty(conteudo);
+        }
+
+        private String ObterValorLimiteBya(TOProdutoLimNegoc produto)
+        {
+            String valor;
+            if (this.TryLerCampoComoString(produto, "VlrLimite", out valor))
+                return Convert.ToDecimal(valor).ToString("0.00");
+            // Nome equivalente disponivel no TO legado do repositorio.
+            if (!produto.VlrContratado.FoiSetado)
+                throw new InvalidOperationException("Produto sem VlrLimite/VlrContratado para o campo BYA 20.");
+            return produto.VlrContratado.LerConteudoOuPadrao().ToString("0.00");
+        }
+
+    }
+}

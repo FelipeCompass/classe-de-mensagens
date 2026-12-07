@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<html xmlns="http://www.banrisul.com.br/bergs/MM4/xhtml">
+<metadados><estados>
+<estado nome="Lista">
+            <acao nome="Novo"><permissaoPha nome="Incluir" /></acao>
+            <acao nome="Alterar"><permissaoPha nome="Alterar" /></acao>
+            <acao nome="Excluir"><permissaoPha nome="Excluir" /></acao>
+            <acao nome="Pesquisar"></acao>
+            <acao nome="Voltar"></acao>
+            <acao nome="PrimeiraPagina"></acao>
+            <acao nome="PaginaAnterior"></acao>
+            <acao nome="IrPara"></acao>
+            <acao nome="ProximaPagina"></acao>
+            <acao nome="UltimaPagina"></acao>
+</estado>
+</estados></metadados>
+<head><style>.botao { width: 100px; }</style></head>
+<body onload="oLista.onload();">
+<titulopagina />
+<form onsubmit="return false;" id="formLista" name="formLista" modoValidacao="">
+<boxdados id="BoxDados1" titulo="Mensagens Massificadas">
+<lista id="Lista1" rodape="S" style="width:1000px;">
+<cabecalhos>
+<cabecalho titulo="C&#243;d. Mensagem" align="center" />
+<cabecalho titulo="Descri&#231;&#227;o" align="center" />
+<cabecalho titulo="C&#243;digo BVK" align="center" />
+<cabecalho titulo="C&#243;digo SMS" align="center" />
+<cabecalho titulo="Principal" align="center" />
+<cabecalho titulo="Excluir" align="center" />
+</cabecalhos>
+<linha onmouseover="oInfra.getTela().marcarLinha(this);" onmouseout="oInfra.getTela().desmarcarLinha(this);" style="height:30px;">
+<coluna align="right" />
+<coluna style="width:40%;" />
+<coluna align="left" />
+<coluna align="left" />
+<coluna align="center" />
+<coluna align="center" imagem="../multimidia/BLED02IW.ICO" />
+</linha></lista></boxdados>
+<boxbotoes>
+<botao id="btnVoltar" tipo="Outro" onclick="oLista.clicarBotaoVoltar();" value="Voltar" />
+<botao id="btnNovo" tipo="Novo" onclick="oLista.clicarBotaoNovo();" value="Novo" />
+</boxbotoes>
+</form>
+</body>
+</html>

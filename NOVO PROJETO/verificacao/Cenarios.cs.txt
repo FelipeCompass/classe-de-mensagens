@@ -1,0 +1,201 @@
+// Somente simulacoes para executar os fontes reais da S, TO e leitor W sem DLLs corporativas.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Bergs.Ble.Blebtoxn;
+using Bergs.Pwx.Pwxoiexn;
+
+namespace Bergs.Pwx.Pwxodaxn {
+    public class Campo { public string Nome; public object Conteudo; }
+    public class Linha { public List<Campo> Campos = new List<Campo>(); }
+    public abstract class TOTabela {
+        public abstract void PopularRetorno(Linha linha);
+        protected CampoOpcional<T> LerCampoOpcional<T>(Campo campo) { return new CampoOpcional<T>(campo.Conteudo == DBNull.Value ? default(T) : (T)campo.Conteudo); }
+    }
+    public class CampoTabelaAttribute : Attribute {
+        public CampoTabelaAttribute(string nome) {}
+        public bool Chave {get;set;} public bool Obrigatorio {get;set;} public bool UltAtualizacao {get;set;}
+        public System.Data.DbType TipoParametro {get;set;}
+        public int Tamanho {get;set;} public int Precisao {get;set;} public int Escala {get;set;}
+    }
+}
+namespace Bergs.Pwx.Pwxoiexn {
+    public struct CampoObrigatorio<T> {
+        T valor; public bool FoiSetado {get; private set;}
+        public static implicit operator CampoObrigatorio<T>(T v) { return new CampoObrigatorio<T> {valor=v,FoiSetado=true}; }
+        public T LerConteudoOuPadrao() { return valor; }
+        public override string ToString() { return valor == null ? "" : valor.ToString(); }
+    }
+    public struct CampoOpcional<T> {
+        T valor; public bool TemConteudo {get {return valor != null;}}
+        public CampoOpcional(T v) {valor=v;}
+        public T LerConteudoOuPadrao() {return valor;}
+        public override string ToString() {return valor == null ? "" : valor.ToString();}
+    }
+    public class Retorno<T> {public bool OK; public T Dados; public object Mensagem;}
+    public class TOPaginacao {}
+    public class Usuario {public string Matricula = "B43802";}
+    public class Infra {
+        public Usuario Usuario = new Usuario();
+        public T InstanciarBD<T>() where T:new() {return new T();}
+        public RN.EscopoTransacional CriarEscopoTransacional() {return new RN.EscopoTransacional();}
+        public Retorno<T> RetornarSucesso<T>(T dados, object msg = null) {
+            // Esta Infra simulada e usada apenas pela RN: a PWX exige mensagem nesta camada.
+            if (msg == null) throw new InvalidOperationException("Sucesso sem mensagem permitido somente na camada de dados.");
+            return new Retorno<T>{OK=true,Dados=dados,Mensagem=msg};
+        }
+        public Retorno<T> RetornarFalha<T>(object msg) {return new Retorno<T>{OK=false,Mensagem=msg};}
+        public Retorno<T> TratarExcecao<T>(Exception ex) {return RetornarFalha<T>(ex);}
+    }
+}
+namespace Bergs.Pwx.Pwxoiexn.Mensagens {
+    public class CampoObrigatorioMensagem { public CampoObrigatorioMensagem(string s) {} }
+    public class OperacaoRealizadaMensagem { public OperacaoRealizadaMensagem(string s = "") {} }
+}
+namespace Bergs.Pwx.Pwxoiexn.RN {
+    public class AplicacaoRegraNegocio {public Infra Infra = new Infra();}
+    public class EscopoTransacional : IDisposable {
+        Dictionary<short,TOMensagemMassif> antes = Fake.Copiar(); bool commit;
+        public void EfetivarTransacao() {commit=true;}
+        public void Dispose() {if(!commit) Fake.Dados=antes;}
+    }
+}
+public static class Fake {
+    public static Dictionary<short,TOMensagemMassif> Dados = new Dictionary<short,TOMensagemMassif>();
+    public static bool FalharDesmarcacao, FalharBloqueio, FalharConsulta;
+    public static TOMensagemMassif Clone(TOMensagemMassif t) {
+        return new TOMensagemMassif {CodMsgMassif=t.CodMsgMassif,DescrMensagem=t.DescrMensagem,
+            CodBvkMsg=t.CodBvkMsg,CodBvkSms=t.CodBvkSms,Complemento=t.Complemento,
+            IndPrincipal=t.IndPrincipal,CodOperador=t.CodOperador,UltAtualizacao=t.UltAtualizacao};
+    }
+    public static Dictionary<short,TOMensagemMassif> Copiar() {return Dados.ToDictionary(x=>x.Key,x=>Clone(x.Value));}
+}
+namespace Bergs.Ble.Bleqmmxn {
+    public class MensagemMassif {
+        public Retorno<TOMensagemMassif> ConsultarCodigoDisponivel() {
+            int n=Fake.Dados.Count==0 ? 1 : Fake.Dados.Keys.Max()+1;
+            return new Retorno<TOMensagemMassif>{OK=!Fake.FalharConsulta && n<=32767,
+                Dados=n<=32767 ? new TOMensagemMassif{CodMsgMassif=(short)n} : null};
+        }
+        public Retorno<int> BloquearManutencao() {return new Retorno<int>{OK=!Fake.FalharBloqueio};}
+        public Retorno<int> Incluir(TOMensagemMassif t) {
+            int codigo=Fake.Dados.Count==0 ? 1 : Fake.Dados.Keys.Max()+1;
+            if(Fake.FalharConsulta || codigo>32767) return new Retorno<int>();
+            t.CodMsgMassif=(short)codigo;
+            if(Fake.Dados.ContainsKey(t.CodMsgMassif.LerConteudoOuPadrao())) return new Retorno<int>();
+            return Gravar(t);
+        }
+        public Retorno<int> Alterar(TOMensagemMassif t) {
+            TOMensagemMassif atual;
+            if(!Fake.Dados.TryGetValue(t.CodMsgMassif.LerConteudoOuPadrao(),out atual) ||
+               atual.UltAtualizacao.LerConteudoOuPadrao()!=t.UltAtualizacao.LerConteudoOuPadrao() ||
+               (Fake.FalharDesmarcacao && t.IndPrincipal.LerConteudoOuPadrao()=="N")) return new Retorno<int>();
+            return Gravar(t);
+        }
+        Retorno<int> Gravar(TOMensagemMassif t) {
+            var c=Fake.Clone(t); c.UltAtualizacao=DateTime.UtcNow;
+            Fake.Dados[c.CodMsgMassif.LerConteudoOuPadrao()]=c;
+            return new Retorno<int>{OK=true,Dados=1};
+        }
+        public Retorno<int> Excluir(TOMensagemMassif t) {
+            return new Retorno<int>{OK=Fake.Dados.Remove(t.CodMsgMassif.LerConteudoOuPadrao()),Dados=1};
+        }
+        public Retorno<TOMensagemMassif> Obter(TOMensagemMassif t) {
+            TOMensagemMassif valor; bool ok=Fake.Dados.TryGetValue(t.CodMsgMassif.LerConteudoOuPadrao(),out valor);
+            return new Retorno<TOMensagemMassif>{OK=ok,Dados=valor};
+        }
+        public Retorno<List<TOMensagemMassif>> Listar(TOMensagemMassif t, TOPaginacao p) {
+            if(p!=null) throw new Exception("Calculo deve consultar sem paginacao");
+            return new Retorno<List<TOMensagemMassif>>{OK=!Fake.FalharConsulta,Dados=Fake.Dados.Values
+                .Where(x=>!t.IndPrincipal.FoiSetado || x.IndPrincipal.ToString()==t.IndPrincipal.ToString())
+                .OrderBy(x=>x.CodMsgMassif.LerConteudoOuPadrao()).Select(Fake.Clone).ToList()};
+        }
+        public Retorno<long> Contar(TOMensagemMassif t) {return new Retorno<long>{OK=true,Dados=Fake.Dados.Count};}
+    }
+}
+public static class Cenarios {
+    static void Exigir(bool valor,string msg) {if(!valor) throw new Exception(msg);}
+    static TOMensagemMassif Entrada(short codigo,string principal) {
+        return new TOMensagemMassif{CodMsgMassif=codigo,DescrMensagem="Teste",CodBvkMsg=(short)1,CodBvkSms=(short)2,IndPrincipal=principal};
+    }
+    public static void Executar() {
+        var rn=new Bergs.Ble.Blesmmxn.MensagemMassificada();
+        var toIndicador=new TOMensagemMassif();
+        toIndicador.PopularRetorno(new Bergs.Pwx.Pwxodaxn.Linha { Campos=new List<Bergs.Pwx.Pwxodaxn.Campo> {
+            new Bergs.Pwx.Pwxodaxn.Campo {Nome="IND_PRINCIPAL",Conteudo="S"}}});
+        Exigir(toIndicador.IndPrincipal.LerConteudoOuPadrao()=="S","Banco S lido como string");
+        toIndicador.PopularRetorno(new Bergs.Pwx.Pwxodaxn.Linha { Campos=new List<Bergs.Pwx.Pwxodaxn.Campo> {
+            new Bergs.Pwx.Pwxodaxn.Campo {Nome="IND_PRINCIPAL",Conteudo="N"}}});
+        Exigir(toIndicador.IndPrincipal.LerConteudoOuPadrao()=="N","Banco N lido como string");
+        var semIndicador=Entrada(0,"N"); semIndicador.IndPrincipal=default(CampoObrigatorio<string>);
+        Exigir(!rn.Incluir(semIndicador).OK,"Indicador obrigatorio deve ser informado");
+        Exigir(rn.ConsultarCodigoDisponivel().Dados.CodMsgMassif.LerConteudoOuPadrao()==1 && Fake.Dados.Count==0,"Consulta nao grava nem reserva");
+        Fake.Dados[10]=Entrada(10,"N");
+        Fake.Dados[2]=Entrada(2,"S");
+        var comLacuna=Entrada(0,"N");
+        Exigir(rn.Incluir(comLacuna).OK && comLacuna.CodMsgMassif.LerConteudoOuPadrao()==11,"Codigo gerado pela Q considera maior identificador");
+        Fake.Dados.Clear();
+        var semCodigo=Entrada(0,"N"); semCodigo.CodMsgMassif=default(CampoObrigatorio<short>);
+        var retornoCadastro = rn.IncluirRetornandoRegistro(semCodigo);
+        Exigir(retornoCadastro.OK && retornoCadastro.Dados.CodMsgMassif.LerConteudoOuPadrao()==1 && Fake.Dados.Count==1,"Retorno para W contem codigo gravado e inclui uma unica vez");
+        var sugestao=Entrada(2,"S");
+        Exigir(rn.Incluir(Entrada(30001,"S")).OK && Fake.Dados.ContainsKey(2),"Ignorar codigo arbitrario");
+        sugestao.DescrMensagem="Teste"; sugestao.CodBvkMsg=(short)1; sugestao.CodBvkSms=(short)2; sugestao.IndPrincipal="S";
+        Exigir(rn.Incluir(sugestao).OK && sugestao.CodMsgMassif.LerConteudoOuPadrao()==3,"Sugestao antiga recalculada");
+        Exigir(Fake.Dados[2].IndPrincipal.LerConteudoOuPadrao()=="N" && Fake.Dados[3].IndPrincipal.LerConteudoOuPadrao()=="S","Unica principal");
+        var alterar=Fake.Clone(Fake.Dados[2]); alterar.IndPrincipal="S";
+        Exigir(rn.Alterar(alterar).OK && Fake.Dados[3].IndPrincipal.LerConteudoOuPadrao()=="N","Alterar principal");
+        Fake.FalharDesmarcacao=true;
+        var falhaCadastro = rn.IncluirRetornandoRegistro(Entrada(0,"S"));
+        Exigir(!falhaCadastro.OK && falhaCadastro.Dados==null,"Propagar falha para W sem sucesso artificial");
+        Exigir(!Fake.Dados.ContainsKey(4) && Fake.Dados[2].IndPrincipal.LerConteudoOuPadrao()=="S","Rollback completo");
+        Fake.FalharDesmarcacao=false;
+        Fake.FalharBloqueio=true;
+        Exigir(!rn.Incluir(Entrada(0,"N")).OK && !Fake.Dados.ContainsKey(4),"Falha no bloqueio");
+        Fake.FalharBloqueio=false;
+        Fake.FalharConsulta=true;
+        Exigir(!rn.Incluir(Entrada(0,"N")).OK,"Falha na consulta impede inclusao");
+        Fake.FalharConsulta=false;
+        Exigir(!rn.Excluir(Entrada(2,"N")).OK,"Exclusao exige timestamp");
+        Fake.Dados[32767]=Entrada(32767,"N");
+        Exigir(!rn.Incluir(Entrada(0,"N")).OK,"Limite Int16 esgotado");
+        Fake.Dados.Remove(32767);
+        var invalida=Entrada(4,"N"); invalida.DescrMensagem=" ";
+        var falhaValidacao = rn.IncluirRetornandoRegistro(invalida);
+        Exigir(!falhaValidacao.OK && falhaValidacao.Mensagem!=null && falhaValidacao.Dados==null,"Descricao vazia retorna mensagem de validacao para W");
+        invalida=Entrada(4,"X"); Exigir(!rn.Incluir(invalida).OK,"Principal invalida");
+        invalida=Entrada(4,"N"); invalida.CodBvkSms=default(CampoObrigatorio<short>);
+        Exigir(!rn.Incluir(invalida).OK,"SMS obrigatorio");
+        int antesValidacao=Fake.Dados.Count;
+        invalida=Entrada(0,"N"); invalida.CodBvkMsg=(short)-1;
+        Exigir(!rn.Incluir(invalida).OK,"Codigo negativo devolve falha");
+        invalida=Entrada(0,"N"); invalida.DescrMensagem=new string('x',101);
+        Exigir(!rn.Incluir(invalida).OK,"Descricao longa devolve falha");
+        invalida=Entrada(0,"N"); invalida.Complemento=new CampoOpcional<string>(new string('x',51));
+        Exigir(!rn.Incluir(invalida).OK,"Complemento longo devolve falha");
+        var alteracaoInvalida=Fake.Clone(Fake.Dados[2]);
+        alteracaoInvalida.CodBvkSms=(short)-1;
+        Exigir(!rn.Alterar(alteracaoInvalida).OK && Fake.Dados[2].CodBvkSms.LerConteudoOuPadrao()==2,
+            "Alteracao invalida nao grava");
+        Exigir(Fake.Dados.Count==antesValidacao,"Validacoes nao inserem registros");
+        var valores=new Dictionary<string,string>{{"txtCodMsgMassif","32767"},{"txtCodBvkMsg","12"},{"txtCodBvkSms","2"},
+          {"txtIndPrincipal","N"},{"txtUltAtualizacao","2026-10-01T10:20:30.123456"},{"txtComplemento",""}};
+        string erroEntrada;
+        var to=Bergs.Ble.Blewmmxn.EntradaMensagemMassif.Cadastro(n=>valores.ContainsKey(n)?valores[n]:null, out erroEntrada);
+        Exigir(erroEntrada==null,"Entrada valida sem erro");
+        Exigir(to.CodMsgMassif.LerConteudoOuPadrao()==32767 && to.IndPrincipal.LerConteudoOuPadrao()=="N","Contrato W");
+        Exigir(to.UltAtualizacao.LerConteudoOuPadrao().Ticks % TimeSpan.TicksPerSecond==1234560,"Precisao timestamp");
+        Exigir(!to.Complemento.TemConteudo,"Limpar complemento");
+        foreach(var invalido in new[] {
+            new[]{"txtCodBvkMsg","32768"}, new[]{"txtCodMsgMassif","abc"},
+            new[]{"txtUltAtualizacao","data invalida"}, new[]{"txtIndPrincipal","X"},
+            new[]{"txtCodBvkSms","-1"}}) {
+            string original=valores[invalido[0]];
+            valores[invalido[0]]=invalido[1];
+            var rejeitado=Bergs.Ble.Blewmmxn.EntradaMensagemMassif.Cadastro(n=>valores.ContainsKey(n)?valores[n]:null, out erroEntrada);
+            Exigir(rejeitado==null && !String.IsNullOrWhiteSpace(erroEntrada),"Entrada invalida sinaliza erro sem throw: "+invalido[0]);
+            valores[invalido[0]]=original;
+        }
+        Console.WriteLine("OK: S e leitor W reais com Q/PWX simulados: principal, rollback, validacoes e timestamp.");
+    }
+}

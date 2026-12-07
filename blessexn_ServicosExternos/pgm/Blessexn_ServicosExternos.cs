@@ -41,6 +41,376 @@ namespace Bergs.Ble.Blessexn
         String sCodCliente = "12345678900";
 
         #region METODOS PUBLICOS
+        /// <summary>Prepara a concessao Mix PF para o Termo Unico do BCG.</summary>
+        /// <param name="concessao">Dados do cliente e da concessao Mix PF.</param>
+        /// <returns>Dados da concessao com a proposta e o processo BYA vinculados.</returns>
+        public virtual Retorno<TOMixProdutosPF> PrepararConcessaoTermoUnico(TOMixProdutosPF concessao)
+        {
+            try
+            {
+                if (concessao == null)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(new CampoObrigatorioMensagem("MIX_PRODUTOS_PF"));
+                }
+                if (!concessao.NumCliente.FoiSetado)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(new CampoObrigatorioMensagem("NUM_CLIENTE"));
+                }
+                if (!concessao.Num2Cliente.FoiSetado)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(new CampoObrigatorioMensagem("NUM2_CLIENTE"));
+                }
+                if (!concessao.NcCliente.FoiSetado)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(new CampoObrigatorioMensagem("NC_CLIENTE"));
+                }
+                if (!concessao.TipoPessoa.FoiSetado ||
+                    concessao.TipoPessoa.LerConteudoOuPadrao() != TiposPessoa.Fisica)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(new CampoObrigatorioMensagem("TIPO_PESSOA_FISICA"));
+                }
+
+                Blesexxn.Comunicacao rnComunicacao = this.Infra.InstanciarRN<Blesexxn.Comunicacao>();
+                TOClienteProcBya filtroProcesso = new TOClienteProcBya
+                {
+                    NumCliente = concessao.NumCliente.LerConteudoOuPadrao(),
+                    Num2Cliente = concessao.Num2Cliente.LerConteudoOuPadrao(),
+                    NcCliente = concessao.NcCliente.LerConteudoOuPadrao(),
+                    TipoPessoa = TiposPessoa.Fisica
+                };
+                Retorno<TOClienteProcBya> processo = rnComunicacao.ByaClienteProcessoObterUltAtual(filtroProcesso);
+                if (!processo.OK)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(processo.Mensagem);
+                }
+                if (processo.Dados == null || !processo.Dados.DthrInicioProc.FoiSetado ||
+                    processo.Dados.DthrInicioProc.LerConteudoOuPadrao() == DateTime.MinValue)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(
+                        new MensagensBLE(MensagensBLE.IdsRN.RetornarFalhaMensagem,
+                            new[] { "Processo BYA sem data de inicio para preparar o Termo Unico." }));
+                }
+
+                TOLimiteNegociado filtroProposta = new TOLimiteNegociado
+                {
+                    NumCliente = concessao.NumCliente.LerConteudoOuPadrao(),
+                    Num2Cliente = concessao.Num2Cliente.LerConteudoOuPadrao(),
+                    TipoPessoa = concessao.TipoPessoa.LerConteudoOuPadrao(),
+                    DthrNegociacaoLg = processo.Dados.DthrInicioProc.LerConteudoOuPadrao()
+                };
+                Bleslnxn.LimiteNegociado rnLimiteNegociado = this.Infra.InstanciarRN<Bleslnxn.LimiteNegociado>();
+                Retorno<TOLimiteNegociado> proposta = rnLimiteNegociado.Obter(filtroProposta);
+                if (!proposta.OK)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(proposta.Mensagem);
+                }
+                if (proposta.Dados == null)
+                {
+                    return this.Infra.RetornarFalha<TOMixProdutosPF>(
+                        new MensagensBLE(MensagensBLE.IdsRN.RetornarFalhaMensagem,
+                            new[] { "Proposta do processo BYA nao localizada para preparar o Termo Unico." }));
+                }
+
+                concessao.ClienteProcBya = processo.Dados;
+                concessao.LimiteNegociado = proposta.Dados;
+                concessao.StringBJP = String.Empty;
+                return this.Infra.RetornarSucesso(concessao, new OperacaoRealizadaMensagem());
+            }
+            catch (Exception ex)
+            {
+                return this.Infra.TratarExcecao<TOMixProdutosPF>(ex);
+            }
+        }
+
+        /// <summary>Obtem os parametros do Termo Unico para uma proposta Mix PF.</summary>
+        /// <param name="entrada">Identificacao do cliente e do processo recebida do BCG.</param>
+        /// <returns>Modelo e parametros do documento ou falha da consulta.</returns>
+        public virtual Retorno<TODocumentoTermoUnicoRetorno> ObterParametrosDocumentacao(
+            TODocumentoTermoUnico entrada)
+        {
+            try
+            {
+                if (entrada == null)
+                {
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(
+                        new CampoObrigatorioMensagem("DOCUMENTO_TERMO_UNICO"));
+                }
+
+                String cpf;
+                String erroEntrada = ValidarIdentificacaoTermoUnico(
+                    entrada.CodCliente.LerConteudoOuPadrao(), entrada.TipoPessoa.LerConteudoOuPadrao(), out cpf);
+                if (erroEntrada != null)
+                {
+                    return this.FalhaParametrosTermoUnico(erroEntrada);
+                }
+
+                Comunicacao rnComunicacao = this.Infra.InstanciarRN<Comunicacao>();
+                Retorno<TOClienteProcBya> processo =
+                    rnComunicacao.ByaClienteProcessoObterUltAtual(this.PopularTOClienteProcBya(cpf));
+                if (!processo.OK)
+                {
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(processo.Mensagem);
+                }
+
+                if (processo.Dados == null || !processo.Dados.DthrInicioProc.FoiSetado ||
+                    processo.Dados.DthrInicioProc.LerConteudoOuPadrao() == DateTime.MinValue)
+                {
+                    return this.FalhaParametrosTermoUnico("Processo BYA sem data de inicio.");
+                }
+
+                TOLimiteNegociado chave = CriarChavePropostaTermoUnico(processo.Dados);
+                LimiteNegociado rnLimite = this.Infra.InstanciarRN<LimiteNegociado>();
+                Retorno<TOLimiteNegociado> proposta = rnLimite.Obter(chave);
+                if (!proposta.OK)
+                {
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(proposta.Mensagem);
+                }
+
+                if (proposta.Dados == null)
+                {
+                    return this.FalhaParametrosTermoUnico("Proposta do processo BYA nao localizada.");
+                }
+
+                TOProdutoLimNegoc filtro = new TOProdutoLimNegoc
+                {
+                    NumCliente = chave.NumCliente,
+                    Num2Cliente = chave.Num2Cliente,
+                    TipoPessoa = "F",
+                    DthrNegociacaoLg = chave.DthrNegociacaoLg
+                };
+                Blesplxn.ProdutoLimNegoc rnProdutos = this.Infra.InstanciarRN<Blesplxn.ProdutoLimNegoc>();
+                Retorno<List<TOProdutoLimNegoc>> produtos = rnProdutos.ListarProdutos(filtro, null);
+                if (!produtos.OK)
+                {
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(produtos.Mensagem);
+                }
+
+                if (produtos.Dados == null || produtos.Dados.Count == 0)
+                {
+                    return this.FalhaParametrosTermoUnico("Proposta sem produtos para o Termo Unico.");
+                }
+
+                TermoUnico rnTermo = this.Infra.InstanciarRN<TermoUnico>();
+                Retorno<List<TODocumentoTermoUnicoRetornoParametro>> parametros =
+                    rnTermo.BcgParametrosTermoUnico(proposta.Dados, produtos.Dados);
+                if (!parametros.OK)
+                {
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(parametros.Mensagem);
+                }
+
+                TODocumentoTermoUnicoRetorno documento = CriarRetornoTermoUnico(entrada, parametros.Dados);
+                return this.Infra.RetornarSucesso(documento, new OperacaoRealizadaMensagem());
+            }
+            catch (Exception ex)
+            {
+                return this.Infra.TratarExcecao<TODocumentoTermoUnicoRetorno>(ex);
+            }
+        }
+
+        /// <summary>Valida a identificacao PF usada na consulta ao BYA.</summary>
+        /// <remarks>
+        /// O onboarding envia o cod_cliente com 14 digitos (CPF com zeros a esquerda), pois trata PF e PJ nos
+        /// mesmos componentes. O CPF com 11 digitos tambem e aceito.
+        /// </remarks>
+        /// <param name="codCliente">Codigo do cliente recebido do BCG.</param>
+        /// <param name="tipoPessoa">Codigo do tipo de pessoa recebido do BCG.</param>
+        /// <param name="cpf">CPF com 11 digitos usado na consulta ao BYA.</param>
+        /// <returns>Motivo da falha ou nulo quando a identificacao e valida.</returns>
+        protected static String ValidarIdentificacaoTermoUnico(String codCliente, String tipoPessoa, out String cpf)
+        {
+            const String MENSAGEM_CPF_INVALIDO = "Informe o cod_cliente com 14 digitos (CPF com zeros a esquerda).";
+            cpf = String.Empty;
+            String codigo = (codCliente ?? String.Empty).Trim();
+            if (codigo.Length != 11 && codigo.Length != 14)
+            {
+                return MENSAGEM_CPF_INVALIDO;
+            }
+            if (codigo.Trim("0123456789".ToCharArray()).Length != 0)
+            {
+                return MENSAGEM_CPF_INVALIDO;
+            }
+            if (codigo.Length == 14 && !codigo.StartsWith("000", StringComparison.Ordinal))
+            {
+                return MENSAGEM_CPF_INVALIDO;
+            }
+            cpf = codigo.Substring(codigo.Length - 11);
+
+            if (!String.Equals(tipoPessoa, "F", StringComparison.OrdinalIgnoreCase) &&
+                !String.Equals(tipoPessoa, "PF", StringComparison.OrdinalIgnoreCase) &&
+                !String.Equals(tipoPessoa, "Fisica", StringComparison.OrdinalIgnoreCase))
+            {
+                return "Consulta de Termo Unico disponivel para pessoa fisica.";
+            }
+
+            return null;
+        }
+
+        /// <summary>Monta a chave da proposta a partir do processo retornado pelo BYA.</summary>
+        /// <param name="processo">Processo BYA com a data de inicio preenchida.</param>
+        /// <returns>Filtro para a proposta do processo.</returns>
+        protected static TOLimiteNegociado CriarChavePropostaTermoUnico(TOClienteProcBya processo)
+        {
+            return new TOLimiteNegociado
+            {
+                NumCliente = processo.NumCliente.LerConteudoOuPadrao(),
+                Num2Cliente = processo.Num2Cliente.LerConteudoOuPadrao(),
+                TipoPessoa = processo.TipoPessoa.LerConteudoOuPadrao(),
+                DthrNegociacaoLg = processo.DthrInicioProc.LerConteudoOuPadrao()
+            };
+        }
+
+        /// <summary>Monta o retorno da consulta de parametros do Termo Unico Mix PF.</summary>
+        /// <param name="entrada">Dados do processo recebidos do BCG.</param>
+        /// <param name="parametros">Parametros calculados para a proposta.</param>
+        /// <returns>Documento de retorno com identificacao e parametros.</returns>
+        protected static TODocumentoTermoUnicoRetorno CriarRetornoTermoUnico(
+            TODocumentoTermoUnico entrada, List<TODocumentoTermoUnicoRetornoParametro> parametros)
+        {
+            return new TODocumentoTermoUnicoRetorno
+            {
+                IdProcessoExecucao = entrada.IdProcessoExecucao,
+                CssId = entrada.CssId,
+                DthrInicioProcesso = entrada.DthrInicioProcesso,
+                DthrGeracao = entrada.DthrGeracao,
+                CodAgencia = entrada.CodAgencia,
+                CodEspecie = entrada.CodEspecie,
+                CodConta = entrada.CodConta,
+                TipoPessoa = entrada.TipoPessoa,
+                CodCliente = entrada.CodCliente,
+                SistemaOrigem = "BLE",
+                ModeloDocumento = "CRCEMIXPF",
+                DescrDocumento = "Termo Unico Mix PF",
+                ListaParametrosDocumento = parametros
+            };
+        }
+
+        /// <summary>Monta uma falha funcional da consulta dos parametros do termo.</summary>
+        /// <param name="mensagem">Motivo da falha.</param>
+        /// <returns>Retorno de falha para o BCG.</returns>
+        private Retorno<TODocumentoTermoUnicoRetorno> FalhaParametrosTermoUnico(String mensagem)
+        {
+            return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(
+                new MensagensBLE(MensagensBLE.IdsRN.RetornarFalhaMensagem, new[] { mensagem }));
+        }
+
+        /// <summary>Grava o identificador do Termo Unico assinado para permitir a reimpressao no BLE.</summary>
+        /// <param name="entrada">Identificacao do cliente e do processo com o UID_BJT do documento assinado.</param>
+        /// <returns>Identificacao do documento confirmado ou falha da gravacao.</returns>
+        public virtual Retorno<TODocumentoTermoUnicoRetorno> ConfirmarAssinaturaTermoUnico(
+            TODocumentoTermoUnicoAssinatura entrada)
+        {
+            const String CHAVE_LOG = "Blessexn_Confirmar_Assinatura_Termo_Unico";
+            const String ROTINA_LOG = "ConfirmarAssinaturaTermoUnico";
+            RotinasGenericas rnGenericas = this.Infra.InstanciarRN<RotinasGenericas>();
+            try
+            {
+                #region CAMPOS OBRIGATORIOS
+                if (entrada == null)
+                {
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(
+                        new CampoObrigatorioMensagem("DOCUMENTO_TERMO_UNICO_ASSINATURA"));
+                }
+                String uidBjt = FormatarIdentificadorTermoUnico(entrada.UidBjt.LerConteudoOuPadrao());
+                if (uidBjt.Length == 0)
+                {
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(new CampoObrigatorioMensagem("UID_BJT"));
+                }
+
+                String cpf;
+                String erroEntrada = ValidarIdentificacaoTermoUnico(
+                    entrada.CodCliente.LerConteudoOuPadrao(), entrada.TipoPessoa.LerConteudoOuPadrao(), out cpf);
+                if (erroEntrada != null)
+                {
+                    return this.FalhaParametrosTermoUnico(erroEntrada);
+                }
+                #endregion
+
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG, "Inicio", "00");
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG, "COD_CLIENTE=" + cpf, "01");
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG, "UID_BJT=" + uidBjt, "02");
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG,
+                    "ID_PROC_EXECUCAO=" + entrada.IdProcessoExecucao.LerConteudoOuPadrao(), "03");
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG, "CSS_ID=" + entrada.CssId.LerConteudoOuPadrao(), "04");
+
+                #region BYA - ULTIMO PROCESSO DO CLIENTE
+                Blesexxn.Comunicacao rnComunicacao = this.Infra.InstanciarRN<Blesexxn.Comunicacao>();
+                Retorno<TOClienteProcBya> processo =
+                    rnComunicacao.ByaClienteProcessoObterUltAtual(this.PopularTOClienteProcBya(cpf));
+                if (!processo.OK)
+                {
+                    rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG,
+                        "Falha Blesexxn.ByaClienteProcessoObterUltAtual=" + processo.Mensagem.ParaOperador, "10");
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(processo.Mensagem);
+                }
+                if (processo.Dados == null || !processo.Dados.DthrInicioProc.FoiSetado ||
+                    processo.Dados.DthrInicioProc.LerConteudoOuPadrao() == DateTime.MinValue)
+                {
+                    return this.FalhaParametrosTermoUnico("Processo BYA sem data de inicio.");
+                }
+                #endregion
+
+                #region BLE.LIMITE_NEGOCIADO - OBTER
+                TOLimiteNegociado chave = CriarChavePropostaTermoUnico(processo.Dados);
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG,
+                    "DTHR_NEGOCIACAO_LG=" + chave.DthrNegociacaoLg.LerConteudoOuPadrao(), "20");
+                LimiteNegociado rnLimite = this.Infra.InstanciarRN<LimiteNegociado>();
+                Retorno<TOLimiteNegociado> proposta = rnLimite.Obter(chave);
+                if (!proposta.OK)
+                {
+                    rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG,
+                        "Falha Bleslnxn.Obter=" + proposta.Mensagem.ParaOperador, "30");
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(proposta.Mensagem);
+                }
+                if (proposta.Dados == null)
+                {
+                    return this.FalhaParametrosTermoUnico("Proposta do processo BYA nao localizada.");
+                }
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG,
+                    "ID_CONTRATO_BCG_ANTERIOR=" + proposta.Dados.IdContratoBcg.LerConteudoOuPadrao(), "40");
+                #endregion
+
+                #region BLE.LIMITE_NEGOCIADO - ALTERAR
+                TOLimiteNegociado toAlterar = proposta.Dados;
+                AtribuirIdentificadorTermoUnico(toAlterar, uidBjt);
+                Retorno<Int32> alteracao = rnLimite.Alterar(toAlterar);
+                if (!alteracao.OK)
+                {
+                    rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG,
+                        "Falha Bleslnxn.Alterar=" + alteracao.Mensagem.ParaOperador, "50");
+                    return this.Infra.RetornarFalha<TODocumentoTermoUnicoRetorno>(alteracao.Mensagem);
+                }
+                #endregion
+
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG, "Fim", "60");
+                TODocumentoTermoUnicoRetorno documento =
+                    CriarRetornoTermoUnico(entrada, new List<TODocumentoTermoUnicoRetornoParametro>());
+                return this.Infra.RetornarSucesso(documento, new OperacaoRealizadaMensagem());
+            }
+            catch (Exception ex)
+            {
+                rnGenericas.GravaLogBle(CHAVE_LOG, ROTINA_LOG,
+                    "InnerException='" + ex.InnerException + "', StackTrace='" + ex.StackTrace + "'", String.Empty);
+                return this.Infra.TratarExcecao<TODocumentoTermoUnicoRetorno>(ex);
+            }
+        }
+
+        /// <summary>Normaliza o UID_BJT recebido do BCG para o texto gravado na proposta.</summary>
+        /// <remarks>O UID do ECM pode ser numerico (documentos novos) ou alfanumerico de 36 posicoes (legados).</remarks>
+        /// <param name="uidBjt">Identificador do documento no BJT.</param>
+        /// <returns>Identificador sem espacos para a coluna ID_CONTRATO_BCG, ou vazio quando nao informado.</returns>
+        protected static String FormatarIdentificadorTermoUnico(String uidBjt)
+        {
+            return (uidBjt ?? String.Empty).Trim();
+        }
+
+        /// <summary>Grava o UID_BJT do documento assinado na coluna usada pela reimpressao do Termo Unico.</summary>
+        /// <param name="proposta">Proposta que sera alterada.</param>
+        /// <param name="uidBjt">Identificador do documento no BJT.</param>
+        protected static void AtribuirIdentificadorTermoUnico(TOLimiteNegociado proposta, String uidBjt)
+        {
+            proposta.IdContratoBcg = uidBjt;
+        }
+
         /// <summary>Rotina para calcular Perfil/Risco</summary>
         /// <param name="toCalculoPerfilRisco">Transfer Objetc com os dados da chamada</param>
         /// <returns>Retorna dados calculados do BRM</returns>
